@@ -255,6 +255,7 @@ fun OptionKey(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    size: Dp = RemoteDefaults.KeySize,
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(
@@ -265,7 +266,7 @@ fun OptionKey(
         RemoteButton(
             onClick = onClick,
             modifier =
-                Modifier.size(RemoteDefaults.KeySize).semantics {
+                Modifier.size(size).semantics {
                     contentDescription = label
                     this.selected = selected
                 },

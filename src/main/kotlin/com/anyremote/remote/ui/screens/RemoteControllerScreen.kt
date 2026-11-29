@@ -174,6 +174,19 @@ fun RemoteControllerScreen(
             )
         }
     ) { innerPadding ->
+        if (deviceId == 3 && commands == null) {
+            val protocol = (profile as? RemoteProfile.AirConditioner)?.protocol ?: AcProtocol.GREE
+            AcLayout(
+                state = ac,
+                protocol = protocol,
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                onChange = {
+                    ac = it
+                    send(it.toPulses(protocol))
+                },
+            )
+            return@Scaffold
+        }
         Box(
             modifier =
                 Modifier.fillMaxSize().padding(innerPadding).verticalScroll(rememberScrollState()),
@@ -189,22 +202,6 @@ fun RemoteControllerScreen(
                 if (commands != null) ModelRemoteLayout(commands.keys.keys, onKey)
                 else
                     when (deviceId) {
-                        3 ->
-                            AcLayout(
-                                state = ac,
-                                protocol =
-                                    (profile as? RemoteProfile.AirConditioner)?.protocol
-                                        ?: AcProtocol.GREE,
-                                onChange = {
-                                    ac = it
-                                    send(
-                                        it.toPulses(
-                                            (profile as? RemoteProfile.AirConditioner)?.protocol
-                                                ?: AcProtocol.GREE
-                                        )
-                                    )
-                                },
-                            )
                         1,
                         2,
                         4,

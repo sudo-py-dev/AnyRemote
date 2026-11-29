@@ -4,6 +4,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.*
@@ -17,11 +19,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.anyremote.remote.R
 import com.anyremote.remote.data.RemoteDatabase
@@ -104,10 +111,128 @@ fun AcLayout(
     state: AcState,
     onChange: (AcState) -> Unit,
     protocol: AcProtocol = AcProtocol.GREE,
+    modifier: Modifier = Modifier,
+) {
+    val scrollState = rememberScrollState()
+    BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.TopCenter) {
+        val twoColumns = maxWidth >= 660.dp
+        val dialSize = if (maxHeight < 620.dp) 128.dp else 152.dp
+        val contentModifier =
+            Modifier.widthIn(max = if (twoColumns) 880.dp else 540.dp)
+                .fillMaxWidth()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+        if (twoColumns) {
+            Row(contentModifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TemperaturePanel(state, protocol, dialSize, onChange, Modifier.weight(2f))
+                AcControls(state, protocol, onChange, Modifier.weight(3f))
+            }
+        } else {
+            Column(contentModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TemperaturePanel(state, protocol, dialSize, onChange)
+                AcControls(state, protocol, onChange)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TemperaturePanel(
+    state: AcState,
+    protocol: AcProtocol,
+    dialSize: Dp,
+    onChange: (AcState) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    fun setTemp(delta: Int) {
+        val temp = (state.temp + delta).coerceIn(protocol.minTemp, protocol.maxTemp)
+        if (temp != state.temp) onChange(state.copy(temp = temp))
+    }
+
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        BoxWithConstraints(Modifier.padding(8.dp), contentAlignment = Alignment.Center) {
+            val useDial = maxWidth >= dialSize + 116.dp && LocalDensity.current.fontScale <= 1.25f
+            if (useDial) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ThermostatDial(state, protocol.minTemp, protocol.maxTemp, dialSize)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        PowerKey(
+                            onClick = { onChange(state.copy(power = !state.power)) },
+                            active = state.power,
+                            size = 56.dp,
+                        )
+                        TemperatureKeys(state, protocol, ::setTemp)
+                    }
+                }
+            } else {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    TemperatureReadout(state, showDial = false)
+                    TemperatureKeys(
+                        state,
+                        protocol,
+                        ::setTemp,
+                        onTogglePower = { onChange(state.copy(power = !state.power)) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TemperatureKeys(
+    state: AcState,
+    protocol: AcProtocol,
+    onAdjust: (Int) -> Unit,
+    onTogglePower: (() -> Unit)? = null,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconKey(
+            Icons.Default.Remove,
+            stringResource(R.string.cd_temp_down),
+            { onAdjust(-1) },
+            size = 48.dp,
+            enabled = state.power && state.temp > protocol.minTemp,
+            repeatOnHold = true,
+        )
+        if (onTogglePower != null) PowerKey(onTogglePower, active = state.power, size = 56.dp)
+        IconKey(
+            Icons.Default.Add,
+            stringResource(R.string.cd_temp_up),
+            { onAdjust(1) },
+            size = 48.dp,
+            enabled = state.power && state.temp < protocol.maxTemp,
+            repeatOnHold = true,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AcControls(
+    state: AcState,
+    protocol: AcProtocol,
+    onChange: (AcState) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val power = state.power
-    val maxTemp = protocol.maxTemp
-    val minTemp = protocol.minTemp
     val electra = protocol == AcProtocol.ELECTRA
     val options =
         if (electra) listOf(AcToggle.TURBO, AcToggle.SWING_H)
@@ -115,128 +240,148 @@ fun AcLayout(
     val hasSweep =
         electra || RemoteDatabase.hasAcOption("wind_model") || RemoteDatabase.hasAcOption("swing")
 
-    fun setTemp(t: Int) {
-        val clamped = t.coerceIn(minTemp, maxTemp)
-        if (clamped != state.temp) onChange(state.copy(temp = clamped))
-    }
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        ThermostatDial(state, minTemp, maxTemp)
+        BoxWithConstraints(Modifier.padding(12.dp)) {
+            val density = LocalDensity.current
+            val fontScale = density.fontScale.coerceAtLeast(1f)
+            val modeColumns = (maxWidth.value / (52 * fontScale)).toInt().coerceIn(1, modes.size)
+            val featureColumns = (maxWidth.value / (64 * fontScale)).toInt().coerceIn(1, 4)
+            val speedColumns = if (modeColumns >= 4) 4 else if (modeColumns >= 2) 2 else 1
+            // Round each cell down so the last key fits even at fractional screen densities.
+            val modeWidth =
+                Modifier.width(with(density) { (constraints.maxWidth / modeColumns).toDp() })
+            val featureWidth =
+                Modifier.width(with(density) { (constraints.maxWidth / featureColumns).toDp() })
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconKey(
-                Icons.Default.Remove,
-                stringResource(R.string.cd_temp_down),
-                { setTemp(state.temp - 1) },
-                size = 64.dp,
-                enabled = power && state.temp > minTemp,
-                repeatOnHold = true,
-            )
-            PowerKey(
-                onClick = { onChange(state.copy(power = !power)) },
-                active = power,
-                size = 80.dp,
-            )
-            IconKey(
-                Icons.Default.Add,
-                stringResource(R.string.cd_temp_up),
-                { setTemp(state.temp + 1) },
-                size = 64.dp,
-                enabled = power && state.temp < maxTemp,
-                repeatOnHold = true,
-            )
-        }
-
-        RemoteSection(title = stringResource(R.string.ac_label_mode)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                modes.forEach { mode ->
-                    OptionKey(
-                        icon = modeIcon(mode),
-                        label = stringResource(modeLabel(mode)),
-                        selected = power && state.mode == mode,
-                        enabled = power,
-                        onClick = { onChange(state.copy(mode = mode)) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-
-        RemoteSection(title = stringResource(R.string.ac_label_speed)) {
-            SegmentedSelector(
-                options = speeds.map { it to stringResource(speedLabel(it)) },
-                selected = state.speed.takeIf { power },
-                onSelect = { onChange(state.copy(speed = it)) },
-                enabled = power,
-            )
-        }
-
-        if (protocol != AcProtocol.AMCOR)
-            RemoteSection(title = stringResource(R.string.airflow)) {
-                @OptIn(ExperimentalLayoutApi::class)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                AcSectionTitle(R.string.ac_label_mode)
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    maxItemsInEachRow = 4,
+                    horizontalArrangement =
+                        Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    maxItemsInEachRow = modeColumns,
                 ) {
-                    if (hasSweep) {
+                    modes.forEach { mode ->
                         OptionKey(
-                            icon = Icons.AutoMirrored.Filled.CompareArrows,
-                            label = stringResource(R.string.ac_label_sweep),
-                            selected = power && state.swing,
+                            icon = modeIcon(mode),
+                            label = stringResource(modeLabel(mode)),
+                            selected = power && state.mode == mode,
                             enabled = power,
-                            onClick = { onChange(state.copy(swing = !state.swing)) },
-                        )
-                    }
-                    val fixedVane = !state.swing && state.swingPosition > 0
-                    if (!electra)
-                        OptionKey(
-                            icon = Icons.Default.SyncAlt,
-                            label =
-                                stringResource(R.string.ac_label_direction) +
-                                    if (fixedVane) " ${state.swingPosition}" else "",
-                            selected = power && fixedVane,
-                            enabled = power,
-                            // Step the vane through fixed positions 1..5; this turns auto-sweep
-                            // off.
-                            onClick = {
-                                onChange(
-                                    state.copy(
-                                        swing = false,
-                                        swingPosition = state.swingPosition % 5 + 1,
-                                    )
-                                )
-                            },
-                        )
-                    options.forEach { option ->
-                        OptionKey(
-                            icon = option.icon,
-                            label = stringResource(option.label),
-                            selected = power && option.isOn(state),
-                            enabled = power,
-                            onClick = { onChange(option.toggle(state)) },
+                            onClick = { onChange(state.copy(mode = mode)) },
+                            modifier = modeWidth,
+                            size = 48.dp,
                         )
                     }
                 }
+
+                AcSectionTitle(R.string.ac_label_speed)
+                speeds.chunked(speedColumns).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        row.forEach { speed ->
+                            val selected = power && state.speed == speed
+                            val scheme = MaterialTheme.colorScheme
+                            RemoteButton(
+                                onClick = { onChange(state.copy(speed = speed)) },
+                                modifier =
+                                    Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                                        this.selected = selected
+                                    },
+                                enabled = power,
+                                containerColor =
+                                    if (selected) scheme.primary
+                                    else scheme.surfaceContainerHighest,
+                                contentColor = if (selected) scheme.onPrimary else scheme.onSurface,
+                            ) {
+                                Text(
+                                    stringResource(speedLabel(speed)),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (protocol != AcProtocol.AMCOR) {
+                    AcSectionTitle(R.string.airflow)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement =
+                            Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        maxItemsInEachRow = featureColumns,
+                    ) {
+                        if (hasSweep) {
+                            OptionKey(
+                                icon = Icons.AutoMirrored.Filled.CompareArrows,
+                                label = stringResource(R.string.ac_label_sweep),
+                                selected = power && state.swing,
+                                enabled = power,
+                                onClick = { onChange(state.copy(swing = !state.swing)) },
+                                modifier = featureWidth,
+                                size = 48.dp,
+                            )
+                        }
+                        val fixedVane = !state.swing && state.swingPosition > 0
+                        if (!electra)
+                            OptionKey(
+                                icon = Icons.Default.SyncAlt,
+                                label =
+                                    stringResource(R.string.ac_label_direction) +
+                                        if (fixedVane) " ${state.swingPosition}" else "",
+                                selected = power && fixedVane,
+                                enabled = power,
+                                onClick = {
+                                    onChange(
+                                        state.copy(
+                                            swing = false,
+                                            swingPosition = state.swingPosition % 5 + 1,
+                                        )
+                                    )
+                                },
+                                modifier = featureWidth,
+                                size = 48.dp,
+                            )
+                        options.forEach { option ->
+                            OptionKey(
+                                icon = option.icon,
+                                label = stringResource(option.label),
+                                selected = power && option.isOn(state),
+                                enabled = power,
+                                onClick = { onChange(option.toggle(state)) },
+                                modifier = featureWidth,
+                                size = 48.dp,
+                            )
+                        }
+                    }
+                }
             }
+        }
     }
+}
+
+@Composable
+private fun AcSectionTitle(label: Int) {
+    Text(
+        stringResource(label),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 3.dp),
+    )
 }
 
 /** Google Home–style dial: a 270° track whose arc fills with the set temperature. */
 @Composable
-private fun ThermostatDial(state: AcState, minTemp: Int, maxTemp: Int) {
+private fun ThermostatDial(state: AcState, minTemp: Int, maxTemp: Int, diameter: Dp) {
     val scheme = MaterialTheme.colorScheme
     val power = state.power
     val fraction by
@@ -247,21 +392,9 @@ private fun ThermostatDial(state: AcState, minTemp: Int, maxTemp: Int) {
         )
     val trackColor = scheme.surfaceContainerHighest
     val arcColor = if (power) scheme.primary else scheme.outlineVariant
-    val modeName = stringResource(modeLabel(state.mode))
-    val speedName = stringResource(speedLabel(state.speed))
-    val offLabel = stringResource(R.string.off_word)
-    val spoken = if (power) "${state.temp} °C, $modeName, $speedName" else offLabel
-
-    Box(
-        modifier =
-            Modifier.widthIn(max = 208.dp).fillMaxWidth().aspectRatio(1f).clearAndSetSemantics {
-                contentDescription = spoken
-                liveRegion = LiveRegionMode.Polite
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-            val stroke = 14.dp.toPx()
+    Box(modifier = Modifier.size(diameter), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.fillMaxSize().padding(6.dp)) {
+            val stroke = 8.dp.toPx()
             val inset = stroke / 2
             val arcSize = Size(size.width - stroke, size.height - stroke)
             val topLeft = Offset(inset, inset)
@@ -294,31 +427,46 @@ private fun ThermostatDial(state: AcState, minTemp: Int, maxTemp: Int) {
             drawCircle(arcColor, radius = stroke * 0.45f, center = thumb)
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    modeIcon(state.mode),
-                    contentDescription = null,
-                    tint = if (power) scheme.primary else scheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    if (power) modeName else offLabel,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = scheme.onSurfaceVariant,
-                )
-            }
-            Text(
-                "${state.temp}°",
-                style = MaterialTheme.typography.displayLarge,
-                color = if (power) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.6f),
-            )
-            Text(
-                if (power) speedName else "°C",
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSurfaceVariant,
-            )
-        }
+        TemperatureReadout(state, showDial = true)
+    }
+}
+
+@Composable
+private fun TemperatureReadout(state: AcState, showDial: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    val power = state.power
+    val modeName = stringResource(modeLabel(state.mode))
+    val speedName = stringResource(speedLabel(state.speed))
+    val offLabel = stringResource(R.string.off_word)
+    val spoken = if (power) "${state.temp} °C, $modeName, $speedName" else offLabel
+
+    Column(
+        modifier =
+            Modifier.clearAndSetSemantics {
+                contentDescription = spoken
+                liveRegion = LiveRegionMode.Polite
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            if (power) modeName else offLabel,
+            style = MaterialTheme.typography.labelMedium,
+            color = scheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            "${state.temp}°",
+            style = MaterialTheme.typography.headlineLarge,
+            color = if (power) scheme.onSurface else scheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            if (power) speedName else "°C",
+            style =
+                if (showDial) MaterialTheme.typography.labelMedium
+                else MaterialTheme.typography.bodyMedium,
+            color = scheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }

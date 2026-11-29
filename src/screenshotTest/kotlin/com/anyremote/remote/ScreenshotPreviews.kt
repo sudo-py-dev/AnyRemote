@@ -2,15 +2,14 @@ package com.anyremote.remote
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import com.android.tools.screenshot.PreviewTest
 import com.anyremote.remote.data.RemoteDatabase
 import com.anyremote.remote.data.RemoteDatabase.Brand
@@ -18,7 +17,6 @@ import com.anyremote.remote.data.RemoteDatabase.DeviceType
 import com.anyremote.remote.ir.AcState
 import com.anyremote.remote.ui.components.BrandSelectionPanel
 import com.anyremote.remote.ui.components.CategorySelectionGrid
-import com.anyremote.remote.ui.components.RemoteDefaults
 import com.anyremote.remote.ui.layouts.AcLayout
 import com.anyremote.remote.ui.screens.*
 import com.anyremote.remote.ui.theme.AnyRemoteTheme
@@ -106,20 +104,27 @@ private fun Remote(deviceId: Int) = Themed {
 
 @PreviewTest @TallPreviews @Composable fun TvRemoteFull() = Remote(1)
 
-@PreviewTest @TallPreviews @Composable fun AcRemote() = Remote(3)
+@PreviewTest
+@PhonePreviews
+@Preview(name = "compact", widthDp = 320, heightDp = 600)
+@Preview(name = "large text", widthDp = 360, heightDp = 640, fontScale = 2f, locale = "de")
+@Preview(name = "wide", widthDp = 760, heightDp = 440)
+@Composable
+fun AcRemote() = Remote(3)
 
 @PreviewTest
-@TallPreviews
+@RtlPhonePreviews
+@Composable
+fun AcRemoteRtl() =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Remote(3)
+    }
+
+@PreviewTest
+@PhonePreviews
 @Composable
 fun AcRemoteOff() = Themed {
-    Box(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Box(Modifier.widthIn(max = RemoteDefaults.ContentMaxWidth)) {
-            AcLayout(state = AcState(power = false), onChange = {})
-        }
-    }
+    AcLayout(state = AcState(power = false), onChange = {}, modifier = Modifier.fillMaxSize())
 }
 
 @PreviewTest @TallPreviews @Composable fun FanRemote() = Remote(6)
@@ -215,7 +220,7 @@ fun RenameRemote() = Themed {
 @PhonePreviews
 @RtlPhonePreviews
 @Composable
-fun Settings() = Themed { SettingsScreen(onBackClick = {}) }
+fun Settings() = Themed { SettingsScreen(onBackClick = {}, onAboutClick = {}) }
 
 // Right-to-left check: Hebrew is one of the supported languages.
 @PreviewTest
