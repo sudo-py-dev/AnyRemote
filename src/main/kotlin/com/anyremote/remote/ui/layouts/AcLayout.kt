@@ -128,7 +128,7 @@ fun AcLayout(
                 AcControls(state, protocol, onChange, Modifier.weight(3f))
             }
         } else {
-            Column(contentModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(contentModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 TemperaturePanel(state, protocol, dialSize, onChange)
                 AcControls(state, protocol, onChange)
             }
@@ -224,7 +224,6 @@ private fun TemperatureKeys(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AcControls(
     state: AcState,
@@ -232,7 +231,50 @@ private fun AcControls(
     onChange: (AcState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        ModePanel(state, onChange)
+        WindPanel(state, protocol, onChange)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ModePanel(state: AcState, onChange: (AcState) -> Unit) {
+    RemoteSection(title = stringResource(R.string.ac_label_mode)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val density = LocalDensity.current
+            val fontScale = density.fontScale.coerceAtLeast(1f)
+            val modeColumns = (maxWidth.value / (52 * fontScale)).toInt().coerceIn(1, modes.size)
+            val modeWidth =
+                Modifier.width(with(density) { (constraints.maxWidth / modeColumns).toDp() })
+            val power = state.power
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                maxItemsInEachRow = modeColumns,
+            ) {
+                modes.forEach { mode ->
+                    OptionKey(
+                        icon = modeIcon(mode),
+                        label = stringResource(modeLabel(mode)),
+                        selected = power && state.mode == mode,
+                        enabled = power,
+                        onClick = { onChange(state.copy(mode = mode)) },
+                        modifier = modeWidth,
+                        size = 48.dp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WindPanel(state: AcState, protocol: AcProtocol, onChange: (AcState) -> Unit) {
     val power = state.power
+    val hasAirflow = protocol != AcProtocol.AMCOR
     val electra = protocol == AcProtocol.ELECTRA
     val options =
         if (electra) listOf(AcToggle.TURBO, AcToggle.SWING_H)
@@ -240,46 +282,31 @@ private fun AcControls(
     val hasSweep =
         electra || RemoteDatabase.hasAcOption("wind_model") || RemoteDatabase.hasAcOption("swing")
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    RemoteSection(
+        title = stringResource(if (hasAirflow) R.string.airflow else R.string.ac_label_speed)
     ) {
-        BoxWithConstraints(Modifier.padding(12.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
             val fontScale = density.fontScale.coerceAtLeast(1f)
-            val modeColumns = (maxWidth.value / (52 * fontScale)).toInt().coerceIn(1, modes.size)
             val featureColumns = (maxWidth.value / (64 * fontScale)).toInt().coerceIn(1, 4)
-            val speedColumns = if (modeColumns >= 4) 4 else if (modeColumns >= 2) 2 else 1
-            // Round each cell down so the last key fits even at fractional screen densities.
-            val modeWidth =
-                Modifier.width(with(density) { (constraints.maxWidth / modeColumns).toDp() })
+            // Round down so the last key fits even at fractional screen densities.
             val featureWidth =
                 Modifier.width(with(density) { (constraints.maxWidth / featureColumns).toDp() })
-
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                AcSectionTitle(R.string.ac_label_mode)
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement =
-                        Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    maxItemsInEachRow = modeColumns,
-                ) {
-                    modes.forEach { mode ->
-                        OptionKey(
-                            icon = modeIcon(mode),
-                            label = stringResource(modeLabel(mode)),
-                            selected = power && state.mode == mode,
-                            enabled = power,
-                            onClick = { onChange(state.copy(mode = mode)) },
-                            modifier = modeWidth,
-                            size = 48.dp,
-                        )
-                    }
+            val speedColumns =
+                when {
+                    maxWidth.value >= 208 * fontScale -> 4
+                    maxWidth.value >= 104 * fontScale -> 2
+                    else -> 1
                 }
 
-                AcSectionTitle(R.string.ac_label_speed)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (hasAirflow) {
+                    Text(
+                        stringResource(R.string.ac_label_speed),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 speeds.chunked(speedColumns).forEach { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -311,8 +338,7 @@ private fun AcControls(
                     }
                 }
 
-                if (protocol != AcProtocol.AMCOR) {
-                    AcSectionTitle(R.string.airflow)
+                if (hasAirflow) {
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement =
@@ -367,16 +393,6 @@ private fun AcControls(
             }
         }
     }
-}
-
-@Composable
-private fun AcSectionTitle(label: Int) {
-    Text(
-        stringResource(label),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 3.dp),
-    )
 }
 
 /** Google Home–style dial: a 270° track whose arc fills with the set temperature. */
