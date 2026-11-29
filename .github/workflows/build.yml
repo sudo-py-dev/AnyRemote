@@ -35,7 +35,7 @@ jobs:
 
       # Both flavors: github (in-app updates) and fdroid (no internet access).
       - name: Test, build and lint
-        run: ./gradlew testGithubDebugUnitTest assembleGithubDebug assembleFdroidDebug lintGithubDebug lintFdroidDebug
+        run: ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest assembleGithubDebug assembleFdroidDebug lintGithubDebug lintFdroidDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

@@ -70,7 +70,7 @@ jobs:
       - name: Test and build release APKs
         env:
           ANYREMOTE_KEYSTORE_PASSWORD: ${{ secrets.ANYREMOTE_KEYSTORE_PASSWORD }}
-        run: ./gradlew testGithubDebugUnitTest assembleGithubRelease assembleFdroidRelease
+        run: ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest assembleGithubRelease assembleFdroidRelease
 
       # APKs are named after the project and flavor (AnyRemote-github-release.apk); Gradle adds
       # -unsigned when no signing config applied. apksigner is the real check.

@@ -1,0 +1,4 @@
+- Added IR profiles for more major brands and models.
+- Improved localized brand search and ranked model results.
+- Reworked air conditioner controls for smaller screens, with dedicated panels for temperature, mode, fan speed, and airflow.
+- Added a localized About screen.

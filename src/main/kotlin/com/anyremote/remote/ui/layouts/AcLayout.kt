@@ -110,8 +110,8 @@ private fun speedLabel(speed: String): Int =
 fun AcLayout(
     state: AcState,
     onChange: (AcState) -> Unit,
-    protocol: AcProtocol = AcProtocol.GREE,
     modifier: Modifier = Modifier,
+    protocol: AcProtocol = AcProtocol.GREE,
 ) {
     val scrollState = rememberScrollState()
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.TopCenter) {
