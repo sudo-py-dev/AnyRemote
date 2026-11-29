@@ -198,4 +198,14 @@
     <string name="crash_no_browser">Nenhum navegador encontrado. O relatório foi copiado para você colar em um novo issue no GitHub.</string>
     <string name="crash_restart">Reiniciar app</string>
     <string name="crash_close">Fechar</string>
+
+    <string name="about_title">Sobre</string>
+    <string name="about_description">Use o emissor infravermelho integrado do seu celular para controlar TVs, aparelhos de ar-condicionado, ventiladores e muito mais.</string>
+    <string name="about_update_github">As atualizações chegam pelo GitHub</string>
+    <string name="about_project">Projeto</string>
+    <string name="about_source">Código-fonte</string>
+    <string name="about_feedback">Ajuda e feedback</string>
+    <string name="about_privacy">Privacidade</string>
+    <string name="about_license">Licença</string>
+    <string name="about_link_error">Não foi possível abrir o link</string>
 </resources>

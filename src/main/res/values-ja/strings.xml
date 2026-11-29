@@ -198,4 +198,14 @@
     <string name="crash_no_browser">ブラウザが見つかりません。レポートはコピー済みなので、GitHub の新しい Issue に貼り付けてください。</string>
     <string name="crash_restart">アプリを再起動</string>
     <string name="crash_close">閉じる</string>
+
+    <string name="about_title">アプリについて</string>
+    <string name="about_description">スマートフォンに内蔵された赤外線送信機で、テレビ、エアコン、扇風機などを操作できます。</string>
+    <string name="about_update_github">アップデートは GitHub から配信されます</string>
+    <string name="about_project">プロジェクト</string>
+    <string name="about_source">ソースコード</string>
+    <string name="about_feedback">ヘルプとフィードバック</string>
+    <string name="about_privacy">プライバシー</string>
+    <string name="about_license">ライセンス</string>
+    <string name="about_link_error">リンクを開けませんでした</string>
 </resources>

@@ -198,4 +198,14 @@
     <string name="crash_no_browser">Aucun navigateur trouvé. Le rapport est copié : collez-le dans un nouveau ticket GitHub.</string>
     <string name="crash_restart">Redémarrer l’application</string>
     <string name="crash_close">Fermer</string>
+
+    <string name="about_title">À propos</string>
+    <string name="about_description">Utilisez l’émetteur infrarouge intégré à votre téléphone pour contrôler téléviseurs, climatiseurs, ventilateurs et plus encore.</string>
+    <string name="about_update_github">Les mises à jour arrivent via GitHub</string>
+    <string name="about_project">Projet</string>
+    <string name="about_source">Code source</string>
+    <string name="about_feedback">Aide et commentaires</string>
+    <string name="about_privacy">Confidentialité</string>
+    <string name="about_license">Licence</string>
+    <string name="about_link_error">Impossible d’ouvrir le lien</string>
 </resources>

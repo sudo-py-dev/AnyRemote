@@ -39,6 +39,7 @@ import com.anyremote.remote.data.RemoteDatabase
 import com.anyremote.remote.service.FavoriteManager
 import com.anyremote.remote.service.LocaleManager
 import com.anyremote.remote.service.ShortcutHelper
+import com.anyremote.remote.ui.screens.AboutScreen
 import com.anyremote.remote.ui.screens.DashboardScreen
 import com.anyremote.remote.ui.screens.MatchIRScreen
 import com.anyremote.remote.ui.screens.RemoteControllerScreen
@@ -50,6 +51,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object DashboardRoute
 
 @Serializable data object SettingsRoute
+
+@Serializable data object AboutRoute
 
 @Serializable data class MatchIrRoute(val deviceId: Int, val brandId: Int)
 
@@ -217,6 +220,12 @@ fun AppNavigation(
                 onBackClick = { navController.popBackStack() },
             )
         }
-        composable<SettingsRoute> { SettingsScreen(onBackClick = { navController.popBackStack() }) }
+        composable<SettingsRoute> {
+            SettingsScreen(
+                onBackClick = { navController.popBackStack() },
+                onAboutClick = { navController.navigate(AboutRoute) },
+            )
+        }
+        composable<AboutRoute> { AboutScreen(onBackClick = { navController.popBackStack() }) }
     }
 }

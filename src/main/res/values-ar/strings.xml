@@ -198,4 +198,14 @@
     <string name="crash_no_browser">لم يُعثر على متصفح. تم نسخ التقرير، لذا يمكنك لصقه في بلاغ جديد على GitHub.</string>
     <string name="crash_restart">إعادة تشغيل التطبيق</string>
     <string name="crash_close">إغلاق</string>
+
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_description">استخدم مرسل الأشعة تحت الحمراء المدمج في هاتفك للتحكم في أجهزة التلفاز ومكيفات الهواء والمراوح وغيرها.</string>
+    <string name="about_update_github">تصل التحديثات عبر GitHub</string>
+    <string name="about_project">المشروع</string>
+    <string name="about_source">الشيفرة المصدرية</string>
+    <string name="about_feedback">المساعدة والملاحظات</string>
+    <string name="about_privacy">الخصوصية</string>
+    <string name="about_license">الترخيص</string>
+    <string name="about_link_error">تعذّر فتح الرابط</string>
 </resources>

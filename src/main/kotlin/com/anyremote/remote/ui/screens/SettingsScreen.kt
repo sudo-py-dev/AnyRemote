@@ -35,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.anyremote.remote.BuildConfig
 import com.anyremote.remote.R
 import com.anyremote.remote.quicksettings.RemoteTileService
 import com.anyremote.remote.service.FavoriteManager
@@ -104,7 +103,7 @@ private fun LanguageIcon(code: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBackClick: () -> Unit) {
+fun SettingsScreen(onBackClick: () -> Unit, onAboutClick: () -> Unit) {
     val context = LocalContext.current
     val haptic = rememberVibratingHapticFeedback()
     val appName = stringResource(R.string.app_name)
@@ -250,16 +249,13 @@ fun SettingsScreen(onBackClick: () -> Unit) {
                         summary = updateSummary,
                         onClick = ::checkForUpdates,
                     )
-                } else {
-                    SettingsItem(
-                        icon = Icons.Outlined.Info,
-                        title = stringResource(R.string.update_version, installedVersion),
-                        summary = stringResource(
-                            if (BuildConfig.FLAVOR == "play") R.string.update_play else R.string.update_fdroid,
-                        ),
-                        onClick = {},
-                    )
                 }
+                SettingsItem(
+                    icon = Icons.Outlined.Info,
+                    title = stringResource(R.string.about_title),
+                    summary = stringResource(R.string.update_version, installedVersion),
+                    onClick = onAboutClick,
+                )
             }
         }
     }
@@ -308,7 +304,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
 /** Android 16-style settings group: a caption over a rounded tonal container. */
 @Composable
-private fun SettingsGroup(
+internal fun SettingsGroup(
     title: String,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -328,10 +324,10 @@ private fun SettingsGroup(
 }
 
 @Composable
-private fun SettingsItem(
+internal fun SettingsItem(
     icon: ImageVector,
     title: String,
-    summary: String,
+    summary: String? = null,
     onClick: () -> Unit,
 ) = SettingsItem({ Icon(icon, contentDescription = null) }, title, summary, onClick)
 
@@ -339,12 +335,12 @@ private fun SettingsItem(
 private fun SettingsItem(
     leading: @Composable () -> Unit,
     title: String,
-    summary: String,
+    summary: String?,
     onClick: () -> Unit,
 ) {
     ListItem(
         onClick = onClick,
-        supportingContent = { Text(summary) },
+        supportingContent = summary?.let { { Text(it) } },
         leadingContent = leading,
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     ) {

@@ -198,4 +198,14 @@
     <string name="crash_no_browser">Nessun browser trovato. Il report è stato copiato: incollalo in una nuova segnalazione su GitHub.</string>
     <string name="crash_restart">Riavvia l’app</string>
     <string name="crash_close">Chiudi</string>
+
+    <string name="about_title">Informazioni</string>
+    <string name="about_description">Usa il trasmettitore a infrarossi integrato nel telefono per controllare TV, condizionatori, ventilatori e altro.</string>
+    <string name="about_update_github">Gli aggiornamenti arrivano tramite GitHub</string>
+    <string name="about_project">Progetto</string>
+    <string name="about_source">Codice sorgente</string>
+    <string name="about_feedback">Aiuto e feedback</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_license">Licenza</string>
+    <string name="about_link_error">Impossibile aprire il link</string>
 </resources>

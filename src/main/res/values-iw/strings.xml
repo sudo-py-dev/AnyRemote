@@ -198,4 +198,14 @@
     <string name="crash_no_browser">לא נמצא דפדפן. הדוח הועתק, ואפשר להדביק אותו בדיווח חדש ב־GitHub.</string>
     <string name="crash_restart">הפעלה מחדש</string>
     <string name="crash_close">סגירה</string>
+
+    <string name="about_title">אודות</string>
+    <string name="about_description">השתמשו במשדר האינפרה-אדום המובנה בטלפון כדי לשלוט בטלוויזיות, במזגנים, במאווררים ועוד.</string>
+    <string name="about_update_github">העדכונים מגיעים דרך GitHub</string>
+    <string name="about_project">הפרויקט</string>
+    <string name="about_source">קוד מקור</string>
+    <string name="about_feedback">עזרה ומשוב</string>
+    <string name="about_privacy">פרטיות</string>
+    <string name="about_license">רישיון</string>
+    <string name="about_link_error">לא ניתן לפתוח את הקישור</string>
 </resources>

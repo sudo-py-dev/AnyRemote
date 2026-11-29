@@ -198,4 +198,14 @@
     <string name="crash_no_browser">Браузер не найден. Отчёт скопирован — вставьте его в новую задачу на GitHub.</string>
     <string name="crash_restart">Перезапустить</string>
     <string name="crash_close">Закрыть</string>
+
+    <string name="about_title">О приложении</string>
+    <string name="about_description">Управляйте телевизорами, кондиционерами, вентиляторами и другими устройствами с помощью встроенного ИК-передатчика телефона.</string>
+    <string name="about_update_github">Обновления приходят через GitHub</string>
+    <string name="about_project">Проект</string>
+    <string name="about_source">Исходный код</string>
+    <string name="about_feedback">Помощь и обратная связь</string>
+    <string name="about_privacy">Конфиденциальность</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_link_error">Не удалось открыть ссылку</string>
 </resources>

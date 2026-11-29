@@ -198,4 +198,14 @@
     <string name="crash_no_browser">Kein Browser gefunden. Der Bericht ist kopiert und kann in ein neues GitHub-Issue eingefügt werden.</string>
     <string name="crash_restart">App neu starten</string>
     <string name="crash_close">Schließen</string>
+
+    <string name="about_title">Über die App</string>
+    <string name="about_description">Steuere Fernseher, Klimaanlagen, Ventilatoren und mehr mit dem Infrarotsender deines Smartphones.</string>
+    <string name="about_update_github">Updates kommen über GitHub</string>
+    <string name="about_project">Projekt</string>
+    <string name="about_source">Quellcode</string>
+    <string name="about_feedback">Hilfe und Feedback</string>
+    <string name="about_privacy">Datenschutz</string>
+    <string name="about_license">Lizenz</string>
+    <string name="about_link_error">Link konnte nicht geöffnet werden</string>
 </resources>
