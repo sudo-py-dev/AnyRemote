@@ -122,15 +122,24 @@ fun AcLayout(
                 .fillMaxWidth()
                 .verticalScroll(scrollState)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
+        val sectionSpacing = Arrangement.spacedBy(12.dp)
         if (twoColumns) {
-            Row(contentModifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TemperaturePanel(state, protocol, dialSize, onChange, Modifier.weight(2f))
-                AcControls(state, protocol, onChange, Modifier.weight(3f))
+            Row(contentModifier, horizontalArrangement = sectionSpacing) {
+                Column(Modifier.weight(1f), verticalArrangement = sectionSpacing) {
+                    TemperaturePanel(state, protocol, dialSize, onChange)
+                    ModePanel(state, onChange)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = sectionSpacing) {
+                    FanSpeedPanel(state, onChange)
+                    if (protocol != AcProtocol.AMCOR) AirflowPanel(state, protocol, onChange)
+                }
             }
         } else {
-            Column(contentModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(contentModifier, verticalArrangement = sectionSpacing) {
                 TemperaturePanel(state, protocol, dialSize, onChange)
-                AcControls(state, protocol, onChange)
+                ModePanel(state, onChange)
+                FanSpeedPanel(state, onChange)
+                if (protocol != AcProtocol.AMCOR) AirflowPanel(state, protocol, onChange)
             }
         }
     }
@@ -142,7 +151,6 @@ private fun TemperaturePanel(
     protocol: AcProtocol,
     dialSize: Dp,
     onChange: (AcState) -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     fun setTemp(delta: Int) {
         val temp = (state.temp + delta).coerceIn(protocol.minTemp, protocol.maxTemp)
@@ -150,7 +158,7 @@ private fun TemperaturePanel(
     }
 
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
@@ -224,19 +232,6 @@ private fun TemperatureKeys(
     }
 }
 
-@Composable
-private fun AcControls(
-    state: AcState,
-    protocol: AcProtocol,
-    onChange: (AcState) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        ModePanel(state, onChange)
-        WindPanel(state, protocol, onChange)
-    }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModePanel(state: AcState, onChange: (AcState) -> Unit) {
@@ -270,43 +265,20 @@ private fun ModePanel(state: AcState, onChange: (AcState) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WindPanel(state: AcState, protocol: AcProtocol, onChange: (AcState) -> Unit) {
+private fun FanSpeedPanel(state: AcState, onChange: (AcState) -> Unit) {
     val power = state.power
-    val hasAirflow = protocol != AcProtocol.AMCOR
-    val electra = protocol == AcProtocol.ELECTRA
-    val options =
-        if (electra) listOf(AcToggle.TURBO, AcToggle.SWING_H)
-        else AcToggle.entries.filter { RemoteDatabase.hasAcOption(it.key) }
-    val hasSweep =
-        electra || RemoteDatabase.hasAcOption("wind_model") || RemoteDatabase.hasAcOption("swing")
-
-    RemoteSection(
-        title = stringResource(if (hasAirflow) R.string.airflow else R.string.ac_label_speed)
-    ) {
+    val scheme = MaterialTheme.colorScheme
+    RemoteSection(title = stringResource(R.string.ac_label_speed)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val density = LocalDensity.current
-            val fontScale = density.fontScale.coerceAtLeast(1f)
-            val featureColumns = (maxWidth.value / (64 * fontScale)).toInt().coerceIn(1, 4)
-            // Round down so the last key fits even at fractional screen densities.
-            val featureWidth =
-                Modifier.width(with(density) { (constraints.maxWidth / featureColumns).toDp() })
+            val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
             val speedColumns =
                 when {
-                    maxWidth.value >= 208 * fontScale -> 4
-                    maxWidth.value >= 104 * fontScale -> 2
+                    maxWidth >= 208.dp * fontScale -> 4
+                    maxWidth >= 104.dp * fontScale -> 2
                     else -> 1
                 }
-
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (hasAirflow) {
-                    Text(
-                        stringResource(R.string.ac_label_speed),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 speeds.chunked(speedColumns).forEach { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -314,7 +286,6 @@ private fun WindPanel(state: AcState, protocol: AcProtocol, onChange: (AcState) 
                     ) {
                         row.forEach { speed ->
                             val selected = power && state.speed == speed
-                            val scheme = MaterialTheme.colorScheme
                             RemoteButton(
                                 onClick = { onChange(state.copy(speed = speed)) },
                                 modifier =
@@ -337,58 +308,76 @@ private fun WindPanel(state: AcState, protocol: AcProtocol, onChange: (AcState) 
                         }
                     }
                 }
+            }
+        }
+    }
+}
 
-                if (hasAirflow) {
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement =
-                            Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        maxItemsInEachRow = featureColumns,
-                    ) {
-                        if (hasSweep) {
-                            OptionKey(
-                                icon = Icons.AutoMirrored.Filled.CompareArrows,
-                                label = stringResource(R.string.ac_label_sweep),
-                                selected = power && state.swing,
-                                enabled = power,
-                                onClick = { onChange(state.copy(swing = !state.swing)) },
-                                modifier = featureWidth,
-                                size = 48.dp,
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AirflowPanel(state: AcState, protocol: AcProtocol, onChange: (AcState) -> Unit) {
+    val power = state.power
+    val electra = protocol == AcProtocol.ELECTRA
+    val options =
+        if (electra) listOf(AcToggle.TURBO, AcToggle.SWING_H)
+        else AcToggle.entries.filter { RemoteDatabase.hasAcOption(it.key) }
+    val hasSweep =
+        electra || RemoteDatabase.hasAcOption("wind_model") || RemoteDatabase.hasAcOption("swing")
+
+    RemoteSection(title = stringResource(R.string.airflow)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val density = LocalDensity.current
+            val fontScale = density.fontScale.coerceAtLeast(1f)
+            val featureColumns = (maxWidth.value / (64 * fontScale)).toInt().coerceIn(1, 4)
+            val featureWidth =
+                Modifier.width(with(density) { (constraints.maxWidth / featureColumns).toDp() })
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                maxItemsInEachRow = featureColumns,
+            ) {
+                if (hasSweep) {
+                    OptionKey(
+                        icon = Icons.AutoMirrored.Filled.CompareArrows,
+                        label = stringResource(R.string.ac_label_sweep),
+                        selected = power && state.swing,
+                        enabled = power,
+                        onClick = { onChange(state.copy(swing = !state.swing)) },
+                        modifier = featureWidth,
+                        size = 48.dp,
+                    )
+                }
+                val fixedVane = !state.swing && state.swingPosition > 0
+                if (!electra)
+                    OptionKey(
+                        icon = Icons.Default.SyncAlt,
+                        label =
+                            stringResource(R.string.ac_label_direction) +
+                                if (fixedVane) " ${state.swingPosition}" else "",
+                        selected = power && fixedVane,
+                        enabled = power,
+                        onClick = {
+                            onChange(
+                                state.copy(
+                                    swing = false,
+                                    swingPosition = state.swingPosition % 5 + 1,
+                                )
                             )
-                        }
-                        val fixedVane = !state.swing && state.swingPosition > 0
-                        if (!electra)
-                            OptionKey(
-                                icon = Icons.Default.SyncAlt,
-                                label =
-                                    stringResource(R.string.ac_label_direction) +
-                                        if (fixedVane) " ${state.swingPosition}" else "",
-                                selected = power && fixedVane,
-                                enabled = power,
-                                onClick = {
-                                    onChange(
-                                        state.copy(
-                                            swing = false,
-                                            swingPosition = state.swingPosition % 5 + 1,
-                                        )
-                                    )
-                                },
-                                modifier = featureWidth,
-                                size = 48.dp,
-                            )
-                        options.forEach { option ->
-                            OptionKey(
-                                icon = option.icon,
-                                label = stringResource(option.label),
-                                selected = power && option.isOn(state),
-                                enabled = power,
-                                onClick = { onChange(option.toggle(state)) },
-                                modifier = featureWidth,
-                                size = 48.dp,
-                            )
-                        }
-                    }
+                        },
+                        modifier = featureWidth,
+                        size = 48.dp,
+                    )
+                options.forEach { option ->
+                    OptionKey(
+                        icon = option.icon,
+                        label = stringResource(option.label),
+                        selected = power && option.isOn(state),
+                        enabled = power,
+                        onClick = { onChange(option.toggle(state)) },
+                        modifier = featureWidth,
+                        size = 48.dp,
+                    )
                 }
             }
         }
