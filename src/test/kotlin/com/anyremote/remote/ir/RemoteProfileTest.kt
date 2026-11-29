@@ -19,7 +19,7 @@ class RemoteProfileTest {
                         1,
                         "Tadiran · Gree",
                         "popular",
-                        listOf("תדיראן"),
+                        listOf("תדיראן", "תאדיראן"),
                         RemoteProfile.AirConditioner(AcProtocol.GREE),
                     ),
                     Brand(
@@ -40,7 +40,7 @@ class RemoteProfileTest {
                         4,
                         "Gree",
                         "popular",
-                        listOf("גרי"),
+                        listOf("גרי", "格力", "グリー"),
                         RemoteProfile.AirConditioner(AcProtocol.GREE),
                     ),
                 ),
@@ -49,6 +49,14 @@ class RemoteProfileTest {
         for ((query, id) in
             mapOf(
                 "תַּדִירָאן" to 1,
+                "תאדיראן" to 1,
+                "תאדיראן gree" to 1,
+                "tadiram" to 1,
+                "tadiram gree" to 1,
+                "tadrian" to 1,
+                "tadira" to 1,
+                "格力" to 4,
+                "グリー" to 4,
                 "אלקטרה 17" to 2,
                 "003e ykr" to 2,
                 "tac 495" to 3,
@@ -58,6 +66,8 @@ class RemoteProfileTest {
         }
         assertEquals(setOf(1, 4), index.search("Gree").map { it.id }.toSet())
         assertTrue(index.search("32S327").isEmpty())
+        assertTrue(index.search("אלקטרה 18").isEmpty())
+        assertTrue(index.search("tadiram gree 18").isEmpty())
     }
 
     @Test
