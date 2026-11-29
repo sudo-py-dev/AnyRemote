@@ -96,10 +96,41 @@ class RemoteProfileTest {
             )
 
         assertEquals(listOf(3, 1, 2, 4), index.search(" ").map { it.id })
-        assertEquals(listOf(4, 3, 2, 1), index.search("vizio").map { it.id })
+        assertEquals(listOf(3, 4, 2, 1), index.search("vizio").map { it.id })
         assertEquals(listOf(4), index.search("V-5").map { it.id })
         assertTrue(index.search("…").isEmpty())
-        assertEquals(listOf(4, 3, 2, 1), index.search("vizio").map { it.id })
+        assertEquals(listOf(3, 4, 2, 1), index.search("vizio").map { it.id })
+    }
+
+    @Test
+    fun searchRanksNamesAliasesAndModelNumbersAcrossBrands() {
+        val index =
+            BrandSearchIndex(
+                DeviceType(
+                    1,
+                    "TV",
+                    listOf(
+                        Brand(1, "Samsung", "popular", listOf("三星", "סמסונג")),
+                        Brand(2, "Samsung QN-90D", "normal", listOf("三星", "סמסונג")),
+                        Brand(3, "Samsung QN-90B", "popular", listOf("三星")),
+                        Brand(4, "Panasonic TX-55", "normal", listOf("パナソニック")),
+                        Brand(5, "Panasonic TX-554", "popular"),
+                        Brand(6, "Westinghouse", "normal"),
+                        Brand(7, "Samsung QN-90DX", "popular"),
+                    ),
+                )
+            )
+
+        assertEquals(listOf(1, 3, 2), index.search("三星").map { it.id })
+        assertEquals(listOf(2), index.search("סמסונג QN90D").map { it.id })
+        assertEquals(listOf(2, 7), index.search("qn-90d samsnug").map { it.id })
+        assertEquals(listOf(2, 7), index.search("ＳＡＭＳＵＮＧ ＱＮ９０Ｄ").map { it.id })
+        assertEquals(listOf(2, 7), index.search("QN90D").map { it.id })
+        assertEquals(4, index.search("Panasonic TX 55").first().id)
+        assertEquals(listOf(4), index.search("パナソニック 55").map { it.id })
+        assertEquals(listOf(6), index.search("westnghous").map { it.id })
+        assertTrue(index.search("Samsung QN99D").isEmpty())
+        assertTrue(index.search("panasonic 54").isEmpty())
     }
 
     private fun bytes(pulses: IntArray, count: Int, isOne: (Int) -> Boolean) =
