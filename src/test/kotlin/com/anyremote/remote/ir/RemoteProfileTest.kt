@@ -86,7 +86,7 @@ class RemoteProfileTest {
                             "Vízio V5",
                             "normal",
                             listOf("V-5"),
-                            RemoteProfile.Nec(
+                            RemoteProfile.Buttons(
                                 ModelCommands(0, 255, mapOf(RemoteKey.POWER to 1)),
                                 RemoteKey.POWER,
                             ),
@@ -159,5 +159,22 @@ class RemoteProfileTest {
         val power = commands.pulses(RemoteKey.POWER)
         assertEquals(listOf(0xea, 0xc7, 0x17, 0xe8), bytes(power, 4) { power[it + 1] == 1690 })
         assertTrue(commands.pulses(RemoteKey.DIGIT_0).isEmpty())
+    }
+
+    @Test
+    fun samsungPowerRepeatsTheAddressAndUsesSamsungTimings() {
+        val commands =
+            ModelCommands(0x07, 0x07, mapOf(RemoteKey.POWER to 0x02), ButtonProtocol.SAMSUNG32)
+        val power = commands.pulses(RemoteKey.POWER)
+
+        assertEquals(68, power.size)
+        assertArrayEquals(intArrayOf(4500, 4500), power.copyOfRange(0, 2))
+        assertArrayEquals(intArrayOf(550, 46000), power.copyOfRange(66, 68))
+        for (bit in 0 until 32) {
+            assertEquals(550, power[2 + bit * 2])
+            assertTrue(power[3 + bit * 2] in listOf(550, 1650))
+        }
+        assertEquals(listOf(0x07, 0x07, 0x02, 0xfd), bytes(power, 4) { power[it + 1] == 1650 })
+        assertTrue(commands.pulses(RemoteKey.MUTE).isEmpty())
     }
 }

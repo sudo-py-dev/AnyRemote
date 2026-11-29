@@ -46,7 +46,7 @@ Download the standalone jar for [ktfmt 0.64](https://kotlin.github.io/ktfmt/). P
 
 See the [missing IR brands inventory](missing-ir-brands.md) for candidates and example captures.
 
-Edit `src/main/assets/remote.json` to add devices or brands. Each brand has a numeric `id`, a display name (`nameEn`), and a `category` used for search ranking. Keep existing device and brand IDs stable because favorites and launcher shortcuts use them. Add alternate names in `aliases` and model-specific signals in `ir`. For NEC, supply `address` and `secondAddress` as decimal bytes and map logical button names such as `POWER` to command bytes in `keys`. Pairing uses `POWER` by default. Set `testKey` when the remote uses a different button for pairing. For AC profiles, use `GREE`, `ELECTRA`, or `AMCOR` as the protocol. Kotlin handles signal encoding.
+Edit `src/main/assets/remote.json` to add devices or brands. Each brand has a numeric `id`, a display name (`nameEn`), and a `category` used for search ranking. Keep existing device and brand IDs stable because favorites and launcher shortcuts use them. Add alternate names in `aliases` and model-specific signals in `ir`. For `NEC`, supply `address` and `secondAddress` as decimal bytes. For `SAMSUNG32`, supply the single address byte. Both protocols map logical button names such as `POWER` to command bytes in `keys`. Pairing uses `POWER` by default. Set `testKey` when the remote uses a different button for pairing. For AC profiles, use `GREE`, `ELECTRA`, or `AMCOR` as the protocol. Kotlin handles signal encoding.
 
 ## TV converters and receivers
 

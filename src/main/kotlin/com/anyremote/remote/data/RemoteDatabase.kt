@@ -3,6 +3,7 @@ package com.anyremote.remote.data
 import android.content.Context
 import android.util.Log
 import com.anyremote.remote.ir.AcProtocol
+import com.anyremote.remote.ir.ButtonProtocol
 import com.anyremote.remote.ir.ModelCommands
 import com.anyremote.remote.ir.RemoteKey
 import org.json.JSONArray
@@ -12,7 +13,7 @@ object RemoteDatabase {
     sealed interface RemoteProfile {
         data class AirConditioner(val protocol: AcProtocol) : RemoteProfile
 
-        data class Nec(val commands: ModelCommands, val testKey: RemoteKey) : RemoteProfile
+        data class Buttons(val commands: ModelCommands, val testKey: RemoteKey) : RemoteProfile
     }
 
     data class Brand(
@@ -59,8 +60,10 @@ object RemoteDatabase {
     }
 
     private fun JSONObject.readProfile(): RemoteProfile {
-        val protocol = getString("protocol")
-        if (protocol != "NEC") return RemoteProfile.AirConditioner(AcProtocol.valueOf(protocol))
+        val protocolName = getString("protocol")
+        val protocol =
+            ButtonProtocol.entries.firstOrNull { it.name == protocolName }
+                ?: return RemoteProfile.AirConditioner(AcProtocol.valueOf(protocolName))
 
         val codes = getJSONObject("keys")
         val keys =
@@ -69,10 +72,13 @@ object RemoteDatabase {
             }
         val testKey = RemoteKey.valueOf(optString("testKey", RemoteKey.POWER.name))
         require(testKey in keys) { "Missing test command" }
-        return RemoteProfile.Nec(
-            ModelCommands(readByte("address"), readByte("secondAddress"), keys),
-            testKey,
-        )
+        val address = readByte("address")
+        val secondAddress =
+            when (protocol) {
+                ButtonProtocol.NEC -> readByte("secondAddress")
+                ButtonProtocol.SAMSUNG32 -> address
+            }
+        return RemoteProfile.Buttons(ModelCommands(address, secondAddress, keys, protocol), testKey)
     }
 
     private fun JSONObject.readByte(key: String): Int =

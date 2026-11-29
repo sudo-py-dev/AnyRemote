@@ -73,7 +73,7 @@ fun MatchIRScreen(
     val brand = remember(brandId, category) { category?.brands?.firstOrNull { it.id == brandId } }
 
     val profile = brand?.profile
-    val commands = (profile as? RemoteProfile.Nec)?.commands
+    val commands = (profile as? RemoteProfile.Buttons)?.commands
     val totalCodesets = if (profile != null || deviceId == 3) 1 else IrCodebook.CODESET_COUNT
     var codeset by rememberSaveable { mutableIntStateOf(1) }
     var testedCodeset by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -89,7 +89,7 @@ fun MatchIRScreen(
     }
 
     val testKey =
-        (profile as? RemoteProfile.Nec)?.testKey
+        (profile as? RemoteProfile.Buttons)?.testKey
             ?: when (deviceId) {
                 6 -> RemoteKey.SPEED_UP
                 8 -> RemoteKey.MUTE

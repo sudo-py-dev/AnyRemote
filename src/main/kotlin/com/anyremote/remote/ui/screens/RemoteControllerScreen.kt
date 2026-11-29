@@ -72,7 +72,7 @@ fun RemoteControllerScreen(
         scope.launch { IRTransmitter.send(context, pulses) }
     }
     val profile = brand?.profile
-    val commands = (profile as? RemoteProfile.Nec)?.commands
+    val commands = (profile as? RemoteProfile.Buttons)?.commands
     val onKey: (RemoteKey) -> Unit = { key ->
         send(commands?.pulses(key) ?: IrCodebook.pulses(deviceId, codeset, key))
     }

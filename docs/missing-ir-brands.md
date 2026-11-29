@@ -129,6 +129,83 @@ The remaining inventory includes raw timings, other protocols, captures with inc
 | Set-top and cable/satellite boxes | Rostelecom Wink STB | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Rostelecom/Rostelecom_Wink_STB.ir) |
 | Set-top and cable/satellite boxes | Starcom 9947 HD | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Starcom/Starcom_9947_HD.ir) |
 
+## Major-brand model coverage
+
+These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 encoder. Each profile includes only buttons with a captured command supported by the app. Appliance testing is pending.
+
+| Category | Profile | Capture |
+| --- | --- | --- |
+| TVs | Samsung AA59-00443A | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_AA59-00443A.ir) |
+| TVs | Samsung AA59-00580A | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_AA59-00580A.ir) |
+| TVs | Samsung BN59-01180A | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_BN59-01180A.ir) |
+| TVs | Samsung BN59-01301A | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_BN59-01301A.ir) |
+| TVs | Samsung BN59-01315J | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_BN59-01315J.ir) |
+| TVs | Samsung H6300 TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_H6300_TV.ir) |
+| TVs | Samsung UE26C4000PW | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UE26C4000PW.ir) |
+| TVs | Samsung UE32F4000 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UE32F4000.ir) |
+| TVs | Samsung UE48JU6490U | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UE48JU6490U.ir) |
+| TVs | Samsung UN40C5000QFXZA | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UN40C5000QFXZA.ir) |
+| TVs | Samsung UN60JU6500 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UN60JU6500.ir) |
+| TVs | Samsung UE75TU7125K | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_UE75TU7125K.ir) |
+| TVs | Samsung BN59-01358C | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Samsung/Samsung_BN59-01358C.ir) |
+| TVs | LG 24LJ4840 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_24LJ4840.ir) |
+| TVs | LG 32LF650V | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_32LF650V.ir) |
+| TVs | LG 75UJ6470 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_75UJ6470.ir) |
+| TVs | LG C1 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_C1.ir) |
+| TVs | LG 43NANO779PA | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_43NANO779PA.ir) |
+| TVs | LG OLED65C8PUA | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_OLED65C8PUA.ir) |
+| TVs | LG OLED48C37LA (LG OLED C3 models) | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_OLED48C37LA%20%28LG_OLED%20C3%20models%29.ir) |
+| TVs | LG 55UN7300AUD | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_55UN7300AUD.ir) |
+| TVs | Hisense 55K3201GUWUS | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_55K3201GUWUS.ir) |
+| TVs | Hisense 65K3300UW | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_65K3300UW.ir) |
+| TVs | Hisense 32A4HAU | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_32A4HAU.ir) |
+| TVs | Hisense 55E7KQ | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_55E7KQ.ir) |
+| TVs | Hisense 58R5 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_58R5.ir) |
+| TVs | Hisense 55U6K | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_55U6K.ir) |
+| TVs | Hisense U7G | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hisense/Hisense_U7G.ir) |
+| TVs | TCL Roku TV 55S405 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/TCL/TCL_Roku_TV_55S405.ir) |
+| TVs | TCL 50S423 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/TCL/TCL_50S423.ir) |
+| TVs | Vizio V405-H19 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Vizio/Vizio_V405-H19.ir) |
+| TVs | Vizio V705-G1 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Vizio/Vizio_V705-G1.ir) |
+| TVs | Vizio D43-C1 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Vizio/Vizio_D43-C1.ir) |
+| TVs | Vizio M70Q6-J03 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Vizio/Vizio_M70Q6-J03.ir) |
+| TVs | Sharp Aquos 32BG3E | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sharp/Sharp_Aquos_32BG3E.ir) |
+| TVs | Sharp Roku TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sharp/Sharp_Roku_TV.ir) |
+| TVs | Philips 40PFL6533 F7D | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Philips/Philips_40PFL6533_F7D.ir) |
+| TVs | Panasonic TH-43HS550K | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Panasonic/Panasonic_TH-43HS550K.ir) |
+| TVs | Toshiba 50C350LC | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Toshiba/Toshiba_50C350LC.ir) |
+| TVs | Haier L42C1180 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Haier/Haier_L42C1180.ir) |
+| TVs | Hitachi LE46H508 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hitachi/Hitachi_LE46H508.ir) |
+| TVs | Insignia NS-40D510NA17 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Insignia/Insignia_NS_40D510NA17.ir) |
+| TVs | JVC LT-49HW97U | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/JVC/JVC_LT-49HW97U.ir) |
+| TVs | Sanyo DP26640 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sanyo/Sanyo_DP26640.ir) |
+| TVs | Sanyo FW40R49FC | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sanyo/Sanyo_FW40R49FC.ir) |
+| TVs | RCA RT2471 AC | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/RCA/RCA_RT2471_AC.ir) |
+| TVs | RCA RLDED3258A-B | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/RCA/RCA_RLDED3258A-B.ir) |
+| Projectors | Acer H6517ST | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Acer/Acer_H6517ST.ir) |
+| Projectors | BenQ TH671ST | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/BenQ/BenQ_TH671ST.ir) |
+| Projectors | BenQ W2000w | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/BenQ/BenQ_W2000w.ir) |
+| Projectors | BenQ MH856UST | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/BenQ/BenQ_MH856UST.ir) |
+| Projectors | Epson EB-685Wi | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Epson/Epson_EB-685Wi.ir) |
+| Projectors | Epson EH-TW5650 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Epson/Epson_EHTW5650.ir) |
+| Projectors | Epson EB-695Wi | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Epson/Epson_EB-695Wi.ir) |
+| Projectors | Epson EB-X39 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Epson/Epson_EBX39.ir) |
+| Projectors | Epson EMP-822H | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Epson/Epson_EMP822H.ir) |
+| Projectors | Optoma UHZ45 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Optoma/Optoma_UHZ45.ir) |
+| Projectors | Optoma HD65 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Optoma/OPTOMA_HD65.ir) |
+| Projectors | ViewSonic M1 Mini Plus | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/ViewSonic/ViewSonic_M1_Mini_Plus.ir) |
+| A/V receivers | Harman Kardon BDS580 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Audio_and_Video_Receivers/Harman_Kardon/Harman%20Kardon_bds580.ir) |
+| A/V receivers | Onkyo RC627S | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Audio_and_Video_Receivers/Onkyo/Onkyo_RC627S.ir) |
+| A/V receivers | Yamaha WS19340 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Audio_and_Video_Receivers/Yamaha/Yamaha_WS19340.ir) |
+| A/V receivers | Yamaha RAV203 V473170 US | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Audio_and_Video_Receivers/Yamaha/Yamaha_RAV203_V473170_US.ir) |
+| Streaming boxes | Roku 3 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Streaming_Devices/Roku/Roku3.ir) |
+| Streaming boxes | Roku 2 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Streaming_Devices/Roku/Roku2.ir) |
+| Streaming boxes | Roku 4k | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Streaming_Devices/Roku/Roku_4k.ir) |
+| Streaming boxes | Roku SoundBridge | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Streaming_Devices/Roku/Roku_SoundBridge.ir) |
+| DVD players | LG AKB35840202 DVD | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/LG/LG_AKB35840202_DVD.ir) |
+| DVD players | LG DKS-6100Q | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/LG/LG_DKS-6100Q.ir) |
+| DVD players | Toshiba SE R0108 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/Toshiba/Toshiba_SE_R0108.ir) |
+
 ## TVs (64)
 
 | Brand | Example IR data |

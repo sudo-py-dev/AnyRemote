@@ -95,18 +95,31 @@ object IREncodingEngine {
         address: Int,
         command: Int,
         secondAddress: Int = address.inv(),
+    ): IntArray = compilePulseDistance32(address, secondAddress, command, 9000, 560, 1690, 20000)
+
+    fun compileSamsung32(address: Int, command: Int): IntArray =
+        compilePulseDistance32(address, address, command, 4500, 550, 1650, 46000)
+
+    private fun compilePulseDistance32(
+        address: Int,
+        secondAddress: Int,
+        command: Int,
+        headerMark: Int,
+        bitMark: Int,
+        oneSpace: Int,
+        trailingSpace: Int,
     ): IntArray {
-        val pulses = mutableListOf(9000, 4500)
+        val pulses = mutableListOf(headerMark, 4500)
         val data =
             (address and 0xFF) or
                 ((secondAddress and 0xFF) shl 8) or
                 ((command and 0xFF) shl 16) or
                 ((command.inv() and 0xFF) shl 24)
         for (i in 0..31) {
-            pulses += 560
-            pulses += if ((data shr i) and 1 == 1) 1690 else 560
+            pulses += bitMark
+            pulses += if ((data shr i) and 1 == 1) oneSpace else bitMark
         }
-        pulses += listOf(560, 20000)
+        pulses += listOf(bitMark, trailingSpace)
         return pulses.toIntArray()
     }
 }
