@@ -29,7 +29,7 @@ object ShortcutHelper {
     private fun shortcutId(deviceId: Int, brandId: Int) = "remote_${deviceId}_$brandId"
 
     fun syncSavedShortcut(context: Context, deviceId: Int, brandId: Int) {
-        val app = context.applicationContext
+        val app = LocaleManager.localizedAppContext(context)
         shortcutExecutor.execute {
             val manager = app.getSystemService(ShortcutManager::class.java) ?: return@execute
             val ids = listOf(shortcutId(deviceId, brandId))
@@ -53,24 +53,24 @@ object ShortcutHelper {
         deviceName: String,
         brandName: String,
     ) {
-        val app = context.applicationContext
+        val app = LocaleManager.localizedAppContext(context)
         shortcutExecutor.execute {
             if (!FavoriteManager.isFavorite(app, deviceId, brandId)) return@execute
             val message =
                 try {
                     when {
-                        !ShortcutManagerCompat.isRequestPinShortcutSupported(context) ->
-                            context.getString(R.string.shortcut_not_supported)
+                        !ShortcutManagerCompat.isRequestPinShortcutSupported(app) ->
+                            app.getString(R.string.shortcut_not_supported)
                         ShortcutManagerCompat.requestPinShortcut(
-                            context,
-                            buildShortcut(context, deviceId, brandId, deviceName, brandName),
+                            app,
+                            buildShortcut(app, deviceId, brandId, deviceName, brandName),
                             null,
-                        ) -> context.getString(R.string.shortcut_adding, "$brandName $deviceName")
-                        else -> context.getString(R.string.shortcut_not_supported)
+                        ) -> app.getString(R.string.shortcut_adding, "$brandName $deviceName")
+                        else -> app.getString(R.string.shortcut_not_supported)
                     }
                 } catch (e: Exception) {
                     Log.w(TAG, "Pinning shortcut failed", e)
-                    context.getString(R.string.shortcut_failed)
+                    app.getString(R.string.shortcut_failed)
                 }
             ContextCompat.getMainExecutor(app).execute {
                 Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
@@ -86,7 +86,7 @@ object ShortcutHelper {
         deviceName: String,
         brandName: String,
     ) {
-        val app = context.applicationContext
+        val app = LocaleManager.localizedAppContext(context)
         shortcutExecutor.execute {
             if (!FavoriteManager.isFavorite(app, deviceId, brandId)) return@execute
             try {

@@ -36,6 +36,19 @@ object LocaleManager {
         return prefs.getString(KEY_LANG, "system") ?: "system"
     }
 
+    /**
+     * The application context in the language chosen in Settings. Only activities apply that
+     * language themselves, so strings built outside one (toasts, launcher shortcuts) use this.
+     */
+    fun localizedAppContext(context: Context): Context {
+        val app = context.applicationContext
+        val lang = getSavedLanguage(app)
+        if (lang == "system") return app
+        val config = Configuration(app.resources.configuration)
+        config.setLocale(Locale.forLanguageTag(lang))
+        return app.createConfigurationContext(config)
+    }
+
     fun applyLocale(
         context: Context,
         lang: String,
