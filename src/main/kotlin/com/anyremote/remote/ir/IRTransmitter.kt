@@ -8,6 +8,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.annotation.StringRes
 import com.anyremote.remote.R
+import com.anyremote.remote.service.LocaleManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -54,7 +55,7 @@ object IRTransmitter {
     }
 
     private fun toast(context: Context, @StringRes message: Int) {
-        val app = context.applicationContext
+        val app = LocaleManager.localizedAppContext(context)
         Handler(Looper.getMainLooper()).post {
             Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
         }

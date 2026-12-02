@@ -54,3 +54,6 @@ release.keystore
 scratch/
 ktfmt.jar
 
+
+# Invariex scan reports
+.invariex/
