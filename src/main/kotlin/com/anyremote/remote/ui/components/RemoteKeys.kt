@@ -58,6 +58,12 @@ object RemoteDefaults {
     val IconSize = 24.dp
     val ContentMaxWidth = 440.dp
 
+    /**
+     * Disabled labels stay readable (an AC that is off still shows its mode and fan speed). Material's
+     * 0.38 gives about 2.3:1 on the light panels; 0.6 gives about 4:1.
+     */
+    const val DisabledLabelAlpha = 0.6f
+
     /** Hold this long before a repeating key starts auto-firing, then fire at this interval. */
     const val REPEAT_DELAY_MS = 400L
     const val REPEAT_INTERVAL_MS = 110L
@@ -157,7 +163,8 @@ fun RemoteButton(
     ) {
         CompositionLocalProvider(
             androidx.compose.material3.LocalContentColor provides
-                if (enabled) contentColor else contentColor.copy(alpha = 0.38f)
+                if (enabled) contentColor
+                else contentColor.copy(alpha = RemoteDefaults.DisabledLabelAlpha)
         ) {
             content()
         }
@@ -282,7 +289,7 @@ fun OptionKey(
             style = MaterialTheme.typography.labelMedium,
             color =
                 when {
-                    !enabled -> scheme.onSurface.copy(alpha = 0.38f)
+                    !enabled -> scheme.onSurface.copy(alpha = RemoteDefaults.DisabledLabelAlpha)
                     selected -> scheme.primary
                     else -> scheme.onSurfaceVariant
                 },
@@ -487,7 +494,10 @@ fun RockerKey(
         Text(
             label,
             style = MaterialTheme.typography.labelLarge,
-            color = scheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.38f),
+            color =
+                scheme.onSurfaceVariant.copy(
+                    alpha = if (enabled) 1f else RemoteDefaults.DisabledLabelAlpha
+                ),
         )
         RockerHalf(downIcon, downDescription, onDown, enabled, Modifier.weight(1f))
     }
