@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -37,7 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import com.anyremote.remote.R
+import com.anyremote.remote.crash.Browsers
 import com.anyremote.remote.data.BrandSearchIndex
 import com.anyremote.remote.data.MAX_BRAND_QUERY_LENGTH
 import com.anyremote.remote.data.RemoteDatabase.Brand
@@ -184,19 +185,19 @@ fun BrandSelectionPanel(
                     modifier = Modifier.padding(horizontal = 32.dp),
                 )
                 Spacer(Modifier.height(16.dp))
-                val uriHandler = LocalUriHandler.current
                 val context = LocalContext.current
+                val requestLabel = stringResource(R.string.request_brand)
                 val linkError = stringResource(R.string.about_link_error)
                 FilledTonalButton(
                     onClick = {
-                        try {
-                            uriHandler.openUri(remoteRequestUrl(query))
-                        } catch (_: IllegalArgumentException) {
+                        // A browser, not the GitHub app: only browsers fill in the issue form.
+                        val url = remoteRequestUrl(query).toUri()
+                        if (!Browsers.open(context, url, requestLabel)) {
                             Toast.makeText(context, linkError, Toast.LENGTH_SHORT).show()
                         }
                     }
                 ) {
-                    Text(stringResource(R.string.request_brand))
+                    Text(requestLabel)
                 }
             }
             return@Column
