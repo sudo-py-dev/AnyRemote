@@ -6,12 +6,12 @@ import android.os.Process
 import kotlin.system.exitProcess
 
 /**
- * Catches any exception the app does not handle, on every thread (coroutines included, since
- * their unhandled failures end up here too), saves a report and opens [CrashActivity].
+ * Catches any exception the app does not handle, on every thread (coroutines included, since their
+ * unhandled failures end up here too), saves a report and opens [CrashActivity].
  *
- * The report screen runs in its own process, so a broken app state can't crash it again. If
- * Android blocks the screen from opening (the crash happened in the background, for example in
- * a widget), the saved report opens the next time the app starts.
+ * The report screen runs in its own process, so a broken app state can't crash it again. If Android
+ * blocks the screen from opening (the crash happened in the background, for example in a widget),
+ * the saved report opens the next time the app starts.
  */
 internal class CrashHandler
 private constructor(
@@ -21,7 +21,10 @@ private constructor(
     companion object {
         fun install(context: Context) {
             Thread.setDefaultUncaughtExceptionHandler(
-                CrashHandler(context.applicationContext, Thread.getDefaultUncaughtExceptionHandler())
+                CrashHandler(
+                    context.applicationContext,
+                    Thread.getDefaultUncaughtExceptionHandler(),
+                )
             )
         }
     }
@@ -29,7 +32,9 @@ private constructor(
     override fun uncaughtException(thread: Thread, error: Throwable) {
         try {
             CrashReport.save(context, CrashReport.format(thread, error))
-            context.startActivity(CrashActivity.intent(context).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            context.startActivity(
+                CrashActivity.intent(context).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
         } catch (_: Throwable) {
             // Reporting failed too; Android's handler below still records the crash.
         }
