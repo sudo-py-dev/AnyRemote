@@ -18,6 +18,7 @@ The APK is in `build/outputs/apk/github/debug/`. To install it on a connected de
 | --- | --- | --- | --- |
 | `github` (default) | GitHub releases | Checks GitHub and installs from the app | Yes |
 | `fdroid` | F-Droid | Handled by the F-Droid client | None: no `INTERNET` permission |
+| `play` | Google Play | Handled by the store | None: no `INTERNET` permission |
 
 Both share all code in `src/main/`. The `github` flavor adds the internet, install and file-provider entries from `src/github/AndroidManifest.xml`, and `BuildConfig.IN_APP_UPDATES` switches the update check, dialog and Settings item off in `fdroid`. Build the F-Droid variant with `./gradlew assembleFdroidRelease`. F-Droid builds and signs it from the release tag using [`metadata/com.anyremote.remote.yml`](fdroid/com.anyremote.remote.yml), and the store listing comes from `fastlane/metadata/android/`.
 
@@ -27,6 +28,8 @@ Download the standalone jar for [ktfmt 0.64](https://kotlin.github.io/ktfmt/). P
 ./format.sh
 ./format.sh --check
 ```
+
+CI runs `./format.sh --check` with the same ktfmt version, so format before you push.
 
 ## Source layout
 
@@ -41,6 +44,8 @@ Download the standalone jar for [ktfmt 0.64](https://kotlin.github.io/ktfmt/). P
 ### Release builds
 
 `./gradlew assembleGithubRelease` produces a minified build. It is signed only when a password is available, either from the `ANYREMOTE_KEYSTORE_PASSWORD` environment variable or a `keystore.password` file in the project root, together with `release.keystore` (key alias `key0`). Without them you get an unsigned APK. Keystore and password files are git-ignored; never commit them.
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`. It signs with the `ANYREMOTE_KEYSTORE_BASE64` and `ANYREMOTE_KEYSTORE_PASSWORD` secrets of the `release` environment, which only `v*` tags can use. Releases are immutable once published, so a broken release gets a new version, not a replaced APK.
 
 ## Editing the remote catalog
 
