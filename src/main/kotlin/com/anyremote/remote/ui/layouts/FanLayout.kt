@@ -32,8 +32,10 @@ private enum class FanMode(val label: Int, val icon: ImageVector) {
 private const val MAX_SPEED = 4
 
 /**
- * IR fans don't report state, so speed, mode and oscillation here are the app's best guess from
- * what it sent. They reset when the screen is recreated from scratch.
+ * IR fans don't report state, so power, speed, mode and oscillation here are the app's best guess
+ * from what it sent. They reset when the screen is recreated from scratch. The controls never
+ * depend on that guess: the fan may already be on when the screen opens. A successful key other
+ * than power means it is on.
  */
 @Composable
 fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
@@ -50,7 +52,10 @@ fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
         sending = true
         scope.launch {
             try {
-                if (onKeyPressed(key)) onSent()
+                if (onKeyPressed(key)) {
+                    if (key != RemoteKey.POWER) power = true
+                    onSent()
+                }
             } finally {
                 sending = false
             }
@@ -88,7 +93,7 @@ fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
                     send(RemoteKey.SPEED_DOWN) { if (speed > 1) speed-- }
                 },
                 size = 64.dp,
-                enabled = power && !sending,
+                enabled = !sending,
             )
             PowerKey(
                 onClick = {
@@ -104,7 +109,7 @@ fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
                     send(RemoteKey.SPEED_UP) { if (speed < MAX_SPEED) speed++ }
                 },
                 size = 64.dp,
-                enabled = power && !sending,
+                enabled = !sending,
             )
         }
 
@@ -113,7 +118,7 @@ fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
                 icon = Icons.AutoMirrored.Filled.CompareArrows,
                 label = stringResource(R.string.oscillate),
                 selected = power && oscillate,
-                enabled = power && !sending,
+                enabled = !sending,
                 onClick = {
                     send(RemoteKey.OSCILLATE) { oscillate = !oscillate }
                 },
@@ -122,7 +127,7 @@ fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
                 icon = mode.icon,
                 label = modeName,
                 selected = power && mode != FanMode.NORMAL,
-                enabled = power && !sending,
+                enabled = !sending,
                 onClick = {
                     send(RemoteKey.MODE) { mode = mode.next() }
                 },

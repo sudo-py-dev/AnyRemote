@@ -18,9 +18,19 @@ import com.anyremote.remote.ui.components.*
 
 private const val MAX_VOLUME = 30
 
+/**
+ * IR receivers don't report state, so power, volume and source are the app's guess from what it
+ * sent. The controls never depend on that guess: the receiver may already be on when the screen
+ * opens. Any key other than power means it is on.
+ */
 @Composable
 fun AudioLayout(onKeyPressed: (RemoteKey) -> Unit) {
     var power by rememberSaveable { mutableStateOf(false) }
+
+    fun send(key: RemoteKey) {
+        power = true
+        onKeyPressed(key)
+    }
     var source by rememberSaveable { mutableStateOf(RemoteKey.SOURCE_BLUETOOTH) }
     var volume by rememberSaveable { mutableIntStateOf(15) }
 
@@ -69,20 +79,18 @@ fun AudioLayout(onKeyPressed: (RemoteKey) -> Unit) {
                 downDescription = stringResource(R.string.cd_volume_down),
                 onUp = {
                     if (volume < MAX_VOLUME) volume++
-                    onKeyPressed(RemoteKey.VOLUME_UP)
+                    send(RemoteKey.VOLUME_UP)
                 },
                 onDown = {
                     if (volume > 0) volume--
-                    onKeyPressed(RemoteKey.VOLUME_DOWN)
+                    send(RemoteKey.VOLUME_DOWN)
                 },
-                enabled = power,
             )
             IconKey(
                 Icons.AutoMirrored.Filled.VolumeOff,
                 stringResource(R.string.cd_mute),
-                { onKeyPressed(RemoteKey.MUTE) },
+                { send(RemoteKey.MUTE) },
                 size = 72.dp,
-                enabled = power,
             )
         }
 
@@ -92,9 +100,8 @@ fun AudioLayout(onKeyPressed: (RemoteKey) -> Unit) {
                 selected = source.takeIf { power },
                 onSelect = {
                     source = it
-                    onKeyPressed(it)
+                    send(it)
                 },
-                enabled = power,
             )
         }
     }
