@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – Controle remoto IR</string>
     <string name="settings">Configurações</string>
     <string name="no_brands_found">Nenhuma marca encontrada</string>
+    <string name="no_brands_hint">Peça no GitHub e ela poderá ser adicionada em uma atualização.</string>
+    <string name="request_brand">Solicitar esta marca</string>
     <string name="select_device_type">Tipo de dispositivo</string>
     <string name="select_device_subtitle">Selecione o tipo de dispositivo a controlar</string>
     <string name="pair_new_remote">Emparelhar controle</string>

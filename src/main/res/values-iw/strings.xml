@@ -3,6 +3,8 @@
     <string name="app_name">כל שלט</string>
     <string name="settings">הגדרות</string>
     <string name="no_brands_found">לא נמצאו מותגים</string>
+    <string name="no_brands_hint">בקש אותו ב-GitHub, והוא יכול להתווסף בעדכון.</string>
+    <string name="request_brand">בקשת המותג</string>
     <string name="select_device_type">בחר סוג מכשיר</string>
     <string name="select_device_subtitle">בחר את סוג המכשיר שברצונך לשלוט בו</string>
     <string name="pair_new_remote">צימוד שלט חדש</string>

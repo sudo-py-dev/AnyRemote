@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – 红外遥控器</string>
     <string name="settings">设置</string>
     <string name="no_brands_found">未找到品牌</string>
+    <string name="no_brands_hint">在 GitHub 上提出请求，后续更新中可能会添加。</string>
+    <string name="request_brand">请求添加此品牌</string>
     <string name="select_device_type">选择设备类型</string>
     <string name="select_device_subtitle">选择您想控制的设备类型</string>
     <string name="pair_new_remote">配对新遥控器</string>

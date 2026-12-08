@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – ИК-пульт</string>
     <string name="settings">Настройки</string>
     <string name="no_brands_found">Бренды не найдены</string>
+    <string name="no_brands_hint">Попросите добавить его на GitHub, и он может появиться в обновлении.</string>
+    <string name="request_brand">Запросить этот бренд</string>
     <string name="select_device_type">Выберите устройство</string>
     <string name="select_device_subtitle">Выберите тип управляемого устройства</string>
     <string name="pair_new_remote">Связать пульт</string>

@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – Telecomando IR</string>
     <string name="settings">Impostazioni</string>
     <string name="no_brands_found">Nessuna marca trovata</string>
+    <string name="no_brands_hint">Richiedila su GitHub e potrà essere aggiunta in un aggiornamento.</string>
+    <string name="request_brand">Richiedi questa marca</string>
     <string name="select_device_type">Seleziona dispositivo</string>
     <string name="select_device_subtitle">Seleziona il tipo di dispositivo da controllare</string>
     <string name="pair_new_remote">Associa telecomando</string>

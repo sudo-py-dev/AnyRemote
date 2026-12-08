@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – ريموت بالأشعة تحت الحمراء</string>
     <string name="settings">الإعدادات</string>
     <string name="no_brands_found">لم يتم العثور على علامات تجارية</string>
+    <string name="no_brands_hint">اطلبها على GitHub ويمكن إضافتها في تحديث قادم.</string>
+    <string name="request_brand">طلب هذه العلامة التجارية</string>
     <string name="select_device_type">اختر نوع الجهاز</string>
     <string name="select_device_subtitle">اختر نوع الجهاز الذي تريد التحكم به</string>
     <string name="pair_new_remote">إقران جهاز تحكم جديد</string>
