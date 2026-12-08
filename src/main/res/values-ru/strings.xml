@@ -185,7 +185,7 @@
     <string name="update_check">Проверить обновления</string>
     <string name="update_version">Версия %1$s</string>
     <string name="update_checking">Проверка обновлений…</string>
-    <string name="update_latest">Версия %1$s — последняя</string>
+    <string name="update_latest">У вас последняя версия: %1$s</string>
     <string name="update_check_failed">Не удалось проверить обновления. Нажмите, чтобы повторить.</string>
     <string name="update_fdroid">Обновления приходят через F-Droid</string>
     <string name="update_play">Обновления приходят через Google Play</string>
@@ -195,7 +195,7 @@
     <string name="crash_report_github">Сообщить на GitHub</string>
     <string name="crash_copy">Копировать отчёт</string>
     <string name="crash_copied">Отчёт скопирован</string>
-    <string name="crash_no_browser">Браузер не найден. Отчёт скопирован — вставьте его в новую задачу на GitHub.</string>
+    <string name="crash_no_browser">Браузер не найден. Отчёт скопирован: вставьте его в новую задачу на GitHub.</string>
     <string name="crash_restart">Перезапустить</string>
     <string name="crash_close">Закрыть</string>
 
