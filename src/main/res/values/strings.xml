@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote</string>
     <string name="settings">Settings</string>
     <string name="no_brands_found">No brands found</string>
+    <string name="no_brands_hint">Ask for it on GitHub and it can be added in an update.</string>
+    <string name="request_brand">Request this brand</string>
     <string name="select_device_type">Choose a device type</string>
     <string name="select_device_subtitle">Select the type of device you want to control</string>
     <string name="pair_new_remote">Set up remote</string>
@@ -93,9 +95,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">DSLR shutter release</string>
     <string name="camera_delay_instant">Instant</string>
-    <string name="camera_delay_2s">2s Delay</string>
-    <string name="camera_delay_5s">5s Delay</string>
-    <string name="camera_delay_10s">10s Delay</string>
     <string name="generic_timer">Timer</string>
     <string name="generic_mode">Mode</string>
     <string name="generic_speed_plus">Speed +</string>

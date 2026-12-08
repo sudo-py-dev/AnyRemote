@@ -1,5 +1,8 @@
 package com.anyremote.remote.ui.layouts
 
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -12,21 +15,29 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.anyremote.remote.R
 import com.anyremote.remote.ir.RemoteKey
 import com.anyremote.remote.ui.components.*
+import java.util.Locale
+
+/** "2 sec" in the app's language. The section is already titled "Delay". */
+private fun seconds(locale: Locale, value: Int): String =
+    MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
+        .format(Measure(value, MeasureUnit.SECOND))
 
 @Composable
 fun CameraLayout(onKeyPressed: (RemoteKey) -> Unit) {
     var shutterKey by rememberSaveable { mutableStateOf(RemoteKey.SHUTTER) }
+    val locale = LocalConfiguration.current.locales[0]
     val delays =
         listOf(
             RemoteKey.SHUTTER to stringResource(R.string.camera_delay_instant),
-            RemoteKey.SHUTTER_2S to stringResource(R.string.camera_delay_2s),
-            RemoteKey.SHUTTER_5S to stringResource(R.string.camera_delay_5s),
-            RemoteKey.SHUTTER_10S to stringResource(R.string.camera_delay_10s),
+            RemoteKey.SHUTTER_2S to seconds(locale, 2),
+            RemoteKey.SHUTTER_5S to seconds(locale, 5),
+            RemoteKey.SHUTTER_10S to seconds(locale, 10),
         )
     val scheme = MaterialTheme.colorScheme
 

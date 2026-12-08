@@ -3,6 +3,8 @@
     <string name="app_name">כל שלט</string>
     <string name="settings">הגדרות</string>
     <string name="no_brands_found">לא נמצאו מותגים</string>
+    <string name="no_brands_hint">בקש אותו ב-GitHub, והוא יכול להתווסף בעדכון.</string>
+    <string name="request_brand">בקשת המותג</string>
     <string name="select_device_type">בחר סוג מכשיר</string>
     <string name="select_device_subtitle">בחר את סוג המכשיר שברצונך לשלוט בו</string>
     <string name="pair_new_remote">צימוד שלט חדש</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">מפעיל סגר למצלמת DSLR</string>
     <string name="camera_delay_instant">מיידי</string>
-    <string name="camera_delay_2s">השהיה של 2 ש\'</string>
-    <string name="camera_delay_5s">השהיה של 5 ש\'</string>
-    <string name="camera_delay_10s">השהיה של 10 ש\'</string>
     <string name="generic_timer">טיימר</string>
     <string name="generic_mode">מצב</string>
     <string name="generic_speed_plus">מהירות +</string>

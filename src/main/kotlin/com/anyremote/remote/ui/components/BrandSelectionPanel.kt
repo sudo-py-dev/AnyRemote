@@ -1,16 +1,20 @@
 package com.anyremote.remote.ui.components
 
+import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -23,21 +27,39 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import com.anyremote.remote.R
+import com.anyremote.remote.crash.Browsers
 import com.anyremote.remote.data.BrandSearchIndex
 import com.anyremote.remote.data.MAX_BRAND_QUERY_LENGTH
 import com.anyremote.remote.data.RemoteDatabase.Brand
 import com.anyremote.remote.data.RemoteDatabase.DeviceType
 import com.anyremote.remote.ui.helpers.rememberVibratingHapticFeedback
 import com.anyremote.remote.util.limitCodePoints
+import java.net.URLEncoder
 import kotlinx.coroutines.flow.first
+
+// .github/ISSUE_TEMPLATE/remote_request.yml; "brand" is the id of its brand field.
+private const val REMOTE_REQUEST_URL =
+    "https://github.com/sudo-py-dev/AnyRemote/issues/new?template=remote_request.yml"
+
+/** The remote request form with the searched brand filled in. */
+internal fun remoteRequestUrl(brand: String): String {
+    fun encode(text: String) = URLEncoder.encode(text, Charsets.UTF_8.name())
+    val name = brand.trim()
+    return "$REMOTE_REQUEST_URL&title=${encode("Remote: $name")}&brand=${encode(name)}"
+}
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -99,7 +121,21 @@ fun BrandSelectionPanel(
         TextField(
             value = searchQuery,
             onValueChange = { searchQuery = it.limitCodePoints(MAX_BRAND_QUERY_LENGTH) },
-            placeholder = { Text(stringResource(R.string.search_placeholder)) },
+            placeholder = {
+                // One line, so the field keeps its height; shrink a long hint before cutting it.
+                val color = LocalContentColor.current
+                Text(
+                    stringResource(R.string.search_placeholder),
+                    color = { color },
+                    autoSize =
+                        TextAutoSize.StepBased(
+                            minFontSize = 12.sp,
+                            maxFontSize = MaterialTheme.typography.bodyLarge.fontSize,
+                        ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
@@ -126,8 +162,13 @@ fun BrandSelectionPanel(
         )
 
         if (filteredBrands.isEmpty()) {
+            // Scrolls so the request button stays reachable on landscape phones.
             Column(
-                modifier = Modifier.fillMaxWidth().padding(top = 64.dp),
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = 64.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(
@@ -142,6 +183,29 @@ fun BrandSelectionPanel(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.no_brands_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                )
+                Spacer(Modifier.height(16.dp))
+                val context = LocalContext.current
+                val requestLabel = stringResource(R.string.request_brand)
+                val linkError = stringResource(R.string.about_link_error)
+                FilledTonalButton(
+                    onClick = {
+                        // A browser, not the GitHub app: only browsers fill in the issue form.
+                        val url = remoteRequestUrl(query).toUri()
+                        if (!Browsers.open(context, url, requestLabel)) {
+                            Toast.makeText(context, linkError, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                ) {
+                    Text(requestLabel)
+                }
             }
             return@Column
         }

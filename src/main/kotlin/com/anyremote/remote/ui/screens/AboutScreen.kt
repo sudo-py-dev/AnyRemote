@@ -14,13 +14,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.anyremote.remote.BuildConfig
 import com.anyremote.remote.R
+import com.anyremote.remote.crash.Browsers
 import kotlinx.coroutines.launch
 
 private const val PROJECT_URL = "https://github.com/sudo-py-dev/AnyRemote"
@@ -37,6 +40,15 @@ fun AboutScreen(onBackClick: () -> Unit) {
         try {
             uriHandler.openUri(url)
         } catch (_: IllegalArgumentException) {
+            scope.launch { snackbar.showSnackbar(linkError) }
+        }
+    }
+
+    // Issue forms open in a browser: the GitHub app shows a blank issue without the templates.
+    val context = LocalContext.current
+    val feedbackLabel = stringResource(R.string.about_feedback)
+    fun openIssueForms() {
+        if (!Browsers.open(context, "$PROJECT_URL/issues/new/choose".toUri(), feedbackLabel)) {
             scope.launch { snackbar.showSnackbar(linkError) }
         }
     }
@@ -118,8 +130,8 @@ fun AboutScreen(onBackClick: () -> Unit) {
                     )
                     SettingsItem(
                         icon = Icons.Outlined.Feedback,
-                        title = stringResource(R.string.about_feedback),
-                        onClick = { openLink("$PROJECT_URL/issues/new/choose") },
+                        title = feedbackLabel,
+                        onClick = { openIssueForms() },
                     )
                     SettingsItem(
                         icon = Icons.Outlined.PrivacyTip,

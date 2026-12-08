@@ -34,8 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,7 +82,9 @@ private fun loadSavedRemotes(context: android.content.Context): List<SavedRemote
         // Favorites are stored as a set; sort so tiles don't shuffle between launches.
         .sortedBy { it.name.lowercase() }
 
-@OptIn(ExperimentalMaterial3Api::class)
+private val CompactHeight = 480.dp
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun DashboardScreen(
     onDeviceSelected: (deviceId: Int, brandId: Int) -> Unit,
@@ -143,44 +148,57 @@ fun DashboardScreen(
         return
     }
 
+    // A phone in landscape is under 480dp tall. There the app bar scrolls away with the content,
+    // and it steps aside while the keyboard is open, or the brand search field has no room left.
+    val windowHeight =
+        with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val compactHeight = windowHeight < CompactHeight
+    val scrollBehavior = if (compactHeight) TopAppBarDefaults.enterAlwaysScrollBehavior() else null
+    val hideTopBar = compactHeight && WindowInsets.isImeVisible
+
     Scaffold(
+        modifier =
+            if (scrollBehavior != null) Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+            else Modifier,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        selectedDevice?.localizedName()
-                            ?: if (addingRemote) stringResource(R.string.select_device_type)
-                            else stringResource(R.string.app_name),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                navigationIcon = {
-                    if (selectedDevice != null || addingRemote) {
-                        IconButton(
-                            onClick = {
-                                if (selectedDevice != null) selectedDevice = null
-                                else addingRemote = false
+            if (!hideTopBar)
+                TopAppBar(
+                    scrollBehavior = scrollBehavior,
+                    title = {
+                        Text(
+                            selectedDevice?.localizedName()
+                                ?: if (addingRemote) stringResource(R.string.select_device_type)
+                                else stringResource(R.string.app_name),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    navigationIcon = {
+                        if (selectedDevice != null || addingRemote) {
+                            IconButton(
+                                onClick = {
+                                    if (selectedDevice != null) selectedDevice = null
+                                    else addingRemote = false
+                                }
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(R.string.back),
+                                )
                             }
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back),
-                            )
                         }
-                    }
-                },
-                actions = {
-                    if (!addingRemote) {
-                        IconButton(onClick = onSettingsClick) {
-                            Icon(
-                                Icons.Outlined.Settings,
-                                contentDescription = stringResource(R.string.settings),
-                            )
+                    },
+                    actions = {
+                        if (!addingRemote) {
+                            IconButton(onClick = onSettingsClick) {
+                                Icon(
+                                    Icons.Outlined.Settings,
+                                    contentDescription = stringResource(R.string.settings),
+                                )
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
         },
         floatingActionButton = {
             AnimatedVisibility(

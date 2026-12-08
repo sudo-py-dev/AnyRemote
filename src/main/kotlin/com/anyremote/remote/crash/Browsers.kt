@@ -37,6 +37,20 @@ internal object Browsers {
             .putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.drop(1).toTypedArray())
     }
 
+    /**
+     * Opens [url] with [intentFor]. Use it for issue forms, which only browsers prefill. False when
+     * no browser is installed or it couldn't be started.
+     */
+    fun open(context: Context, url: Uri, chooserTitle: CharSequence): Boolean {
+        return try {
+            val intent = intentFor(context, url, chooserTitle) ?: return false
+            context.startActivity(intent)
+            true
+        } catch (_: RuntimeException) {
+            false
+        }
+    }
+
     private fun browserPackages(context: Context): List<String> =
         context.packageManager
             .activitiesFor(probe, PackageManager.MATCH_ALL)

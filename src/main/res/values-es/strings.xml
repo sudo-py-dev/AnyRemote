@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – Mando infrarrojo</string>
     <string name="settings">Configuración</string>
     <string name="no_brands_found">No se encontraron marcas</string>
+    <string name="no_brands_hint">Pídela en GitHub y se podrá añadir en una actualización.</string>
+    <string name="request_brand">Solicitar esta marca</string>
     <string name="select_device_type">Seleccionar tipo</string>
     <string name="select_device_subtitle">Selecciona el tipo de dispositivo a controlar</string>
     <string name="pair_new_remote">Emparejar mando</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">Disparador DSLR</string>
     <string name="camera_delay_instant">Instantáneo</string>
-    <string name="camera_delay_2s">Retraso 2s</string>
-    <string name="camera_delay_5s">Retraso 5s</string>
-    <string name="camera_delay_10s">Retraso 10s</string>
     <string name="generic_timer">Temporizador</string>
     <string name="generic_mode">Modo</string>
     <string name="generic_speed_plus">Velocidad +</string>

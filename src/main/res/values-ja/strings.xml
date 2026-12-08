@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – 赤外線リモコン</string>
     <string name="settings">設定</string>
     <string name="no_brands_found">ブランドが見つかりません</string>
+    <string name="no_brands_hint">GitHub でリクエストすると、今後のアップデートで追加される場合があります。</string>
+    <string name="request_brand">このブランドをリクエスト</string>
     <string name="select_device_type">デバイスタイプを選択</string>
     <string name="select_device_subtitle">制御したいデバイスのタイプを選択してください</string>
     <string name="pair_new_remote">新しいリモコンのペアリング</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">Dslrシャッターリリース</string>
     <string name="camera_delay_instant">即時快門</string>
-    <string name="camera_delay_2s">2秒遅延</string>
-    <string name="camera_delay_5s">5秒遅延</string>
-    <string name="camera_delay_10s">10秒遅延</string>
     <string name="generic_timer">タイマー</string>
     <string name="generic_mode">モード</string>
     <string name="generic_speed_plus">スピード +</string>

@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – IR-Fernbedienung</string>
     <string name="settings">Einstellungen</string>
     <string name="no_brands_found">Keine Marken gefunden</string>
+    <string name="no_brands_hint">Frag auf GitHub danach, dann kann sie mit einem Update hinzukommen.</string>
+    <string name="request_brand">Diese Marke anfragen</string>
     <string name="select_device_type">Gerätetyp wählen</string>
     <string name="select_device_subtitle">Wählen Sie den zu steuernden Gerätetyp</string>
     <string name="pair_new_remote">Fernbedienung koppeln</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">DSLR-Auslöser</string>
     <string name="camera_delay_instant">Sofort</string>
-    <string name="camera_delay_2s">2s Verzögerung</string>
-    <string name="camera_delay_5s">5s Verzögerung</string>
-    <string name="camera_delay_10s">10s Verzögerung</string>
     <string name="generic_timer">Timer</string>
     <string name="generic_mode">Modus</string>
     <string name="generic_speed_plus">Geschwindigkeit +</string>

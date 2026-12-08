@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – Controle remoto IR</string>
     <string name="settings">Configurações</string>
     <string name="no_brands_found">Nenhuma marca encontrada</string>
+    <string name="no_brands_hint">Peça no GitHub e ela poderá ser adicionada em uma atualização.</string>
+    <string name="request_brand">Solicitar esta marca</string>
     <string name="select_device_type">Tipo de dispositivo</string>
     <string name="select_device_subtitle">Selecione o tipo de dispositivo a controlar</string>
     <string name="pair_new_remote">Emparelhar controle</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">Disparador DSLR</string>
     <string name="camera_delay_instant">Instantâneo</string>
-    <string name="camera_delay_2s">Atraso 2s</string>
-    <string name="camera_delay_5s">Atraso 5s</string>
-    <string name="camera_delay_10s">Atraso 10s</string>
     <string name="generic_timer">Temporizador</string>
     <string name="generic_mode">Modo</string>
     <string name="generic_speed_plus">Velocidade +</string>

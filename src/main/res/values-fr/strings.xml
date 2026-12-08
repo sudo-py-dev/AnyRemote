@@ -3,6 +3,8 @@
     <string name="app_name">AnyRemote – Télécommande IR</string>
     <string name="settings">Paramètres</string>
     <string name="no_brands_found">Aucune marque trouvée</string>
+    <string name="no_brands_hint">Demandez-la sur GitHub pour qu’elle soit ajoutée dans une mise à jour.</string>
+    <string name="request_brand">Demander cette marque</string>
     <string name="select_device_type">Choisir un type d\'appareil</string>
     <string name="select_device_subtitle">Sélectionnez le type d\'appareil</string>
     <string name="pair_new_remote">Appairer la télécommande</string>
@@ -92,9 +94,6 @@
     <string name="audio_source_aux">AUX</string>
     <string name="camera_dslr_shutter">Déclencheur DSLR</string>
     <string name="camera_delay_instant">Instantané</string>
-    <string name="camera_delay_2s">Retardateur 2s</string>
-    <string name="camera_delay_5s">Retardateur 5s</string>
-    <string name="camera_delay_10s">Retardateur 10s</string>
     <string name="generic_timer">Minuteur</string>
     <string name="generic_mode">Mode</string>
     <string name="generic_speed_plus">Vitesse +</string>

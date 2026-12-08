@@ -151,20 +151,12 @@ fun MatchIRScreen(
             )
         }
     ) { innerPadding ->
-        Box(
-            modifier =
-                Modifier.fillMaxSize().padding(innerPadding).verticalScroll(rememberScrollState()),
-            contentAlignment = Alignment.TopCenter,
-        ) {
+        // Which device we're pairing, and what to do.
+        val summary: @Composable () -> Unit = {
             Column(
-                modifier =
-                    Modifier.widthIn(max = RemoteDefaults.ContentMaxWidth)
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(32.dp),
             ) {
-                // Which device we're pairing.
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Surface(
                         shape = CircleShape,
@@ -199,7 +191,15 @@ fun MatchIRScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                 )
+            }
+        }
 
+        // The test button and the code set switcher.
+        val controls: @Composable () -> Unit = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(32.dp),
+            ) {
                 RemoteButton(
                     onClick = {
                         if (!sendingTest && testedCodeset == null) {
@@ -302,27 +302,71 @@ fun MatchIRScreen(
                             )
                         }
                     }
+            }
+        }
 
-                if (totalCodesets > 1)
-                    Surface(
-                        shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
-                            Icon(
-                                Icons.Outlined.Info,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                            Spacer(Modifier.width(16.dp))
-                            Text(
-                                stringResource(R.string.info_banner_text),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+        val tip: @Composable () -> Unit = {
+            if (totalCodesets > 1)
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
+                        Icon(
+                            Icons.Outlined.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                        Spacer(Modifier.width(16.dp))
+                        Text(
+                            stringResource(R.string.info_banner_text),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
+                }
+        }
+
+        BoxWithConstraints(Modifier.fillMaxSize().padding(innerPadding)) {
+            // A phone in landscape: side by side, so the test button is on screen without
+            // scrolling past the instructions.
+            val sideBySide = maxWidth >= 600.dp && maxHeight < 480.dp
+            Box(
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                if (sideBySide) {
+                    Row(
+                        modifier =
+                            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(32.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(24.dp),
+                        ) {
+                            summary()
+                            tip()
+                        }
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { controls() }
+                    }
+                } else {
+                    Column(
+                        modifier =
+                            Modifier.widthIn(max = RemoteDefaults.ContentMaxWidth)
+                                .fillMaxWidth()
+                                .padding(horizontal = 24.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(32.dp),
+                    ) {
+                        summary()
+                        controls()
+                        tip()
+                    }
+                }
             }
         }
     }
