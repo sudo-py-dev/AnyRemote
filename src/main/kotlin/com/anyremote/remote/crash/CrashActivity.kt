@@ -61,7 +61,10 @@ import com.anyremote.remote.ui.theme.AnyRemoteTheme
 /** Shows the report for a crash and lets the user copy it or open a GitHub issue with it. */
 class CrashActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
-        val language = runCatching { LocaleManager.getSavedLanguage(newBase) }.getOrDefault("system")
+        val language = runCatching {
+            LocaleManager.getSavedLanguage(newBase)
+        }
+            .getOrDefault("system")
         super.attachBaseContext(LocaleManager.applyLocale(newBase, language))
     }
 
@@ -121,8 +124,8 @@ class CrashActivity : ComponentActivity() {
     private fun dynamicColorsWork(dark: Boolean): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             runCatching {
-                    if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
-                }
+                if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
+            }
                 .isSuccess
 
     override fun onDestroy() {
@@ -229,8 +232,7 @@ private fun CrashScreen(
                                 fontFamily = FontFamily.Monospace,
                                 softWrap = false,
                                 modifier =
-                                    Modifier.horizontalScroll(rememberScrollState())
-                                        .padding(16.dp),
+                                    Modifier.horizontalScroll(rememberScrollState()).padding(16.dp),
                             )
                         }
                     }
@@ -251,7 +253,10 @@ private fun CrashScreen(
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.crash_copy))
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
                     TextButton(onClick = onClose) { Text(stringResource(R.string.crash_close)) }
                     TextButton(onClick = onRestart) { Text(stringResource(R.string.crash_restart)) }
                 }

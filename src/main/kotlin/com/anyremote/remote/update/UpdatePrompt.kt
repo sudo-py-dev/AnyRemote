@@ -118,8 +118,7 @@ internal fun UpdatePrompt() {
             ) {
                 Text(
                     stringResource(
-                        if (readyApk != null) R.string.update_install
-                        else R.string.update_download
+                        if (readyApk != null) R.string.update_install else R.string.update_download
                     )
                 )
             }

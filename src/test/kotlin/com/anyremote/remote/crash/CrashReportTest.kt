@@ -44,7 +44,17 @@ class CrashReportTest {
                 "https://example.com/u/123?token=abc in /data/user/0/com.anyremote.remote/files/a.json " +
                 "from 192.168.1.20 (AA:BB:CC:DD:EE:FF) phone 0541234567 named 'Den'"
         val scrubbed = CrashReport.scrub(message)
-        listOf("Living room", "jane", "example.com", "token", "/data/", "192.168", "AA:BB", "0541234567", "Den")
+        listOf(
+                "Living room",
+                "jane",
+                "example.com",
+                "token",
+                "/data/",
+                "192.168",
+                "AA:BB",
+                "0541234567",
+                "Den",
+            )
             .forEach { assertFalse("leaked $it in $scrubbed", scrubbed.contains(it)) }
         assertTrue(scrubbed.contains("\"<text>\""))
         assertTrue(scrubbed.contains("<email>"))
@@ -65,7 +75,10 @@ class CrashReportTest {
         val text = report(IllegalStateException("one\nFake: line\r\n" + "x".repeat(5000)))
         val first = text.substringAfter("\n\n").lines().first()
         assertFalse(text.contains("\nFake: line"))
-        assertTrue(first.length <= "java.lang.IllegalStateException: ".length + CrashReport.MAX_MESSAGE_CHARS)
+        assertTrue(
+            first.length <=
+                "java.lang.IllegalStateException: ".length + CrashReport.MAX_MESSAGE_CHARS
+        )
     }
 
     @Test
@@ -76,7 +89,10 @@ class CrashReportTest {
             Array(500) { StackTraceElement("com.anyremote.remote.Deep", "call$it", "Deep.kt", it) }
         val text = report(error)
         assertTrue(text.length <= CrashReport.MAX_REPORT_CHARS)
-        assertEquals(CrashReport.MAX_CAUSES - 1, text.lines().count { it.startsWith("Caused by: ") })
+        assertEquals(
+            CrashReport.MAX_CAUSES - 1,
+            text.lines().count { it.startsWith("Caused by: ") },
+        )
         assertTrue(text.contains("\t… ${500 - CrashReport.MAX_FRAMES} more"))
         assertTrue(text.contains("… more causes omitted"))
     }
@@ -93,8 +109,14 @@ class CrashReportTest {
     @Test
     fun titleNamesTheRootCause() {
         val error = RuntimeException("wrapper", IllegalArgumentException("bad brand id"))
-        assertEquals("Crash: IllegalArgumentException: bad brand id", CrashReport.title(report(error)))
-        assertEquals("Crash: NullPointerException", CrashReport.title(report(NullPointerException())))
+        assertEquals(
+            "Crash: IllegalArgumentException: bad brand id",
+            CrashReport.title(report(error)),
+        )
+        assertEquals(
+            "Crash: NullPointerException",
+            CrashReport.title(report(NullPointerException())),
+        )
     }
 
     @Test

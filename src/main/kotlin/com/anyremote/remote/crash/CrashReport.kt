@@ -13,8 +13,8 @@ import java.net.URLEncoder
  * A report holds only what is needed to find the bug: the app version, Android version, phone
  * model, whether the crash was on the main thread, and the error types with their code locations.
  * Error messages can quote user data (remote names, links, file paths), so they are scrubbed and
- * shortened. Nothing else about the user or their saved remotes is included, and every part has
- * a size limit so a runaway error can't produce a huge report.
+ * shortened. Nothing else about the user or their saved remotes is included, and every part has a
+ * size limit so a runaway error can't produce a huge report.
  */
 internal object CrashReport {
     private const val FILE_NAME = "last-crash.txt"
@@ -97,10 +97,10 @@ internal object CrashReport {
         )
 
     /**
-     * Removes what could identify the user or quote their data from an error message: links,
-     * email addresses, file paths, network addresses, long numbers and quoted text (which is
-     * usually something the user typed, such as a remote name). Line breaks and control
-     * characters are removed so a message can't add fake lines to the report.
+     * Removes what could identify the user or quote their data from an error message: links, email
+     * addresses, file paths, network addresses, long numbers and quoted text (which is usually
+     * something the user typed, such as a remote name). Line breaks and control characters are
+     * removed so a message can't add fake lines to the report.
      */
     internal fun scrub(text: String): String {
         var result = text.replace(Regex("[\\p{Cntrl}\\u2028\\u2029]+"), " ")
@@ -113,7 +113,10 @@ internal object CrashReport {
     /** One-line summary of the root cause, used as the issue title. */
     fun title(report: String): String {
         val cause =
-            report.lineSequence().lastOrNull { it.startsWith("Caused by: ") }?.removePrefix("Caused by: ")
+            report
+                .lineSequence()
+                .lastOrNull { it.startsWith("Caused by: ") }
+                ?.removePrefix("Caused by: ")
                 ?: report.substringAfter("\n\n", "").lineSequence().firstOrNull().orEmpty()
         val name = cause.substringBefore(':').substringAfterLast('.')
         val message = cause.substringAfter(':', "").trim()
@@ -140,25 +143,25 @@ internal object CrashReport {
     // Kept out of backups: a crash report is only for the device it happened on.
     private fun file(context: Context) = File(context.noBackupFilesDir, FILE_NAME)
 
-    fun save(context: Context, report: String) = file(context).writeText(report.take(MAX_REPORT_CHARS))
+    fun save(context: Context, report: String) =
+        file(context).writeText(report.take(MAX_REPORT_CHARS))
 
-    fun pending(context: Context): String? =
-        runCatching {
-                val file = file(context)
-                if (!file.isFile) return null
-                file.bufferedReader().use { reader ->
-                    val buffer = CharArray(MAX_REPORT_CHARS)
-                    var total = 0
-                    while (total < buffer.size) {
-                        val count = reader.read(buffer, total, buffer.size - total)
-                        if (count < 0) break
-                        total += count
-                    }
-                    String(buffer, 0, total)
-                }
+    fun pending(context: Context): String? = runCatching {
+        val file = file(context)
+        if (!file.isFile) return null
+        file.bufferedReader().use { reader ->
+            val buffer = CharArray(MAX_REPORT_CHARS)
+            var total = 0
+            while (total < buffer.size) {
+                val count = reader.read(buffer, total, buffer.size - total)
+                if (count < 0) break
+                total += count
             }
-            .getOrNull()
-            ?.takeIf { it.isNotBlank() }
+            String(buffer, 0, total)
+        }
+    }
+        .getOrNull()
+        ?.takeIf { it.isNotBlank() }
 
     fun clear(context: Context) {
         file(context).delete()
