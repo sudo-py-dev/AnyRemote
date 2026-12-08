@@ -12,6 +12,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -33,7 +34,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.anyremote.remote.R
 import com.anyremote.remote.data.BrandSearchIndex
 import com.anyremote.remote.data.MAX_BRAND_QUERY_LENGTH
@@ -115,7 +118,21 @@ fun BrandSelectionPanel(
         TextField(
             value = searchQuery,
             onValueChange = { searchQuery = it.limitCodePoints(MAX_BRAND_QUERY_LENGTH) },
-            placeholder = { Text(stringResource(R.string.search_placeholder)) },
+            placeholder = {
+                // One line, so the field keeps its height; shrink a long hint before cutting it.
+                val color = LocalContentColor.current
+                Text(
+                    stringResource(R.string.search_placeholder),
+                    color = { color },
+                    autoSize =
+                        TextAutoSize.StepBased(
+                            minFontSize = 12.sp,
+                            maxFontSize = MaterialTheme.typography.bodyLarge.fontSize,
+                        ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {

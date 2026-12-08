@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -45,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.anyremote.remote.R
 import com.anyremote.remote.ir.RemoteKey
 import com.anyremote.remote.ui.helpers.pressScale
@@ -59,8 +62,8 @@ object RemoteDefaults {
     val ContentMaxWidth = 440.dp
 
     /**
-     * Disabled labels stay readable (an AC that is off still shows its mode and fan speed). Material's
-     * 0.38 gives about 2.3:1 on the light panels; 0.6 gives about 4:1.
+     * Disabled labels stay readable (an AC that is off still shows its mode and fan speed).
+     * Material's 0.38 gives about 2.3:1 on the light panels; 0.6 gives about 4:1.
      */
     const val DisabledLabelAlpha = 0.6f
 
@@ -379,7 +382,22 @@ fun <T> SegmentedSelector(
                 },
                 shape = SegmentedButtonDefaults.itemShape(index, options.size),
                 enabled = enabled,
-                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = {
+                    // Segments share the width equally: shrink a long label ("Bluetooth")
+                    // before cutting it off.
+                    val color = LocalContentColor.current
+                    Text(
+                        label,
+                        color = { color },
+                        autoSize =
+                            TextAutoSize.StepBased(
+                                minFontSize = 11.sp,
+                                maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+                            ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
             )
         }
     }
