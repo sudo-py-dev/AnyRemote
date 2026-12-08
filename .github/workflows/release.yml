@@ -5,9 +5,13 @@ name: Release
 # (the F-Droid build, signed with the same key for reproducible-build verification).
 # The tag must match versionName in build.gradle.kts.
 #
-# Needs two repository secrets (Settings → Secrets and variables → Actions):
+# Needs two secrets in the "release" environment, which only v* tags can deploy to
+# (Settings → Environments → release):
 #   ANYREMOTE_KEYSTORE_BASE64    release.keystore, base64-encoded (key alias key0)
 #   ANYREMOTE_KEYSTORE_PASSWORD  password for both the keystore and the key
+#
+# Releases are immutable once published, so the release is created as a draft with every
+# asset attached and published only after that.
 
 on:
   push:
@@ -24,6 +28,7 @@ jobs:
   build:
     outputs:
       version: ${{ steps.version.outputs.version }}
+    environment: release
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -141,5 +146,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" "$out" "$out.sha256" "$fdroid" "$fdroid.sha256" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
+            --draft \
             --title "AnyRemote $VERSION" \
             --generate-notes
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

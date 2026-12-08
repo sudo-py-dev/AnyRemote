@@ -14,6 +14,31 @@ permissions:
   contents: read
 
 jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KTFMT_VERSION: "0.64"
+      KTFMT_SHA256: 5b3d5286fd2defcc7dc8e28c21ddf156cc6b2d8682bdcd929ce4333e7a6201f2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Same ktfmt version as docs/development.md, checked against a pinned checksum.
+      - name: Download ktfmt
+        run: |
+          curl -fsSLo ktfmt.jar "https://repo1.maven.org/maven2/com/facebook/ktfmt/$KTFMT_VERSION/ktfmt-$KTFMT_VERSION-with-dependencies.jar"
+          echo "$KTFMT_SHA256  ktfmt.jar" | sha256sum --check
+
+      - name: Check formatting
+        run: ./format.sh --check
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -57,7 +82,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [build]
+    needs: [format, build]
     runs-on: ubuntu-latest
     steps:
       - name: Check results
