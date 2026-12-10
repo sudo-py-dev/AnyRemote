@@ -12,6 +12,7 @@
 [![Downloads](https://img.shields.io/github/downloads/sudo-py-dev/AnyRemote/total?color=blue)](https://github.com/sudo-py-dev/AnyRemote/releases)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 [![License: MIT](https://img.shields.io/github/license/sudo-py-dev/AnyRemote)](LICENSE)
+[![Website](https://img.shields.io/badge/website-sudopydev.vercel.app-f08a3c)](https://sudopydev.vercel.app/tool/anyremote)
 
 <a href="https://github.com/sudo-py-dev/AnyRemote/releases/latest">
   <img src="https://img.shields.io/badge/Download_APK-latest-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest APK" height="44">
