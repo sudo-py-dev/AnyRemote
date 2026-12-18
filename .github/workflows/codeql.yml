@@ -49,7 +49,7 @@ jobs:
         if: matrix.language == 'java-kotlin'
         run: sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0"
 
-      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -58,6 +58,6 @@ jobs:
         if: matrix.language == 'java-kotlin'
         run: ./gradlew --no-daemon --no-build-cache --no-configuration-cache compileGithubDebugKotlin
 
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           category: /language:${{ matrix.language }}
