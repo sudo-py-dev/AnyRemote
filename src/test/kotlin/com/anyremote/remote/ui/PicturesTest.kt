@@ -23,7 +23,6 @@ import com.anyremote.remote.data.RemoteId
 import com.anyremote.remote.data.SavedRemote
 import com.anyremote.remote.ir.AcProtocol
 import com.anyremote.remote.ir.AcState
-import com.anyremote.remote.ui.components.BackTopBar
 import com.anyremote.remote.ui.layouts.AcLayout
 import com.anyremote.remote.ui.screens.AboutContent
 import com.anyremote.remote.ui.screens.AnswerSheet
@@ -77,7 +76,9 @@ class PicturesTest(private val look: Look) {
         }
     }
 
-    @Test fun options() = draw("options") { RemoteOptionsSheet(Samples.home[1], {}, {}, {}, {}) }
+    @Test fun options() = draw("options") {
+        RemoteOptionsSheet(Samples.home[1].copy(name = "מזגן Electra סלון"), {}, {}, {}, {})
+    }
 
     @Test fun catalogFailed() = draw("catalog-failed") { CatalogStates(CatalogState.Failed, {}) {} }
 
@@ -103,17 +104,17 @@ class PicturesTest(private val look: Look) {
 
     @Test fun acAmcor() = draw("ac-amcor") { Ac(AcState(mode = "MH", speed = "SM"), AcProtocol.AMCOR) }
 
-    @Test fun tv() = draw("tv") { Keys(DeviceIds.TV) }
+    @Test fun tv() = draw("tv") { Keys(DeviceIds.TV, "Living room TV") }
 
-    @Test fun tvModel() = draw("tv-model") { Keys(DeviceIds.TV, ownCodes = true) }
+    @Test fun tvModel() = draw("tv-model") { Keys(DeviceIds.TV, "Bedroom TV", ownCodes = true) }
 
-    @Test fun fan() = draw("fan") { Keys(DeviceIds.FAN) }
+    @Test fun fan() = draw("fan") { Keys(DeviceIds.FAN, "Bedroom fan") }
 
-    @Test fun audio() = draw("audio") { Keys(DeviceIds.AUDIO) }
+    @Test fun audio() = draw("audio") { Keys(DeviceIds.AUDIO, "Speakers") }
 
-    @Test fun projector() = draw("projector") { Keys(DeviceIds.PROJECTOR) }
+    @Test fun projector() = draw("projector") { Keys(DeviceIds.PROJECTOR, "Projector") }
 
-    @Test fun camera() = draw("camera") { Keys(DeviceIds.CAMERA) }
+    @Test fun camera() = draw("camera") { Keys(DeviceIds.CAMERA, "Camera") }
 
     @Test fun settings() = draw("settings") { SettingsScreen(Samples.catalog, {}, {}, {}) }
 
@@ -156,8 +157,8 @@ class PicturesTest(private val look: Look) {
     }
 
     @Composable
-    private fun Keys(device: Int, ownCodes: Boolean = false) =
-        Scaffold(topBar = { BackTopBar("Samsung") {} }) { edges ->
+    private fun Keys(device: Int, name: String, ownCodes: Boolean = false) =
+        Scaffold(topBar = { RemoteTopBar(name, isSaved = true, {}, {}, {}) }) { edges ->
             KeysPage(Samples.first(device, ownCodes), Modifier.padding(edges)) { true }
         }
 

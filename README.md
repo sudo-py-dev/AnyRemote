@@ -1,87 +1,74 @@
 <div align="center">
 
-<img src="docs/assets/anyremote-icon.svg" width="112" height="112" alt="AnyRemote app icon">
+<img src="docs/assets/anyremote-icon.svg" width="88" height="88" alt="AnyRemote icon">
 
 # AnyRemote
 
-**Turn your Android phone into a remote for your TV, air conditioner, fan, projector and more.**
+**Your phone is the remote for your TV, air conditioner, fan and more.**
 
-[![Build](https://img.shields.io/github/actions/workflow/status/sudo-py-dev/AnyRemote/build.yml?branch=main&label=build&logo=github)](https://github.com/sudo-py-dev/AnyRemote/actions/workflows/build.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/sudo-py-dev/AnyRemote/codeql.yml?branch=main&label=CodeQL&logo=github)](https://github.com/sudo-py-dev/AnyRemote/actions/workflows/codeql.yml)
-[![Latest release](https://img.shields.io/github/v/release/sudo-py-dev/AnyRemote?label=release&color=blue)](https://github.com/sudo-py-dev/AnyRemote/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/sudo-py-dev/AnyRemote/total?color=blue)](https://github.com/sudo-py-dev/AnyRemote/releases)
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
-[![License: MIT](https://img.shields.io/github/license/sudo-py-dev/AnyRemote)](LICENSE)
-[![Website](https://img.shields.io/badge/website-sudopydev.vercel.app-f08a3c)](https://sudopydev.vercel.app/tool/anyremote)
+Free, no ads, no account. Android 8 or newer. 11 languages.
 
-<a href="https://github.com/sudo-py-dev/AnyRemote/releases/latest">
-  <img src="https://img.shields.io/badge/Download_APK-latest-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest APK" height="44">
-</a>
+**[Download](https://github.com/sudo-py-dev/AnyRemote/releases/latest)** · [Website](https://sudopydev.vercel.app/tool/anyremote) · [Install](#install) · [Privacy](#privacy) · [Problems](#problems-and-fixes)
 
-<sub>Free · Open source · No ads · No account · Works offline</sub>
+[![Latest release](https://img.shields.io/github/v/release/sudo-py-dev/AnyRemote?label=release)](https://github.com/sudo-py-dev/AnyRemote/releases/latest)
+[![Build](https://github.com/sudo-py-dev/AnyRemote/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sudo-py-dev/AnyRemote/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
 
----
+<p align="center">
+  <img src="docs/screenshots/home.png" width="240" alt="First screen with four saved remotes">
+  <img src="docs/screenshots/tv.png" width="240" alt="TV remote with an arrow pad, volume and channel keys">
+  <img src="docs/screenshots/ac.png" width="240" alt="Air conditioner remote in dark mode, set to 24 degrees">
+</p>
 
-## ✨ Features
+## Will it work on my phone?
 
-| | |
+Only if the phone has an **infrared sender**, a small dark dot, mostly on the top edge. Many Xiaomi, Redmi, POCO, Huawei and Honor phones have one. Samsung and Google phones of today do not. The app tells you on the first screen if yours has none.
+
+Your device must listen to infrared too. Some TV sticks and new TVs use only Bluetooth or Wi-Fi, and those will not answer.
+
+## Install
+
+1. Open the [latest release](https://github.com/sudo-py-dev/AnyRemote/releases/latest) and download the file `AnyRemote-` with the version and `.apk`. The one with `fdroid` in its name is the same app without internet.
+2. Open the file. Android may ask if your browser may install apps.
+
+## How to use it
+
+1. Tap **Add remote** and choose the device type and the brand.
+2. Point the phone at the device and press the button. Nothing happened? Try the next code.
+3. It works? Save it. It waits for you on the first screen.
+
+**Faster:** add a remote to your home screen, or use the widget, which has the remote you used last.
+
+**New phone?** Settings, Export remotes makes one file with your remotes and settings. Import it on the other phone.
+
+## Privacy
+
+AnyRemote collects nothing. Your remotes stay on your phone.
+
+| Permission | Why |
 |---|---|
-| 📺 **Many device types** | TVs, set-top and streaming boxes, air conditioners, fans, A/V receivers, projectors, DVD players, cameras and more. |
-| 🔍 **Find your code fast** | Pick a brand or model, tap the test button, and step through code sets until your device responds. |
-| ⭐ **Saved remotes** | Save, rename and favorite the remotes you use every day. |
-| ⚡ **Quick access** | Home screen widgets and shortcuts, plus a Quick Settings tile. |
-| 🎨 **Looks like your phone** | Light and dark themes, and Material You dynamic colors on Android 12 and later. |
-| 🌍 **11 languages** | English, Arabic, Chinese, French, German, Hebrew, Italian, Japanese, Portuguese, Russian and Spanish. |
-| 🔄 **Built-in updates (GitHub flavor)** | Checks GitHub for new versions and verifies each download's checksum before installing. |
-| 🐞 **Crash reports you control** | If the app crashes, you see exactly what the report contains and choose whether to send it. |
+| Infrared | To send the signals to your devices |
+| Internet, only in the version from GitHub | Once a day it asks GitHub for the newest version number. Nothing about you is in the question, but GitHub sees your internet address, as with any website. You can turn it off in Settings |
 
-## 📋 Requirements
+After a crash you see a report with the app and Android versions, the phone model and where in the code it happened. It is sent only if you send it on GitHub, where everyone can read it.
 
-- **Android 8.0** or later
-- A phone with a built-in **infrared (IR) blaster**. Many Xiaomi, Redmi, POCO, Huawei and Honor phones have one. Check your phone's specifications if you're not sure.
+## Problems and fixes
 
-## 🚀 Get started
+| Problem | Try this |
+|---|---|
+| Nothing answers | Point the top edge of the phone at the device, from 1 to 3 meters. Take off a thick case |
+| Some keys work, others not | Remove the remote, add it again and try the next code |
+| The brand is not there | [Ask for it](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=remote_request.yml), with the model |
+| The air conditioner shows something else | It cannot answer the phone. Press a key in the app, and both are the same again |
 
-1. **[Download the latest APK](https://github.com/sudo-py-dev/AnyRemote/releases/latest)** from **Assets** on the release page.
-2. Open the file on your phone and follow Android's installation prompt. You may need to allow installs from your browser or file manager.
-3. In AnyRemote, tap **Add remote** and pick your device type and brand.
-4. Point your phone at the device and tap the test button. If the device responds, save the remote. If not, try the next code.
+Something else? [Report it](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=bug_report.yml), or [suggest an idea](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=feature_request.yml). Security problems go [here](SECURITY.md), in private.
 
-> [!TIP]
-> Add your favorite remote to your home screen, or go to **Settings → Add to Quick Settings**, to open it in one tap.
+## For developers
 
-## 🔒 Privacy
+Kotlin and Jetpack Compose. Run `scripts/init.sh` to check your tools and build once. Then read [AGENTS.md](AGENTS.md), [STYLE.md](STYLE.md) and the [developer guide](docs/development.md). New brands go in `src/main/assets/remote.json`; the [list of missing brands](docs/missing-ir-brands.md) is a good start.
 
-AnyRemote doesn't collect any data, and it has no ads, trackers or account.
+## License
 
-- Remote controls run entirely on your phone and work without an internet connection.
-- Only the GitHub flavor has Android's internet permission. It uses it to check for and download app updates.
-- Crash reports stay on your phone unless you choose to send one. A report has your app version, Android version, phone model and the error trace. Personal details such as links, file paths and names are removed from error messages.
-
-## 🤝 Help and feedback
-
-Compatibility depends on the exact model. Choose the form that fits:
-
-- 📡 **[Request a remote](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=remote_request.yml)** if your brand or model is missing or doesn't respond.
-- 🐛 **[Report a bug](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=bug_report.yml)** if something doesn't work right.
-- 💡 **[Suggest a feature](https://github.com/sudo-py-dev/AnyRemote/issues/new?template=feature_request.yml)** to share an idea.
-- 🔐 **[Report a security issue](SECURITY.md)** privately, not in a public issue.
-
-## 🛠️ For developers
-
-AnyRemote is written in Kotlin with Jetpack Compose and has three Android build flavors. All three can control remotes offline.
-
-| Distribution | Gradle flavor | Release build command | Internet permission | In-app updates | Update source |
-|---|---|---|---|---|---|
-| GitHub Releases | `github` | `./gradlew assembleGithubRelease` | Yes | Yes | AnyRemote checks GitHub Releases and installs updates from the app. |
-| F-Droid | `fdroid` | `./gradlew assembleFdroidRelease` | No | No | F-Droid client |
-| Google Play | `play` | `./gradlew bundlePlayRelease` | No | No | Google Play Store |
-
-- [Developer guide](docs/development.md)
-- [Remote catalog notes](docs/missing-ir-brands.md)
-
-## 📄 License
-
-AnyRemote is released under the [MIT License](LICENSE).
+[MIT](LICENSE)

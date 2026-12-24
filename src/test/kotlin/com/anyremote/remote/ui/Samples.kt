@@ -15,11 +15,6 @@ object Samples {
         parseCatalog(assets.open("remote.json").bufferedReader().use { it.readText() })
     }
 
-    fun remote(device: Int, name: String): CatalogRemote {
-        val brand = catalog.devices.first { it.id == device }.brands.first { it.nameEn == name }
-        return requireNotNull(catalog.find(RemoteId(device, brand.id)))
-    }
-
     /** The first remote of a device type with, or without, codes of its own. */
     fun first(device: Int, ownCodes: Boolean = false): CatalogRemote = catalog.devices
         .first { it.id == device }
@@ -31,8 +26,8 @@ object Samples {
         get() =
             listOf(
                 HomeRemote(first(DeviceIds.TV), "Living room TV"),
-                HomeRemote(first(DeviceIds.AC), "מזגן Electra סלון"),
-                HomeRemote(first(DeviceIds.FAN), "Bedroom fan with a very long name"),
+                HomeRemote(first(DeviceIds.AC), "Tadiran AC"),
+                HomeRemote(first(DeviceIds.FAN), "Fan in the bedroom upstairs"),
                 HomeRemote(first(DeviceIds.AUDIO), "Speakers")
             )
 }

@@ -1,51 +1,38 @@
 # Developing AnyRemote
 
-App, test, and screenshot preview code use Kotlin. The Gradle build uses Kotlin DSL. Android resources and the IR catalog use XML and JSON.
+The rules and the folders are in [AGENTS.md](../AGENTS.md), and how screens look is in [STYLE.md](../STYLE.md).
 
 ## Build and check
 
-Use JDK 25 and Android SDK platform 37.2. The project targets Java 17 bytecode for Android compatibility.
+You need Java 25 and Android SDK platform 37.2. `scripts/init.sh` checks them and builds once.
 
 ```bash
-./gradlew testGithubDebugUnitTest lintGithubDebug assembleGithubDebug
+./gradlew ktlintFormat
+./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease
 ```
 
-The APK is in `build/outputs/apk/github/debug/`. To install it on a connected device, run `./gradlew installGithubDebug`.
+A test build, small like a release and installed next to the real app, is `./gradlew assembleGithubPreview`. It is signed with `test.p12`, which is public and worth nothing, so test builds can update each other.
+
+The tests draw every screen in 8 looks into `build/pictures/`. Choose some with `-Plooks=LIGHT,HEBREW`. `scripts/screenshots.sh` makes the pictures for the README and the stores.
 
 ### Flavors
 
 | Flavor | For | Updates | Internet |
 | --- | --- | --- | --- |
-| `github` (default) | GitHub releases | Checks GitHub and installs from the app | Yes |
+| `github` (default) | GitHub releases | Asks GitHub, and opens the download in the browser | Yes |
 | `fdroid` | F-Droid | Handled by the F-Droid client | None: no `INTERNET` permission |
 | `play` | Google Play | Handled by the store | None: no `INTERNET` permission |
 
-Both share all code in `src/main/`. The `github` flavor adds the internet, install and file-provider entries from `src/github/AndroidManifest.xml`, and `BuildConfig.IN_APP_UPDATES` switches the update check, dialog and Settings item off in `fdroid`. Build the F-Droid variant with `./gradlew assembleFdroidRelease`. F-Droid builds and signs it from the release tag using [`metadata/com.anyremote.remote.yml`](fdroid/com.anyremote.remote.yml), and the store listing comes from `fastlane/metadata/android/`.
+All share the code in `src/main/`. The `github` flavor adds only the internet permission, from `src/github/AndroidManifest.xml`. `BuildConfig.IN_APP_UPDATES` hides the update check in the others. F-Droid builds from the release tag with [this recipe](fdroid/com.anyremote.remote.yml), and takes the store page from `fastlane/metadata/android/`.
 
-Download the standalone jar for [ktfmt 0.64](https://kotlin.github.io/ktfmt/). Point `KTFMT_JAR` at it, or save it as `ktfmt.jar` in the repository root.
+## Releases
 
-```bash
-./format.sh
-./format.sh --check
-```
+1. Raise `versionName` and `versionCode` in `build.gradle.kts`. Give the version its own part in `CHANGELOG.md`, and add `fastlane/metadata/android/*/changelogs/<versionCode>.txt`.
+2. When the checks on `main` pass, push the tag, such as `v0.0.9`.
+3. `.github/workflows/release.yml` tests and builds without a key, then signs in a second job that runs nothing from the project. It checks that the key is the known one and makes a draft.
+4. Try the APK of the draft, then publish it. A published release can never be changed, so a mistake needs a new version.
 
-CI runs `./format.sh --check` with the same ktfmt version, so format before you push.
-
-## Source layout
-
-- `src/main/kotlin/com/anyremote/remote/` contains the app entry point, screens, catalog, IR encoders, platform integrations, and updater.
-- `src/main/res/` contains Android resources and translations.
-- `src/github/` contains what only the GitHub-release flavor ships: the update permissions and file provider.
-- `fastlane/metadata/android/` contains the F-Droid store listing.
-- `src/main/assets/remote.json` contains the local remote catalog.
-- `src/test/kotlin/` contains unit tests. `src/screenshotTest/kotlin/` contains Compose previews for screenshot checks.
-- `gradle/libs.versions.toml` contains dependency versions.
-
-### Release builds
-
-`./gradlew assembleGithubRelease` produces a minified build. It is signed only when a password is available, either from the `ANYREMOTE_KEYSTORE_PASSWORD` environment variable or a `keystore.password` file in the project root, together with `release.keystore` (key alias `key0`). Without them you get an unsigned APK. Keystore and password files are git-ignored; never commit them.
-
-Pushing a `v*` tag runs `.github/workflows/release.yml`. It signs with the `ANYREMOTE_KEYSTORE_BASE64` and `ANYREMOTE_KEYSTORE_PASSWORD` secrets of the `release` environment, which only `v*` tags can use. Releases are immutable once published, so a broken release gets a new version, not a replaced APK.
+The key is only in the `release` environment on GitHub, which only `v*` tags can use. `./gradlew assembleGithubRelease` makes an APK with no signature.
 
 ## Editing the remote catalog
 
