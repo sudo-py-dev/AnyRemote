@@ -16,14 +16,14 @@ import kotlin.system.exitProcess
 internal class CrashHandler
 private constructor(
     private val context: Context,
-    private val systemHandler: Thread.UncaughtExceptionHandler?,
+    private val systemHandler: Thread.UncaughtExceptionHandler?
 ) : Thread.UncaughtExceptionHandler {
     companion object {
         fun install(context: Context) {
             Thread.setDefaultUncaughtExceptionHandler(
                 CrashHandler(
                     context.applicationContext,
-                    Thread.getDefaultUncaughtExceptionHandler(),
+                    Thread.getDefaultUncaughtExceptionHandler()
                 )
             )
         }
@@ -31,7 +31,7 @@ private constructor(
 
     override fun uncaughtException(thread: Thread, error: Throwable) {
         try {
-            CrashReport.save(context, CrashReport.format(thread, error))
+            CrashReport.saveNew(context, CrashReport.format(error))
             context.startActivity(
                 CrashActivity.intent(context).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             )

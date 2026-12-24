@@ -1,22 +1,22 @@
 name: Bug report
 description: Something works incorrectly, but the app doesn't close.
+title: "Bug: "
 labels: ["bug"]
 body:
   - type: textarea
     id: problem
     attributes:
       label: What went wrong?
-      description: What you expected to happen and what happened instead.
+      description: What you expected, and what happened instead. Please leave out private data.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to see it
       placeholder: |
         1. Open Settings
         2. Tap Language
-        3. …
     validations:
       required: true
   - type: input
@@ -29,8 +29,8 @@ body:
     id: version
     attributes:
       label: AnyRemote version
-      description: Shown under Settings → Check for updates.
-      placeholder: "0.0.4"
+      description: In Settings, under About.
+      placeholder: "0.0.8"
     validations:
       required: true
   - type: input

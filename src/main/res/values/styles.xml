@@ -11,4 +11,22 @@
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="postSplashScreenTheme">@style/Theme.AnyRemote</item>
     </style>
+
+    <style name="WidgetText">
+        <item name="android:textColor">@color/widget_on_surface</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="WidgetButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">@dimen/space_xs</item>
+        <item name="android:minHeight">@dimen/touch_min</item>
+        <item name="android:background">@drawable/widget_button</item>
+        <item name="android:padding">@dimen/space_xs</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/widget_on_button</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 </resources>

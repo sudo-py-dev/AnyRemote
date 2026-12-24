@@ -4,7 +4,7 @@ F-Droid builds the `fdroid` flavor from a pinned release commit and verifies it 
 
 ## Before you submit
 
-1. **Publish the GitHub release.** Bump the Gradle version, add the Fastlane changelog, and push the matching version tag. Wait for both signed APKs to appear on the release.
+1. **Publish the GitHub release.** Raise the version in `build.gradle.kts`, write `CHANGELOG.md` and the Fastlane changelog, and push the matching version tag. The workflow makes a draft with both signed APKs. Try it, then publish it.
 2. **Update the recipe.** Use the full hash of the tagged commit and update the version fields. Keep the reference APK URL and signing fingerprint in sync with the release.
 3. **Check the F-Droid build.** Run `fdroid lint com.anyremote.remote` and `fdroid build -v -l com.anyremote.remote` from an fdroiddata checkout with the updated recipe. See the [build metadata guide](https://f-droid.org/docs/Build_Metadata_Reference/).
 
@@ -14,7 +14,7 @@ The build uses JDK 25 (`jvmToolchain(25)`), which F-Droid's Debian build server 
 
 AnyRemote is already under review in [fdroiddata!59410](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59410). Update `metadata/com.anyremote.remote.yml` on its existing source branch. Check the pipeline and address the review threads there.
 
-The `fdroid` flavor transmits IR and leaves app updates to F-Droid. Check the release APK manifest for `TRANSMIT_IR` and `VIBRATE`, and confirm that the GitHub updater permissions are absent. Fastlane supplies the store listing and changelog.
+The `fdroid` flavor transmits IR and leaves app updates to F-Droid. Check that `TRANSMIT_IR` is its only Android permission, and that `INTERNET` is not there. Fastlane supplies the store listing and changelog.
 
 ## Things to know
 

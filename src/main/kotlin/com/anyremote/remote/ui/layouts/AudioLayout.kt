@@ -1,108 +1,73 @@
 package com.anyremote.remote.ui.layouts
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Speaker
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.anyremote.remote.R
 import com.anyremote.remote.ir.RemoteKey
-import com.anyremote.remote.ui.components.*
+import com.anyremote.remote.ui.components.ChipChoice
+import com.anyremote.remote.ui.components.MuteKey
+import com.anyremote.remote.ui.components.PowerKey
+import com.anyremote.remote.ui.components.RemoteSection
+import com.anyremote.remote.ui.components.StatusCard
+import com.anyremote.remote.ui.components.VolumeKey
+import com.anyremote.remote.ui.helpers.icon
+import com.anyremote.remote.ui.theme.KeySize
 
 private const val MAX_VOLUME = 30
+private const val START_VOLUME = 15
 
 /**
- * IR receivers don't report state, so power, volume and source are the app's guess from what it
- * sent. The controls never depend on that guess: the receiver may already be on when the screen
- * opens. Any key other than power means it is on.
+ * A receiver never answers, so power, volume and source are only what the app sent. No key depends
+ * on them: the receiver may already be on. Any key except power means that it is on.
  */
 @Composable
-fun AudioLayout(onKeyPressed: (RemoteKey) -> Unit) {
-    var power by rememberSaveable { mutableStateOf(false) }
-
-    fun send(key: RemoteKey) {
-        power = true
-        onKeyPressed(key)
+fun AudioLayout(onKey: (RemoteKey) -> Unit) {
+    val power = rememberSaveable { mutableStateOf(false) }
+    val source = rememberSaveable { mutableStateOf(RemoteKey.SOURCE_BLUETOOTH) }
+    val volume = rememberSaveable { mutableIntStateOf(START_VOLUME) }
+    val press: (RemoteKey) -> Unit = { key ->
+        power.value = key != RemoteKey.POWER || !power.value
+        if (key == RemoteKey.VOLUME_UP) volume.intValue = (volume.intValue + 1).coerceAtMost(MAX_VOLUME)
+        if (key == RemoteKey.VOLUME_DOWN) volume.intValue = (volume.intValue - 1).coerceAtLeast(0)
+        onKey(key)
     }
-    var source by rememberSaveable { mutableStateOf(RemoteKey.SOURCE_BLUETOOTH) }
-    var volume by rememberSaveable { mutableIntStateOf(15) }
-
     val sources =
         listOf(
             RemoteKey.SOURCE_BLUETOOTH to stringResource(R.string.audio_source_bluetooth),
             RemoteKey.SOURCE_HDMI to stringResource(R.string.audio_source_hdmi),
             RemoteKey.SOURCE_OPTICAL to stringResource(R.string.audio_source_optical),
-            RemoteKey.SOURCE_AUX to stringResource(R.string.audio_source_aux),
+            RemoteKey.SOURCE_AUX to stringResource(R.string.audio_source_aux)
         )
-    val sourceName = sources.first { it.first == source }.second
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    RemoteParts({
         StatusCard(
             title =
-                if (power) stringResource(R.string.audio_volume_banner, volume)
-                else stringResource(R.string.audio_standby_banner),
-            subtitle =
-                if (power) stringResource(R.string.audio_source_banner, sourceName) else null,
-            active = power,
-            icon = Icons.Default.Speaker,
+                if (power.value) {
+                    stringResource(R.string.audio_volume_banner, volume.intValue)
+                } else {
+                    stringResource(R.string.audio_standby_banner)
+                },
+            detail =
+                sources.firstOrNull { power.value && it.first == source.value }
+                    ?.let { stringResource(R.string.audio_source_banner, it.second) },
+            active = power.value,
+            icon = R.drawable.ic_speaker
         )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            PowerKey(
-                onClick = {
-                    power = !power
-                    onKeyPressed(RemoteKey.POWER)
-                },
-                active = power,
-                size = 72.dp,
-            )
-            RockerKey(
-                label = stringResource(R.string.vol),
-                upIcon = Icons.Default.Add,
-                downIcon = Icons.Default.Remove,
-                upDescription = stringResource(R.string.cd_volume_up),
-                downDescription = stringResource(R.string.cd_volume_down),
-                onUp = {
-                    if (volume < MAX_VOLUME) volume++
-                    send(RemoteKey.VOLUME_UP)
-                },
-                onDown = {
-                    if (volume > 0) volume--
-                    send(RemoteKey.VOLUME_DOWN)
-                },
-            )
-            IconKey(
-                Icons.AutoMirrored.Filled.VolumeOff,
-                stringResource(R.string.cd_mute),
-                { send(RemoteKey.MUTE) },
-                size = 72.dp,
-            )
+        KeyRow {
+            PowerKey({ press(RemoteKey.POWER) }, active = power.value, size = KeySize.large)
+            VolumeKey(press)
+            MuteKey(press, KeySize.large)
         }
-
-        RemoteSection(title = stringResource(R.string.cd_source)) {
-            SegmentedSelector(
-                options = sources,
-                selected = source.takeIf { power },
-                onSelect = {
-                    source = it
-                    send(it)
-                },
-            )
+    }) {
+        RemoteSection(stringResource(R.string.cd_source)) {
+            ChipChoice(sources, source.value.takeIf { power.value }) {
+                source.value = it
+                press(it)
+            }
         }
     }
 }

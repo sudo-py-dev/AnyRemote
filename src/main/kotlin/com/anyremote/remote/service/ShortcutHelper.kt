@@ -5,145 +5,105 @@ import android.content.Intent
 import android.content.pm.ShortcutManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
-import android.util.Log
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
 import com.anyremote.remote.MainActivity
 import com.anyremote.remote.R
-import java.util.concurrent.Executors
-import kotlin.math.abs
+import com.anyremote.remote.crash.guard
+import com.anyremote.remote.data.RemoteId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
+/** Remotes on the home screen and in the long-press menu of the app's icon. */
 object ShortcutHelper {
-    private const val TAG = "ShortcutHelper"
-    private const val ICON_SIZE = 192
-    private val shortcutExecutor = Executors.newSingleThreadExecutor()
+    private const val ICON_PX = 432
+    private const val EXTRA_DEVICE = "deviceId"
+    private const val EXTRA_BRAND = "brandId"
 
-    private fun shortcutId(deviceId: Int, brandId: Int) = "remote_${deviceId}_$brandId"
+    /** One lane, so two quick changes to the same shortcut arrive in order. */
+    private val lane = Dispatchers.IO.limitedParallelism(1)
+    private val scope = CoroutineScope(SupervisorJob() + lane)
 
-    fun syncSavedShortcut(context: Context, deviceId: Int, brandId: Int) {
-        val app = LocaleManager.localizedAppContext(context)
-        shortcutExecutor.execute {
-            val manager = app.getSystemService(ShortcutManager::class.java) ?: return@execute
-            val ids = listOf(shortcutId(deviceId, brandId))
-            try {
-                if (FavoriteManager.isFavorite(app, deviceId, brandId)) {
-                    manager.enableShortcuts(ids)
-                } else {
-                    manager.disableShortcuts(ids, app.getText(R.string.remote_removed))
-                }
-            } catch (error: RuntimeException) {
-                Log.w(TAG, "Updating shortcut availability failed", error)
-            }
+    /** Opens the app on one remote. Named after its exact target, so no other app can take it. */
+    fun openIntent(context: Context, id: RemoteId): Intent = Intent(context, MainActivity::class.java)
+        .setAction(Intent.ACTION_VIEW)
+        .putExtra(EXTRA_DEVICE, id.device)
+        .putExtra(EXTRA_BRAND, id.brand)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+
+    /** Another app can send any numbers, so the caller still checks that this remote is saved. */
+    fun readIntent(intent: Intent?): RemoteId? {
+        if (intent?.action != Intent.ACTION_VIEW) return null
+        return RemoteId(intent.getIntExtra(EXTRA_DEVICE, -1), intent.getIntExtra(EXTRA_BRAND, -1))
+    }
+
+    /** A shortcut to a removed remote says so, and works again after Undo. */
+    fun syncSavedShortcut(context: Context, id: RemoteId) = inBackground("sync shortcut") {
+        val manager = context.getSystemService(ShortcutManager::class.java) ?: return@inBackground
+        val ids = listOf(shortcutId(id))
+        if (SavedRemotes.isSaved(context, id)) {
+            manager.enableShortcuts(ids)
+        } else {
+            manager.disableShortcuts(ids, AppLocale.wrap(context).getText(R.string.remote_removed))
         }
     }
 
-    /** Asks the launcher to pin a home-screen shortcut that opens this remote. */
-    fun pinRemoteShortcut(
-        context: Context,
-        deviceId: Int,
-        brandId: Int,
-        deviceName: String,
-        brandName: String,
-    ) {
-        val app = LocaleManager.localizedAppContext(context)
-        shortcutExecutor.execute {
-            if (!FavoriteManager.isFavorite(app, deviceId, brandId)) return@execute
-            val message =
-                try {
-                    when {
-                        !ShortcutManagerCompat.isRequestPinShortcutSupported(app) ->
-                            app.getString(R.string.shortcut_not_supported)
-                        ShortcutManagerCompat.requestPinShortcut(
-                            app,
-                            buildShortcut(app, deviceId, brandId, deviceName, brandName),
-                            null,
-                        ) -> app.getString(R.string.shortcut_adding, "$brandName $deviceName")
-                        else -> app.getString(R.string.shortcut_not_supported)
-                    }
-                } catch (e: Exception) {
-                    Log.w(TAG, "Pinning shortcut failed", e)
-                    app.getString(R.string.shortcut_failed)
-                }
-            ContextCompat.getMainExecutor(app).execute {
-                Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
-            }
+    fun renameShortcut(context: Context, id: RemoteId, name: String) = inBackground("rename shortcut") {
+        val known = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED)
+        if (known.any { it.id == shortcutId(id) }) {
+            ShortcutManagerCompat.updateShortcuts(context, listOf(build(context, id, name)))
         }
     }
 
-    /** Adds this remote to the launcher's long-press menu; the system trims to its own limit. */
-    fun registerDynamicShortcuts(
-        context: Context,
-        deviceId: Int,
-        brandId: Int,
-        deviceName: String,
-        brandName: String,
-    ) {
-        val app = LocaleManager.localizedAppContext(context)
-        shortcutExecutor.execute {
-            if (!FavoriteManager.isFavorite(app, deviceId, brandId)) return@execute
-            try {
-                ShortcutManagerCompat.pushDynamicShortcut(
-                    app,
-                    buildShortcut(app, deviceId, brandId, deviceName, brandName),
-                )
-            } catch (e: RuntimeException) {
-                Log.w(TAG, "Updating dynamic shortcuts failed", e)
-            }
-        }
+    /** Puts this remote in the menu of the app's icon. Android keeps the newest ones. */
+    fun addToIconMenu(context: Context, id: RemoteId, name: String) = inBackground("add shortcut") {
+        ShortcutManagerCompat.pushDynamicShortcut(context, build(context, id, name))
     }
 
-    private fun buildShortcut(
-        context: Context,
-        deviceId: Int,
-        brandId: Int,
-        deviceName: String,
-        brandName: String,
-    ): ShortcutInfoCompat {
-        val intent =
-            Intent(context, MainActivity::class.java).apply {
-                action = Intent.ACTION_VIEW
-                putExtra("deviceId", deviceId)
-                putExtra("brandId", brandId)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            }
-        return ShortcutInfoCompat.Builder(context, shortcutId(deviceId, brandId))
-            .setShortLabel("$brandName $deviceName")
-            .setLongLabel(context.getString(R.string.shortcut_long_label, brandName, deviceName))
-            .setIcon(IconCompat.createWithAdaptiveBitmap(letterIcon(brandName)))
-            .setIntent(intent)
-            .build()
+    /** Asks the home screen to add this remote. False when it cannot. */
+    suspend fun pin(context: Context, id: RemoteId, name: String): Boolean = withContext(lane) {
+        guard("pin shortcut", onError = {}) {
+            ShortcutManagerCompat.isRequestPinShortcutSupported(context) &&
+                ShortcutManagerCompat.requestPinShortcut(context, build(context, id, name), null)
+        } ?: false
     }
 
-    /** Round colored badge with the brand's first letter; hue is stable per name. */
-    private fun letterIcon(text: String): Bitmap {
-        val size = ICON_SIZE.toFloat()
-        val bitmap = createBitmap(ICON_SIZE, ICON_SIZE)
+    private fun inBackground(action: String, block: () -> Unit) {
+        scope.launch { guard(action, onError = {}) { block() } }
+    }
+
+    private fun shortcutId(id: RemoteId) = "remote_$id"
+
+    private fun build(context: Context, id: RemoteId, name: String) = ShortcutInfoCompat
+        .Builder(context, shortcutId(id))
+        .setShortLabel(name)
+        .setIcon(IconCompat.createWithAdaptiveBitmap(letterIcon(context, name)))
+        .setIntent(openIntent(context, id))
+        .build()
+
+    /** The first letter of the name, on the color of the app's icon. */
+    private fun letterIcon(context: Context, name: String): Bitmap {
+        val bitmap = createBitmap(ICON_PX, ICON_PX)
         val canvas = Canvas(bitmap)
-        val hue = abs(text.hashCode() % 360).toFloat()
-        val fill =
+        canvas.drawColor(context.getColor(R.color.launcher_background))
+        val paint =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.HSVToColor(floatArrayOf(hue, 0.6f, 0.9f))
-            }
-        canvas.drawCircle(size / 2, size / 2, size / 2, fill)
-
-        val textPaint =
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.WHITE
-                textSize = size * 0.5f
-                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+                color = context.getColor(R.color.launcher_foreground)
+                textSize = ICON_PX / 3f
+                typeface = Typeface.DEFAULT_BOLD
                 textAlign = Paint.Align.CENTER
             }
-        val letter = text.take(1).uppercase().ifEmpty { "R" }
-        val bounds = Rect().also { textPaint.getTextBounds(letter, 0, letter.length, it) }
-        canvas.drawText(letter, size / 2, size / 2 - bounds.exactCenterY(), textPaint)
+        val letter = name.substring(0, name.offsetByCodePoints(0, 1)).uppercase()
+        val bounds = Rect().also { paint.getTextBounds(letter, 0, letter.length, it) }
+        canvas.drawText(letter, ICON_PX / 2f, ICON_PX / 2f - bounds.exactCenterY(), paint)
         return bitmap
     }
 }

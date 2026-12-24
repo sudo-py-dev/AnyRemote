@@ -29,9 +29,11 @@ internal fun AcState.electraPulses(): IntArray {
     return buildList {
         add(9166)
         add(4470)
-        for (byte in frame) for (bit in 0..7) {
-            add(646)
-            add(if ((byte shr bit) and 1 == 1) 1647 else 547)
+        for (byte in frame) {
+            for (bit in 0..7) {
+                add(646)
+                add(if ((byte shr bit) and 1 == 1) 1647 else 547)
+            }
         }
         add(646)
         add(100000)

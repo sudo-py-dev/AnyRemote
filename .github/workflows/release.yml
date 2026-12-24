@@ -1,152 +1,124 @@
 name: Release
 
-# Push a tag like v0.0.1 to build signed release APKs and publish them as a GitHub release:
-# AnyRemote-<version>.apk (github flavor, in-app updates) and AnyRemote-<version>-fdroid.apk
-# (the F-Droid build, signed with the same key for reproducible-build verification).
-# The tag must match versionName in build.gradle.kts.
+# Push a tag like v0.0.9, the same as versionName, to make a draft with:
+#   AnyRemote-<version>.apk         the GitHub version
+#   AnyRemote-<version>-fdroid.apk  F-Droid builds the same code, compares, and ships this one
+# The owner tries the draft and then publishes it. A published release can never be changed.
 #
-# Needs two secrets in the "release" environment, which only v* tags can deploy to
-# (Settings → Environments → release):
-#   ANYREMOTE_KEYSTORE_BASE64    release.keystore, base64-encoded (key alias key0)
-#   ANYREMOTE_KEYSTORE_PASSWORD  password for both the keystore and the key
-#
-# Releases are immutable once published, so the release is created as a draft with every
-# asset attached and published only after that.
+# The "release" environment, which only v* tags can use, has two secrets:
+#   ANYREMOTE_KEYSTORE_BASE64    the key file in base64. The key in it is called key0
+#   ANYREMOTE_KEYSTORE_PASSWORD  its password
 
 on:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: read
+
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-permissions:
-  contents: read
-
 jobs:
-  build:
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    environment: release
+  build: # tests and builds without a key, so no secrets here
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Check tag matches versionName
-        id: version
+      - id: version
+        name: Read the version and what is new in it
         run: |
-          version="$(grep -oP 'versionName\s*=\s*"\K[^"]+' build.gradle.kts)"
+          version=$(sed -nE 's/^ *versionName = "([0-9.]+)"$/\1/p' build.gradle.kts)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version in build.gradle.kts"
+            echo "::error::The tag is $GITHUB_REF_NAME, but build.gradle.kts says $version"
+            exit 1
+          fi
+          mkdir release-files
+          awk -v title="## $version" '$0 == title { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > release-files/notes.md
+          if ! grep -q '[^[:space:]]' release-files/notes.md; then
+            echo "::error::CHANGELOG.md has nothing about $version"
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 25
 
-      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
 
-      - name: Install Android SDK packages
-        run: sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
+      - run: sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
 
-      - name: Restore signing keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANYREMOTE_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANYREMOTE_KEYSTORE_PASSWORD }}
+      - name: Style, tests, lint and release build
+        run: >
+          ./gradlew ktlintCheck testGithubDebugUnitTest testFdroidDebugUnitTest
+          lintGithubRelease lintFdroidRelease assembleGithubRelease assembleFdroidRelease
+
+      - name: Collect the files
         run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Set the ANYREMOTE_KEYSTORE_BASE64 and ANYREMOTE_KEYSTORE_PASSWORD repository secrets first"
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
-
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-
-      # The github flavor is what the in-app updater installs. The fdroid flavor is published too,
-      # signed with the same key: F-Droid rebuilds it from source, checks that its build matches
-      # this APK byte for byte (reproducible build), and then ships this signed copy.
-      - name: Test and build release APKs
-        env:
-          ANYREMOTE_KEYSTORE_PASSWORD: ${{ secrets.ANYREMOTE_KEYSTORE_PASSWORD }}
-        run: ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest assembleGithubRelease assembleFdroidRelease
-
-      # APKs are named after the project and flavor (AnyRemote-github-release.apk); Gradle adds
-      # -unsigned when no signing config applied. apksigner is the real check.
-      - name: Verify signatures
-        id: apk
-        run: |
-          shopt -s nullglob
           for flavor in github fdroid; do
-            dir=build/outputs/apk/$flavor/release
-            unsigned=("$dir"/*-unsigned.apk)
-            if [ ${#unsigned[@]} -gt 0 ]; then
-              echo "::error::Release APK is unsigned: ${unsigned[*]}"
-              exit 1
-            fi
-            apks=("$dir"/*.apk)
-            if [ ${#apks[@]} -ne 1 ]; then
-              echo "::error::Expected one $flavor release APK, found ${#apks[@]}:"; ls "$dir"; exit 1
-            fi
-            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "${apks[0]}"
-            echo "$flavor=${apks[0]}" >> "$GITHUB_OUTPUT"
+            cp "build/outputs/apk/$flavor/release/AnyRemote-$flavor-release-unsigned.apk" "release-files/$flavor.apk"
           done
+          cp build/outputs/mapping/githubRelease/mapping.txt release-files/mapping.txt
 
-      - name: Package signed release
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-          GITHUB_APK: ${{ steps.apk.outputs.github }}
-          FDROID_APK: ${{ steps.apk.outputs.fdroid }}
-        run: |
-          mkdir release-artifact
-          cd release-artifact
-          out="AnyRemote-$VERSION.apk"
-          cp "../$GITHUB_APK" "$out"
-          sha256sum "$out" > "$out.sha256"
-          fdroid="AnyRemote-$VERSION-fdroid.apk"
-          cp "../$FDROID_APK" "$fdroid"
-          sha256sum "$fdroid" > "$fdroid.sha256"
-
-      - name: Remove keystore
-        if: always()
-        run: rm -f release.keystore
-
-      - name: Upload signed release
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: signed-release
-          path: release-artifact/
+          name: unsigned
+          path: release-files/
           if-no-files-found: error
 
-  publish:
+  sign: # only signs and makes a draft: no Gradle, and no code from the project
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: release
     permissions:
       contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: signed-release
+          name: unsigned
 
-      - name: Publish GitHub release
+      # F-Droid compares each byte with its own build, so signing moves and adds no files in the APK.
+      - name: Sign, and check that the key is the known one
+        env:
+          KEY: ${{ secrets.ANYREMOTE_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.ANYREMOTE_KEYSTORE_PASSWORD }}
+          KNOWN: 55bc0e3b9672d3f609caf5574cefbc4a71a01c1fc818d388d625b8e0c895914e
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/release.keystore"' EXIT
+          printf %s "$KEY" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          tools=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -name '[0-9]*' | grep -vi rc | sort -V | tail -1)
+          sign() { # unsigned file, signed file
+            "$tools/zipalign" -c -P 16 4 "$1"
+            "$tools/apksigner" sign --alignment-preserved true --v1-signing-enabled false --v4-signing-enabled false \
+              --ks "$RUNNER_TEMP/release.keystore" --ks-key-alias key0 \
+              --ks-pass env:KEY_PASSWORD --out "$2" "$1"
+            found=$("$tools/apksigner" verify --print-certs "$2" | sed -nE 's/.*certificate SHA-256 digest: ([0-9a-f]+)$/\1/p' | head -1)
+            if [ "$found" != "$KNOWN" ]; then echo "::error::This is not the known key: $found"; exit 1; fi
+            sha256sum "$2" > "$2.sha256"
+          }
+          sign github.apk "AnyRemote-$VERSION.apk"
+          sign fdroid.apk "AnyRemote-$VERSION-fdroid.apk"
+
+      # Version 0.0.8 looks for the APK and its .sha256 file, so both names must stay.
+      - name: Make a draft, which the owner tries and then publishes
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.build.outputs.version }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          out="AnyRemote-$VERSION.apk"
-          fdroid="AnyRemote-$VERSION-fdroid.apk"
-          sha256sum --check -- "$out.sha256" "$fdroid.sha256"
-          gh release create "$GITHUB_REF_NAME" "$out" "$out.sha256" "$fdroid" "$fdroid.sha256" \
-            --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --draft \
-            --title "AnyRemote $VERSION" \
-            --generate-notes
-          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "AnyRemote $VERSION" --notes-file notes.md \
+            "AnyRemote-$VERSION.apk" "AnyRemote-$VERSION.apk.sha256" \
+            "AnyRemote-$VERSION-fdroid.apk" "AnyRemote-$VERSION-fdroid.apk.sha256" mapping.txt

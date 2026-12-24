@@ -18,7 +18,6 @@ build/
 
 # Gradle files
 .gradle/
-gradlew.bat
 
 # Local configuration file (sdk path, etc)
 local.properties
@@ -29,19 +28,18 @@ local.properties
 # Android Studio Navigation editor temp files
 .navigation/
 
-# Generated previews and Android Studio captures
-/src/screenshotTestDefaultDebug/
+# Android Studio captures
 captures/
 
 # IntelliJ
 *.iml
 .idea/
 
-# Keystore files
+# Keys, and the public test key
 *.jks
 *.keystore
-keystore.password
-release.keystore
+*.p12
+!test.p12
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
@@ -52,7 +50,6 @@ release.keystore
 
 # Scratch files / Any script folders used by AI agents
 scratch/
-ktfmt.jar
 
 
 # Invariex scan reports

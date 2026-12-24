@@ -3,56 +3,93 @@ package com.anyremote.remote.widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.view.View
 import android.widget.RemoteViews
 import com.anyremote.remote.MainActivity
 import com.anyremote.remote.R
+import com.anyremote.remote.crash.guard
+import com.anyremote.remote.data.CatalogRemote
+import com.anyremote.remote.data.RemoteDatabase
+import com.anyremote.remote.service.AppLocale
+import com.anyremote.remote.service.RemoteSignals
+import com.anyremote.remote.service.SavedRemotes
+import com.anyremote.remote.service.ShortcutHelper
+import com.anyremote.remote.ui.helpers.defaultName
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
-/** Only draws the widget. Button taps go to the non-exported [WidgetActionReceiver]. */
+/**
+ * The remote that was used last, on the home screen. It only draws. A press on a button goes to
+ * [WidgetActionReceiver], which no other app can reach.
+ */
 class RemoteWidgetProvider : AppWidgetProvider() {
-    override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray,
-    ) {
-        for (appWidgetId in appWidgetIds) {
-            val views = RemoteViews(context.packageName, R.layout.remote_widget)
-            views.setOnClickPendingIntent(
-                R.id.btn_widget_power,
-                actionIntent(context, appWidgetId * 10 + 1, WidgetActionReceiver.ACTION_POWER),
-            )
-            views.setOnClickPendingIntent(
-                R.id.btn_widget_up,
-                actionIntent(context, appWidgetId * 10 + 2, WidgetActionReceiver.ACTION_UP),
-            )
-
-            val appIntent =
-                Intent(context, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-            views.setOnClickPendingIntent(
-                R.id.btn_widget_open,
-                PendingIntent.getActivity(context, appWidgetId * 10 + 3, appIntent, FLAGS),
-            )
-
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        val pending = goAsync()
+        scope.launch {
+            try {
+                draw(context)
+            } finally {
+                pending?.finish()
+            }
         }
     }
 
-    private fun actionIntent(
-        context: Context,
-        requestCode: Int,
-        action: String,
-    ): PendingIntent =
-        PendingIntent.getBroadcast(
-            context,
-            requestCode,
-            Intent(context, WidgetActionReceiver::class.java).setAction(action),
-            FLAGS,
-        )
+    companion object {
+        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
-    private companion object {
-        const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        /** After every change in the app, so the widget is always true. */
+        fun refresh(context: Context) {
+            scope.launch { draw(context) }
+        }
+
+        private suspend fun draw(context: Context) {
+            guard("draw widget", onError = {}) {
+                val manager = AppWidgetManager.getInstance(context) ?: return
+                val name = ComponentName(context, RemoteWidgetProvider::class.java)
+                if (manager.getAppWidgetIds(name).isEmpty()) return
+                val saved = SavedRemotes.lastUsed(context)
+                val remote = saved?.let { RemoteDatabase.load(context)?.find(it.id) }
+                manager.updateAppWidget(name, views(AppLocale.wrap(context), remote, saved?.name))
+            }
+        }
+
+        internal fun views(context: Context, remote: CatalogRemote?, name: String?): RemoteViews {
+            val views = RemoteViews(context.packageName, R.layout.remote_widget)
+            val title = name ?: remote?.defaultName(context) ?: context.getString(R.string.main_page_empty)
+            views.setTextViewText(R.id.widget_name, title)
+            val open = context.getString(if (remote == null) R.string.add_remote else R.string.widget_open)
+            views.setTextViewText(R.id.btn_widget_open, open)
+            show(views, R.id.btn_widget_power, remote != null && RemoteSignals.hasPower(remote))
+            show(views, R.id.btn_widget_up, remote != null && RemoteSignals.hasVolume(remote))
+            views.setOnClickPendingIntent(R.id.btn_widget_power, press(context, WidgetActionReceiver.ACTION_POWER))
+            views.setOnClickPendingIntent(R.id.btn_widget_up, press(context, WidgetActionReceiver.ACTION_UP))
+            val app =
+                if (remote != null) {
+                    ShortcutHelper.openIntent(context, remote.id)
+                } else {
+                    Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            views.setOnClickPendingIntent(
+                R.id.btn_widget_open,
+                PendingIntent.getActivity(context, 0, app, FLAGS)
+            )
+            return views
+        }
+
+        private fun show(views: RemoteViews, id: Int, visible: Boolean) =
+            views.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
+
+        private fun press(context: Context, action: String) = PendingIntent.getBroadcast(
+            context,
+            0,
+            Intent(context, WidgetActionReceiver::class.java).setAction(action),
+            FLAGS
+        )
     }
 }

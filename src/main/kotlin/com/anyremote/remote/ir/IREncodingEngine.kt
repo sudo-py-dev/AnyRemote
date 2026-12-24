@@ -24,7 +24,7 @@ object IREncodingEngine {
         light: Boolean = true,
         eco: Boolean = false,
         swingH: Boolean = false,
-        tempDisplay: Boolean = false,
+        tempDisplay: Boolean = false
     ): ByteArray {
         val modeVal =
             when (mode) {
@@ -65,10 +65,9 @@ object IREncodingEngine {
 
     /** 10 + low nibbles of bytes 0-3 + high nibbles of bytes 4-6, keeping the low 4 bits. */
     fun greeChecksum(state: ByteArray): Int {
-        var sum = 10
-        for (i in 0..3) sum += state[i].toInt() and 0x0F
-        for (i in 4..6) sum += (state[i].toInt() and 0xFF) shr 4
-        return sum and 0x0F
+        val low = (0..3).sumOf { state[it].toInt() and 0x0F }
+        val high = (4..6).sumOf { (state[it].toInt() and 0xFF) shr 4 }
+        return (10 + low + high) and 0x0F
     }
 
     /** Gree timing: header, 4 bytes + 3-bit footer, gap, 4 bytes, gap. Bits are sent LSB first. */
@@ -91,11 +90,8 @@ object IREncodingEngine {
         return pulses.toIntArray()
     }
 
-    fun compileGenericNec(
-        address: Int,
-        command: Int,
-        secondAddress: Int = address.inv(),
-    ): IntArray = compilePulseDistance32(address, secondAddress, command, 9000, 560, 1690, 20000)
+    fun compileGenericNec(address: Int, command: Int, secondAddress: Int = address.inv()): IntArray =
+        compilePulseDistance32(address, secondAddress, command, 9000, 560, 1690, 20000)
 
     fun compileSamsung32(address: Int, command: Int): IntArray =
         compilePulseDistance32(address, address, command, 4500, 550, 1650, 46000)
@@ -107,7 +103,7 @@ object IREncodingEngine {
         headerMark: Int,
         bitMark: Int,
         oneSpace: Int,
-        trailingSpace: Int,
+        trailingSpace: Int
     ): IntArray {
         val pulses = mutableListOf(headerMark, 4500)
         val data =

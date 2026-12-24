@@ -1,10 +1,12 @@
 package com.anyremote.remote.ir
 
+import com.anyremote.remote.data.Brand
 import com.anyremote.remote.data.BrandSearchIndex
-import com.anyremote.remote.data.RemoteDatabase.Brand
-import com.anyremote.remote.data.RemoteDatabase.DeviceType
-import com.anyremote.remote.data.RemoteDatabase.RemoteProfile
-import org.junit.Assert.*
+import com.anyremote.remote.data.DeviceType
+import com.anyremote.remote.data.RemoteProfile
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RemoteProfileTest {
@@ -20,48 +22,50 @@ class RemoteProfileTest {
                         "Tadiran · Gree",
                         "popular",
                         listOf("תדיראן", "תאדיראן"),
-                        RemoteProfile.AirConditioner(AcProtocol.GREE),
+                        RemoteProfile.AirConditioner(AcProtocol.GREE)
                     ),
                     Brand(
                         2,
                         "Electra Classic INV 17",
                         "popular",
                         listOf("אלקטרה", "YKR-M/003E"),
-                        RemoteProfile.AirConditioner(AcProtocol.ELECTRA),
+                        RemoteProfile.AirConditioner(AcProtocol.ELECTRA)
                     ),
                     Brand(
                         3,
                         "Amcor ADR-853H",
                         "popular",
                         listOf("TAC-495"),
-                        RemoteProfile.AirConditioner(AcProtocol.AMCOR),
+                        RemoteProfile.AirConditioner(AcProtocol.AMCOR)
                     ),
                     Brand(
                         4,
                         "Gree",
                         "popular",
                         listOf("גרי", "格力", "グリー"),
-                        RemoteProfile.AirConditioner(AcProtocol.GREE),
-                    ),
-                ),
+                        RemoteProfile.AirConditioner(AcProtocol.GREE)
+                    )
+                )
             )
         val index = BrandSearchIndex(devices)
-        for ((query, id) in
-            mapOf(
-                "תַּדִירָאן" to 1,
-                "תאדיראן" to 1,
-                "תאדיראן gree" to 1,
-                "tadiram" to 1,
-                "tadiram gree" to 1,
-                "tadrian" to 1,
-                "tadira" to 1,
-                "格力" to 4,
-                "グリー" to 4,
-                "אלקטרה 17" to 2,
-                "003e ykr" to 2,
-                "tac 495" to 3,
-                "גרי" to 4,
-            )) {
+        for (
+        (query, id) in
+        mapOf(
+            "תַּדִירָאן" to 1,
+            "תאדיראן" to 1,
+            "תאדיראן gree" to 1,
+            "tadiram" to 1,
+            "tadiram gree" to 1,
+            "tadrian" to 1,
+            "tadira" to 1,
+            "格力" to 4,
+            "グリー" to 4,
+            "אלקטרה 17" to 2,
+            "003e ykr" to 2,
+            "tac 495" to 3,
+            "גרי" to 4
+        )
+        ) {
             assertTrue(query, index.search(query).any { it.id == id })
         }
         assertEquals(setOf(1, 4), index.search("Gree").map { it.id }.toSet())
@@ -88,10 +92,10 @@ class RemoteProfileTest {
                             listOf("V-5"),
                             RemoteProfile.Buttons(
                                 ModelCommands(0, 255, mapOf(RemoteKey.POWER to 1)),
-                                RemoteKey.POWER,
-                            ),
-                        ),
-                    ),
+                                RemoteKey.POWER
+                            )
+                        )
+                    )
                 )
             )
 
@@ -116,8 +120,8 @@ class RemoteProfileTest {
                         Brand(4, "Panasonic TX-55", "normal", listOf("パナソニック")),
                         Brand(5, "Panasonic TX-554", "popular"),
                         Brand(6, "Westinghouse", "normal"),
-                        Brand(7, "Samsung QN-90DX", "popular"),
-                    ),
+                        Brand(7, "Samsung QN-90DX", "popular")
+                    )
                 )
             )
 
@@ -133,22 +137,21 @@ class RemoteProfileTest {
         assertTrue(index.search("panasonic 54").isEmpty())
     }
 
-    private fun bytes(pulses: IntArray, count: Int, isOne: (Int) -> Boolean) =
-        List(count) { byte ->
-            (0..7).sumOf { bit -> if (isOne(2 + 16 * byte + 2 * bit)) 1 shl bit else 0 }
-        }
+    private fun bytes(pulses: IntArray, count: Int, isOne: (Int) -> Boolean) = List(count) { byte ->
+        (0..7).sumOf { bit -> if (isOne(2 + 16 * byte + 2 * bit)) 1 shl bit else 0 }
+    }
 
     @Test
     fun electraDefaultAndAmcorRepeatedFrames() {
         val electra = AcState().toPulses(AcProtocol.ELECTRA)
         assertEquals(
             listOf(0xc3, 0x80, 0xe0, 0, 0xa0, 0, 0x20, 0, 0, 0x20, 0, 8, 0x0b),
-            bytes(electra, 13) { electra[it + 1] == 1647 },
+            bytes(electra, 13) { electra[it + 1] == 1647 }
         )
         val amcor = AcState().toPulses(AcProtocol.AMCOR)
         assertEquals(
             listOf(1, 0x41, 0x30, 0, 0, 0x30, 0, 12),
-            bytes(amcor, 8) { amcor[it] == 1500 },
+            bytes(amcor, 8) { amcor[it] == 1500 }
         )
         assertArrayEquals(amcor.copyOfRange(0, 132), amcor.copyOfRange(132, 264))
     }

@@ -1,11 +1,11 @@
-## Problem
+## What changed
 
+## Why
 
-## Fix
+## Checks
+- [ ] ktlint, tests and lint pass
+- [ ] No new permission, or the reason is written here
+- [ ] Looked at in Hebrew, dark and large text, with a screenshot, if a screen changed
 
-
-## Tests
-What ran and the result (`./format.sh --check` and the Gradle command from `docs/development.md`):
-
-## Limits
-What was not run or not checked (for example, not tried on a device with an IR blaster):
+## Not tested
+For example, a real device with an infrared sender.
