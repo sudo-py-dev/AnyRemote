@@ -6,88 +6,54 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
+concurrency: # a new push stops the old run
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  format:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      KTFMT_VERSION: "0.64"
-      KTFMT_SHA256: 5b3d5286fd2defcc7dc8e28c21ddf156cc6b2d8682bdcd929ce4333e7a6201f2
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        with:
-          distribution: temurin
-          java-version: 25
-
-      # Same ktfmt version as docs/development.md, checked against a pinned checksum.
-      - name: Download ktfmt
-        run: |
-          curl -fsSLo ktfmt.jar "https://repo1.maven.org/maven2/com/facebook/ktfmt/$KTFMT_VERSION/ktfmt-$KTFMT_VERSION-with-dependencies.jar"
-          echo "$KTFMT_SHA256  ktfmt.jar" | sha256sum --check
-
-      - name: Check formatting
-        run: ./format.sh --check
-
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 25
+          cache: gradle
 
-      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
 
-      # The runner's preinstalled SDK may lag behind; install exactly what build.gradle.kts needs.
-      - name: Install Android SDK packages
-        run: sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
+      # The machine's own SDK may be older than build.gradle.kts needs.
+      - run: sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
 
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      # No secrets: the release APKs have no key here, and only show that R8 works.
+      - name: Style, tests, lint and release build
+        run: >
+          ./gradlew ktlintCheck testGithubDebugUnitTest testFdroidDebugUnitTest
+          lintGithubRelease lintFdroidRelease assembleGithubRelease assembleFdroidRelease --continue
 
-      # Both flavors: github (in-app updates) and fdroid (no internet access).
-      - name: Test, build and lint
-        run: ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest assembleGithubDebug assembleFdroidDebug lintGithubDebug lintFdroidDebug
-
-      - name: Upload debug APK
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - if: failure() # the reports say why it failed
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: anyremote-debug-apks
-          path: build/outputs/apk/*/debug/*.apk
-          if-no-files-found: error
+          name: reports
+          path: build/reports/
 
-      - name: Upload lint report
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: lint-report
-          path: build/reports/lint-results-*Debug.html
-          if-no-files-found: ignore
-
-  # Single check for branch protection: passes only when every job above passed
-  # (or was skipped on purpose). The "main protection" ruleset requires it.
+  # The one check that the rule for main asks for.
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [format, build]
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Check results
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          echo "job results: $RESULTS"
-          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
+      - env:
+          RESULT: ${{ needs.build.result }}
+        run: test "$RESULT" = success

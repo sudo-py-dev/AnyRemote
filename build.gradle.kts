@@ -71,10 +71,6 @@ android {
         }
     }
 
-    val keystorePassword =
-        providers.environmentVariable("ANYREMOTE_KEYSTORE_PASSWORD").orNull
-            ?: file("keystore.password").takeIf { it.exists() }?.readText()?.trim()
-
     signingConfigs {
         // why: this key is worth nothing, it only lets test builds update each other
         create("preview") {
@@ -82,14 +78,6 @@ android {
             storePassword = "testtest"
             keyAlias = "test"
             keyPassword = "testtest"
-        }
-        if (keystorePassword != null) {
-            create("release") {
-                storeFile = file("release.keystore")
-                storePassword = keystorePassword
-                keyAlias = "key0"
-                keyPassword = keystorePassword
-            }
         }
     }
 
@@ -133,6 +121,7 @@ android {
     }
 
     buildTypes {
+        // Has no key here. Only the release workflow has it, in a job that runs no Gradle.
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -140,7 +129,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.findByName("release")
         }
         // What people try before a release: the same small code, next to the real app.
         create("preview") {

@@ -35,13 +35,11 @@ captures/
 *.iml
 .idea/
 
-# Keystore files
+# Keys, and the public test key
 *.jks
 *.keystore
 *.p12
 !test.p12
-keystore.password
-release.keystore
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
