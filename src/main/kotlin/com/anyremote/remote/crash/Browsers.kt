@@ -5,8 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.core.net.toUri
-import com.anyremote.remote.update.activitiesFor
-import com.anyremote.remote.update.defaultActivityFor
 
 /**
  * Opens links in a web browser only. Apps that claim a site's links, such as the GitHub app for
@@ -51,12 +49,11 @@ internal object Browsers {
         }
     }
 
-    private fun browserPackages(context: Context): List<String> =
-        context.packageManager
-            .activitiesFor(probe, PackageManager.MATCH_ALL)
-            .map { it.activityInfo.packageName }
-            .filter { it != context.packageName }
-            .distinct()
+    private fun browserPackages(context: Context): List<String> = context.packageManager
+        .activitiesFor(probe, PackageManager.MATCH_ALL)
+        .map { it.activityInfo.packageName }
+        .filter { it != context.packageName }
+        .distinct()
 
     /** The user's default browser, or null when Android would ask which app to use. */
     private fun defaultBrowser(context: Context): String? =

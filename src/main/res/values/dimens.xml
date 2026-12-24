@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the widget, which cannot read ui/theme/Tokens.kt. Keep the same values. -->
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="corner_control">12dp</dimen>
+    <dimen name="corner_card">20dp</dimen>
+    <dimen name="touch_min">48dp</dimen>
+</resources>
