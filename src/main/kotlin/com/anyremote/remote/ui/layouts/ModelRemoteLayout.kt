@@ -1,6 +1,8 @@
 package com.anyremote.remote.ui.layouts
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -8,10 +10,39 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.anyremote.remote.R
 import com.anyremote.remote.ir.RemoteKey
-import com.anyremote.remote.ir.RemoteKey.*
+import com.anyremote.remote.ir.RemoteKey.BACK
+import com.anyremote.remote.ir.RemoteKey.CHANNEL_DOWN
+import com.anyremote.remote.ir.RemoteKey.CHANNEL_UP
+import com.anyremote.remote.ir.RemoteKey.DOWN
+import com.anyremote.remote.ir.RemoteKey.FAN_SPEED
+import com.anyremote.remote.ir.RemoteKey.HOME
+import com.anyremote.remote.ir.RemoteKey.LEFT
+import com.anyremote.remote.ir.RemoteKey.MENU
+import com.anyremote.remote.ir.RemoteKey.MODE
+import com.anyremote.remote.ir.RemoteKey.MUTE
+import com.anyremote.remote.ir.RemoteKey.NEXT
+import com.anyremote.remote.ir.RemoteKey.OK
+import com.anyremote.remote.ir.RemoteKey.OSCILLATE
+import com.anyremote.remote.ir.RemoteKey.PAUSE
+import com.anyremote.remote.ir.RemoteKey.PLAY
+import com.anyremote.remote.ir.RemoteKey.POWER
+import com.anyremote.remote.ir.RemoteKey.PREVIOUS
+import com.anyremote.remote.ir.RemoteKey.RIGHT
+import com.anyremote.remote.ir.RemoteKey.SHUTTER
+import com.anyremote.remote.ir.RemoteKey.SOURCE
+import com.anyremote.remote.ir.RemoteKey.SPEED_DOWN
+import com.anyremote.remote.ir.RemoteKey.SPEED_UP
+import com.anyremote.remote.ir.RemoteKey.STOP
+import com.anyremote.remote.ir.RemoteKey.TIMER
+import com.anyremote.remote.ir.RemoteKey.UP
+import com.anyremote.remote.ir.RemoteKey.VOLUME_DOWN
+import com.anyremote.remote.ir.RemoteKey.VOLUME_UP
 import com.anyremote.remote.ui.components.DPad
+import com.anyremote.remote.ui.components.NumberPad
 import com.anyremote.remote.ui.components.PowerKey
 import com.anyremote.remote.ui.components.TextKey
+import com.anyremote.remote.ui.components.padKeys
+import com.anyremote.remote.ui.theme.Space
 
 private val directions = listOf(UP, LEFT, OK, RIGHT, DOWN)
 
@@ -42,59 +73,60 @@ private val labels =
         PAUSE to R.string.media_pause,
         STOP to R.string.media_stop,
         PREVIOUS to R.string.media_previous,
-        NEXT to R.string.media_next,
+        NEXT to R.string.media_next
     )
 
+private val repeating = setOf(VOLUME_DOWN, VOLUME_UP, CHANNEL_DOWN, CHANNEL_UP, UP, DOWN, LEFT, RIGHT)
+
+private val groups =
+    listOf(
+        directions,
+        listOf(HOME, BACK, MENU, MUTE, SOURCE),
+        listOf(VOLUME_DOWN, VOLUME_UP),
+        listOf(CHANNEL_DOWN, CHANNEL_UP),
+        listOf(PLAY, PAUSE, STOP),
+        listOf(PREVIOUS, NEXT),
+        listOf(FAN_SPEED, SPEED_DOWN, SPEED_UP),
+        listOf(MODE, OSCILLATE, TIMER),
+        listOf(SHUTTER)
+    )
+
+/** A model with its own codes shows only the keys that it really has. */
 @Composable
 internal fun ModelRemoteLayout(keys: Set<RemoteKey>, onKey: (RemoteKey) -> Unit) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        if (POWER in keys) PowerKey(onClick = { onKey(POWER) })
-        val fullDpad = keys.containsAll(directions)
-        if (fullDpad) DPad(onKey = onKey)
-        val groups =
-            listOf(
-                if (fullDpad) emptyList() else directions,
-                listOf(HOME, BACK, MENU, MUTE, SOURCE),
-                listOf(VOLUME_DOWN, VOLUME_UP),
-                listOf(CHANNEL_DOWN, CHANNEL_UP),
-                listOf(PLAY, PAUSE, STOP),
-                listOf(PREVIOUS, NEXT),
-                listOf(FAN_SPEED, SPEED_DOWN, SPEED_UP),
-                listOf(MODE, OSCILLATE, TIMER),
-                listOf(SHUTTER),
-            )
-        for (group in groups) {
-            val available = group.filter { it in keys }
-            if (available.isEmpty()) continue
+    val hasPad = keys.containsAll(directions)
+    if (hasPad) {
+        val sideways = isSideways()
+        RemoteParts({
+            if (!sideways && POWER in keys) PowerKey({ onKey(POWER) })
+            DPad(onKey)
+        }) {
+            if (sideways && POWER in keys) PowerKey({ onKey(POWER) })
+            KeyGroups(keys - directions, onKey)
+        }
+    } else {
+        RemoteColumn {
+            if (POWER in keys) PowerKey({ onKey(POWER) })
+            KeyGroups(keys, onKey)
+        }
+    }
+}
+
+@Composable
+private fun KeyGroups(keys: Set<RemoteKey>, onKey: (RemoteKey) -> Unit) {
+    groups
+        .map { group -> group.filter { it in keys } }
+        .filter { it.isNotEmpty() }
+        .forEach { group ->
             FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                Modifier.fillMaxWidth(),
+                Arrangement.spacedBy(Space.s, Alignment.CenterHorizontally),
+                Arrangement.spacedBy(Space.s)
             ) {
-                for (key in available) {
-                    TextKey(
-                        text = stringResource(labels.getValue(key)),
-                        onClick = { onKey(key) },
-                        height = 48.dp,
-                        repeatOnHold =
-                            key in
-                                listOf(
-                                    VOLUME_DOWN,
-                                    VOLUME_UP,
-                                    CHANNEL_DOWN,
-                                    CHANNEL_UP,
-                                    UP,
-                                    DOWN,
-                                    LEFT,
-                                    RIGHT,
-                                ),
-                    )
+                group.forEach { key ->
+                    TextKey(stringResource(labels.getValue(key)), { onKey(key) }, repeat = key in repeating)
                 }
             }
         }
-        if (keys.any { it in DIGIT_0..DIGIT_9 || it == DASH || it == BACKSPACE })
-            NumberPad(onKey, keys)
-    }
+    if (keys.any { it in padKeys }) NumberPad(onKey, keys)
 }

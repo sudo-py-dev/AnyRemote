@@ -1,30 +1,30 @@
 package com.anyremote.remote.ui.layouts
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.CompareArrows
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.WindPower
-import androidx.compose.runtime.*
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.anyremote.remote.R
 import com.anyremote.remote.ir.RemoteKey
-import com.anyremote.remote.ui.components.*
+import com.anyremote.remote.ui.components.IconKey
+import com.anyremote.remote.ui.components.OptionKey
+import com.anyremote.remote.ui.components.PowerKey
+import com.anyremote.remote.ui.components.StatusCard
+import com.anyremote.remote.ui.helpers.icon
+import com.anyremote.remote.ui.theme.KeySize
 import kotlinx.coroutines.launch
 
-private enum class FanMode(val label: Int, val icon: ImageVector) {
-    NORMAL(R.string.fan_mode_normal, Icons.Default.Air),
-    NATURAL(R.string.fan_mode_natural, Icons.Default.Forest),
-    SLEEP(R.string.fan_mode_sleep, Icons.Default.Bedtime);
+private enum class FanMode(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    NORMAL(R.string.fan_mode_normal, R.drawable.ic_air),
+    NATURAL(R.string.fan_mode_natural, R.drawable.ic_forest),
+    SLEEP(R.string.fan_mode_sleep, R.drawable.ic_bedtime)
+    ;
 
     fun next() = entries[(ordinal + 1) % entries.size]
 }
@@ -32,105 +32,81 @@ private enum class FanMode(val label: Int, val icon: ImageVector) {
 private const val MAX_SPEED = 4
 
 /**
- * IR fans don't report state, so power, speed, mode and oscillation here are the app's best guess
- * from what it sent. They reset when the screen is recreated from scratch. The controls never
- * depend on that guess: the fan may already be on when the screen opens. A successful key other
- * than power means it is on.
+ * A fan never answers, so power, speed, mode and swing are only what the app sent. No key depends on
+ * them: the fan may already be on. [onKey] says if the signal went out, and only then they change.
  */
 @Composable
-fun FanLayout(onKeyPressed: suspend (RemoteKey) -> Boolean) {
-    var power by rememberSaveable { mutableStateOf(false) }
-    var speed by rememberSaveable { mutableIntStateOf(1) }
-    var oscillate by rememberSaveable { mutableStateOf(false) }
-    var mode by rememberSaveable { mutableStateOf(FanMode.NORMAL) }
-
+fun FanLayout(onKey: suspend (RemoteKey) -> Boolean) {
+    val power = rememberSaveable { mutableStateOf(false) }
+    val speed = rememberSaveable { mutableIntStateOf(1) }
+    val swing = rememberSaveable { mutableStateOf(false) }
+    val mode = rememberSaveable { mutableStateOf(FanMode.NORMAL) }
+    val sending = remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    var sending by remember { mutableStateOf(false) }
 
     fun send(key: RemoteKey, onSent: () -> Unit) {
-        if (sending) return
-        sending = true
+        if (sending.value) return
+        sending.value = true
         scope.launch {
             try {
-                if (onKeyPressed(key)) {
-                    if (key != RemoteKey.POWER) power = true
-                    onSent()
-                }
+                if (!onKey(key)) return@launch
+                if (key != RemoteKey.POWER) power.value = true
+                onSent()
             } finally {
-                sending = false
+                sending.value = false
             }
         }
     }
 
-    val modeName = stringResource(mode.label)
-    val oscillateStatus = stringResource(if (oscillate) R.string.on_word else R.string.off_word)
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    val modeName = stringResource(mode.value.label)
+    val swingName = stringResource(if (swing.value) R.string.on_word else R.string.off_word)
+    RemoteColumn {
         StatusCard(
             title =
-                if (power) stringResource(R.string.fan_speed_banner, speed)
-                else stringResource(R.string.fan_power_off_banner),
-            subtitle =
-                if (power) stringResource(R.string.fan_status_banner, modeName, oscillateStatus)
-                else null,
-            active = power,
-            icon = Icons.Default.WindPower,
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconKey(
-                Icons.Default.Remove,
-                stringResource(R.string.speed_minus),
-                {
-                    send(RemoteKey.SPEED_DOWN) { if (speed > 1) speed-- }
+                if (power.value) {
+                    stringResource(R.string.fan_speed_banner, speed.intValue)
+                } else {
+                    stringResource(R.string.fan_power_off_banner)
                 },
-                size = 64.dp,
-                enabled = !sending,
+            detail = if (power.value) stringResource(R.string.fan_status_banner, modeName, swingName) else null,
+            active = power.value,
+            icon = R.drawable.ic_wind_power
+        )
+        KeyRow {
+            IconKey(
+                R.drawable.ic_remove,
+                stringResource(R.string.speed_minus),
+                { send(RemoteKey.SPEED_DOWN) { speed.intValue = (speed.intValue - 1).coerceAtLeast(1) } },
+                size = KeySize.large,
+                enabled = !sending.value
             )
             PowerKey(
-                onClick = {
-                    send(RemoteKey.POWER) { power = !power }
-                },
-                active = power,
-                size = 80.dp,
+                { send(RemoteKey.POWER) { power.value = !power.value } },
+                active = power.value,
+                size = KeySize.power
             )
             IconKey(
-                Icons.Default.Add,
+                R.drawable.ic_add,
                 stringResource(R.string.speed_plus),
-                {
-                    send(RemoteKey.SPEED_UP) { if (speed < MAX_SPEED) speed++ }
-                },
-                size = 64.dp,
-                enabled = !sending,
+                { send(RemoteKey.SPEED_UP) { speed.intValue = (speed.intValue + 1).coerceAtMost(MAX_SPEED) } },
+                size = KeySize.large,
+                enabled = !sending.value
             )
         }
-
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        KeyRow {
             OptionKey(
-                icon = Icons.AutoMirrored.Filled.CompareArrows,
-                label = stringResource(R.string.oscillate),
-                selected = power && oscillate,
-                enabled = !sending,
-                onClick = {
-                    send(RemoteKey.OSCILLATE) { oscillate = !oscillate }
-                },
+                R.drawable.ic_compare_arrows,
+                stringResource(R.string.oscillate),
+                power.value && swing.value,
+                { send(RemoteKey.OSCILLATE) { swing.value = !swing.value } },
+                enabled = !sending.value
             )
             OptionKey(
-                icon = mode.icon,
-                label = modeName,
-                selected = power && mode != FanMode.NORMAL,
-                enabled = !sending,
-                onClick = {
-                    send(RemoteKey.MODE) { mode = mode.next() }
-                },
+                mode.value.icon,
+                modeName,
+                power.value && mode.value != FanMode.NORMAL,
+                { send(RemoteKey.MODE) { mode.value = mode.value.next() } },
+                enabled = !sending.value
             )
         }
     }

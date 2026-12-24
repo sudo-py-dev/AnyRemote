@@ -1,101 +1,52 @@
 # Changelog
 
-All notable changes to AnyRemote are listed here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The store notes for each release are in
-`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+What is different in each version, newest first. The app shows this file in "What's new".
 
-## [Unreleased]
+## 0.0.9
 
-### Fixed
+- Remotes, names and settings can be saved in a file and brought back on another phone.
+- The widget controls the remote you used last, and has volume keys for a TV.
+- Everything can be read in large text, on small phones, on tablets and sideways.
+- Turning the phone or pressing Back no longer loses a name you are writing.
+- Updates open in the browser, so the app no longer asks to install other apps.
 
-- The Quick Settings tile no longer always shows as on.
-- Home screen widgets send IR off the main thread.
-- Launcher shortcut text is localized.
+## 0.0.8
 
-## [0.0.8] - 2026-11-29
+- Remotes for more big brands and models.
+- Brands can be searched in your own language, also by model.
+- Air conditioner keys fit on small phones.
+- An About page in your language.
 
-### Added
+## 0.0.7
 
-- IR profiles for more major brands and models.
-- A localized About screen.
+- Nothing new in the app. Only the package for F-Droid was fixed.
 
-### Changed
+## 0.0.6
 
-- Localized brand search with ranked model results.
-- Air conditioner controls reworked for smaller screens, with separate panels for temperature,
-  mode, fan speed and airflow.
+- The app from F-Droid and the one from GitHub are signed with the same key, so you can go from one to the other without reinstalling.
 
-## [0.0.7] - 2026-11-27
+## 0.0.5
 
-### Fixed
+- The app is on F-Droid. That version does not use the internet at all.
+- After a crash you see the report before you send it.
 
-- F-Droid packaging. No changes to the app.
+## 0.0.4
 
-## [0.0.6] - 2026-11-27
+- A crash can be reported, and you can check for updates yourself.
+- The update message does not come back again and again.
 
-### Changed
+## 0.0.3
 
-- Reproducible builds: the F-Droid APK is signed with the same key as the GitHub APK, so you can
-  switch between them without reinstalling.
+- The app tells you about a new version.
+- Finding a brand is faster, also with the letters at the side.
+- Shortcuts of removed remotes no longer open.
 
-## [0.0.5] - 2026-11-27
-
-### Added
-
-- First F-Droid release. The F-Droid build has no internet permission; F-Droid handles updates.
-- A crash screen that shows the report before you send it, follows the app theme and supports
-  Hebrew and Arabic.
-- Country flags in the language picker.
-
-## [0.0.4] - 2026-11-27
-
-### Added
-
-- Crash reporting and a manual update check.
-
-### Fixed
-
-- The update prompt no longer repeats.
-
-## [0.0.3] - 2026-11-27
-
-### Added
-
-- In-app updates from signed GitHub releases, installed through the system installer.
-
-### Changed
-
-- Faster brand search and better letter navigation.
-
-### Fixed
-
-- Launcher shortcuts for removed remotes are disabled.
-
-## [0.0.2] - 2026-11-27
-
-### Added
+## 0.0.2
 
 - A Quick Settings tile that opens the app.
-- Israeli AC and TV profiles, set-top box and converter remotes, and Hebrew search.
-- Hebrew app name and localized labels.
+- Israeli air conditioners, TVs and set-top boxes, and search in Hebrew.
+- A new icon.
 
-### Changed
+## 0.0.1
 
-- The remote catalog is stored as editable JSON.
-- Redesigned launcher and splash icon.
-
-## [0.0.1] - 2026-11-27
-
-### Added
-
-- First release: infrared remote for TVs, air conditioners, fans, audio, projectors and cameras.
-
-[Unreleased]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.8...HEAD
-[0.0.8]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.7...v0.0.8
-[0.0.7]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.6...v0.0.7
-[0.0.6]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.5...v0.0.6
-[0.0.5]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.4...v0.0.5
-[0.0.4]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.3...v0.0.4
-[0.0.3]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.2...v0.0.3
-[0.0.2]: https://github.com/sudo-py-dev/AnyRemote/compare/v0.0.1...v0.0.2
-[0.0.1]: https://github.com/sudo-py-dev/AnyRemote/releases/tag/v0.0.1
+- First version: a remote for TVs, air conditioners, fans, speakers, projectors and cameras.

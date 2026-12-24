@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- For the start screen and the widget, which cannot read ui/theme/Tokens.kt. -->
 <resources>
     <color name="window_background">#131314</color>
+    <color name="widget_surface">#1F2022</color>
+    <color name="widget_button">#004A77</color>
+    <color name="widget_on_button">#C2E7FF</color>
+    <color name="widget_on_surface">#E3E3E3</color>
+    <color name="widget_ripple">#33A8C7FA</color>
 </resources>

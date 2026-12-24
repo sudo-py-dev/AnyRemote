@@ -21,14 +21,14 @@ class IrEncodingTest {
                 AcState(),
                 AcState(power = false),
                 AcState(temp = 30, mode = "MH", speed = "SH", swing = false, swingPosition = 3),
-                AcState(turbo = true, eco = true, swingH = true, tempDisplay = true),
+                AcState(turbo = true, eco = true, swingH = true, tempDisplay = true)
             )
         for (s in states) {
             val bytes = s.toBytes()
             assertEquals(
                 s.toString(),
                 IREncodingEngine.greeChecksum(bytes),
-                (bytes[7].toInt() and 0xFF) shr 4,
+                (bytes[7].toInt() and 0xFF) shr 4
             )
         }
     }
@@ -43,7 +43,7 @@ class IrEncodingTest {
                 AcState(light = true, swing = false) to (2 to 0x20),
                 AcState(light = false, swing = false, swingH = true) to (4 to 0x10),
                 AcState(light = false, swing = false, tempDisplay = true) to (5 to 0x03),
-                AcState(light = false, swing = false, eco = true) to (7 to 0x04),
+                AcState(light = false, swing = false, eco = true) to (7 to 0x04)
             )
         for ((state, change) in expected) {
             val bytes = state.toBytes()
@@ -57,7 +57,7 @@ class IrEncodingTest {
                 assertEquals(
                     "$state byte 7",
                     change.second,
-                    (bytes[7].toInt() xor base[7].toInt()) and 0x0F,
+                    (bytes[7].toInt() xor base[7].toInt()) and 0x0F
                 )
             }
         }
@@ -117,7 +117,7 @@ class IrEncodingTest {
         assertEquals(IrCodebook.necAddress(1, 1), IrCodebook.necAddress(1, 0))
         assertArrayEquals(
             IREncodingEngine.compileGenericNec(0x01, RemoteKey.POWER.command),
-            IrCodebook.pulses(1, 1, RemoteKey.POWER),
+            IrCodebook.pulses(1, 1, RemoteKey.POWER)
         )
     }
 }

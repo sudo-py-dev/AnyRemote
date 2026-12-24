@@ -9,20 +9,27 @@ buildscript {
             "org.bitbucket.b_c:jose4j:0.9.7",
             "org.jdom:jdom2:2.0.6.1",
             "org.apache.commons:commons-lang3:3.22.0",
-            "org.apache.httpcomponents:httpclient:4.5.14",
+            "org.apache.httpcomponents:httpclient:4.5.14"
         )
     }
 }
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ktlint)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
 
+// The only list of languages. To add one, write it here and translate values/strings.xml.
+val languages = listOf("en", "iw", "ar", "es", "fr", "de", "it", "pt", "ru", "zh", "ja")
+
 kotlin {
     jvmToolchain(25)
+    compilerOptions { allWarningsAsErrors = true }
 }
+
+ktlint { version = libs.versions.ktlint.get() }
 
 android {
     namespace = "com.anyremote.remote"
@@ -37,11 +44,17 @@ android {
         targetSdk = 37
         versionCode = 8
         versionName = "0.0.8"
+        buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
+    }
+
+    androidResources {
+        localeFilters += languages
+        generateLocaleConfig = true
     }
 
     flavorDimensions += "distribution"
     productFlavors {
-        // GitHub releases: checks GitHub for new versions and installs them from the app.
+        // GitHub releases: asks GitHub for a newer version and opens its download link.
         create("github") {
             dimension = "distribution"
             isDefault = true
@@ -63,6 +76,13 @@ android {
             ?: file("keystore.password").takeIf { it.exists() }?.readText()?.trim()
 
     signingConfigs {
+        // why: this key is worth nothing, it only lets test builds update each other
+        create("preview") {
+            storeFile = file("test.p12")
+            storePassword = "testtest"
+            keyAlias = "test"
+            keyPassword = "testtest"
+        }
         if (keystorePassword != null) {
             create("release") {
                 storeFile = file("release.keystore")
@@ -96,18 +116,20 @@ android {
         includeInBundle = false
     }
 
-    if (providers.gradleProperty("android.experimental.enableScreenshotTest").orNull == "true") {
-        testOptions {
-            screenshotTests.create("screenshotTest") {
-                engineVersion = libs.versions.screenshot.get()
-                targetVariants.add("githubDebug")
-
-                dependencies {
-                    implementation(libs.androidx.compose.ui.tooling)
-                    implementation(libs.screenshot.validation.api)
-                }
-            }
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        all {
+            it.maxParallelForks = 3
+            it.maxHeapSize = "2g"
+            it.systemProperty("pictures", rootProject.file("build/pictures").path)
+            it.systemProperty("looks", providers.gradleProperty("looks").getOrElse(""))
         }
+    }
+
+    lint {
+        warningsAsErrors = true
+        // Dependabot looks for new versions, and a new one must not break an old build.
+        disable += listOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     }
 
     buildTypes {
@@ -116,13 +138,16 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
+                "proguard-rules.pro"
             )
             signingConfig = signingConfigs.findByName("release")
         }
-        debug {
-            isMinifyEnabled = false
-            isDebuggable = true
+        // What people try before a release: the same small code, next to the real app.
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+            signingConfig = signingConfigs.getByName("preview")
         }
     }
 
@@ -133,6 +158,28 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+}
+
+/** Puts CHANGELOG.md in the app, for the What's new screen. */
+abstract class CopyChangelog : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val changelog: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val assets: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        changelog.get().asFile.copyTo(assets.file("CHANGELOG.md").get().asFile, overwrite = true)
+    }
+}
+
+val copyChangelog =
+    tasks.register<CopyChangelog>("copyChangelog") { changelog = layout.projectDirectory.file("CHANGELOG.md") }
+
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(copyChangelog, CopyChangelog::assets)
 }
 
 // Lint launches with its own tooling classpath, separate from the Gradle plugins.
@@ -153,12 +200,15 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.core)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
 }

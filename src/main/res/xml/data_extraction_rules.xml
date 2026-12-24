@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+: same scope for cloud backup and device-to-device transfer. -->
+<!-- Nothing goes to the cloud. A move from an old phone to a new one keeps the saved remotes. -->
 <data-extraction-rules>
     <cloud-backup>
-        <include domain="sharedpref" path="mi_favorites_prefs.xml" />
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
     </cloud-backup>
     <device-transfer>
         <include domain="sharedpref" path="mi_favorites_prefs.xml" />
