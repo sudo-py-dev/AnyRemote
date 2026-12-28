@@ -397,7 +397,25 @@
               "CHANNEL_DOWN": 1
             }
           }
-        }
+        },
+        {"id": 101183, "nameEn": "Bush VL32HDLED", "category": "normal", "ir": {"protocol": "NEC", "address": 8, "secondAddress": 247, "keys": {"POWER": 215, "SOURCE": 177, "MUTE": 223, "VOLUME_UP": 128, "VOLUME_DOWN": 142, "CHANNEL_UP": 131, "CHANNEL_DOWN": 134, "MENU": 212, "UP": 146, "DOWN": 216, "LEFT": 151, "RIGHT": 159, "OK": 155, "DIGIT_1": 149, "DIGIT_2": 153, "DIGIT_3": 157, "DIGIT_4": 214, "DIGIT_5": 218, "DIGIT_6": 222, "DIGIT_7": 150, "DIGIT_8": 154, "DIGIT_9": 158, "DIGIT_0": 217, "STOP": 129}}},
+        {"id": 101184, "nameEn": "Emerson NH303UD", "category": "normal", "aliases": ["Emerson"], "ir": {"protocol": "NEC", "address": 132, "secondAddress": 224, "keys": {"POWER": 32, "SOURCE": 64, "MUTE": 100, "VOLUME_UP": 96, "VOLUME_DOWN": 97, "CHANNEL_UP": 80, "CHANNEL_DOWN": 81, "MENU": 112, "BACK": 120, "UP": 115, "DOWN": 116, "LEFT": 118, "RIGHT": 117, "OK": 119, "DIGIT_1": 1, "DIGIT_2": 2, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9, "DIGIT_0": 0, "MODE": 131}}},
+        {"id": 101185, "nameEn": "Funai", "category": "normal", "aliases": ["Funai"], "ir": {"protocol": "NEC", "address": 132, "secondAddress": 224, "keys": {"POWER": 32, "MUTE": 100, "VOLUME_UP": 96, "VOLUME_DOWN": 97, "CHANNEL_UP": 80, "CHANNEL_DOWN": 81, "MENU": 112, "BACK": 226, "UP": 115, "DOWN": 116, "LEFT": 118, "RIGHT": 117, "OK": 119, "DIGIT_1": 1, "DIGIT_2": 2, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9, "DIGIT_0": 0, "STOP": 230, "PREVIOUS": 237, "NEXT": 239}}},
+        {"id": 101186, "nameEn": "Hitachi CLE-1031", "category": "normal", "aliases": ["Hitachi"], "ir": {"protocol": "NEC", "address": 80, "secondAddress": 175, "keys": {"POWER": 18, "SOURCE": 20, "MUTE": 16, "VOLUME_UP": 26, "VOLUME_DOWN": 30, "CHANNEL_UP": 27, "CHANNEL_DOWN": 31, "MENU": 73, "BACK": 64, "UP": 25, "DOWN": 29, "LEFT": 70, "RIGHT": 71, "OK": 10, "DIGIT_1": 1, "DIGIT_2": 2, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9, "DIGIT_0": 0, "PLAY": 87, "PAUSE": 72, "STOP": 84, "PREVIOUS": 89, "NEXT": 86}}},
+        {"id": 101187, "nameEn": "NEC E425", "category": "normal", "aliases": ["NEC"], "ir": {"protocol": "NEC", "address": 56, "secondAddress": 199, "keys": {"POWER": 1, "SOURCE": 8, "MUTE": 4, "VOLUME_UP": 12, "VOLUME_DOWN": 16, "CHANNEL_UP": 24, "CHANNEL_DOWN": 28, "MENU": 10, "UP": 11, "DOWN": 15, "LEFT": 73, "RIGHT": 74, "OK": 13, "DIGIT_1": 21, "DIGIT_2": 22, "DIGIT_3": 23, "DIGIT_4": 25, "DIGIT_5": 26, "DIGIT_6": 27, "DIGIT_7": 29, "DIGIT_8": 30, "DIGIT_9": 31, "DIGIT_0": 65, "STOP": 77, "NEXT": 79}}},
+        {"id": 101188, "nameEn": "Sharp g0684cesa NES TV", "category": "normal", "aliases": ["Sharp", "שארפ", "شارب", "夏普", "シャープ", "Шарп"], "ir": {"protocol": "NEC", "address": 40, "secondAddress": 215, "keys": {"POWER": 11, "MUTE": 16, "VOLUME_UP": 14, "VOLUME_DOWN": 15, "CHANNEL_UP": 12, "CHANNEL_DOWN": 13, "DIGIT_1": 0, "DIGIT_2": 1, "DIGIT_3": 2, "DIGIT_4": 3, "DIGIT_5": 4, "DIGIT_6": 5, "DIGIT_7": 6, "DIGIT_8": 7, "DIGIT_9": 8, "DIGIT_0": 9}}},
+        {"id": 101189, "nameEn": "Manta TV", "category": "normal", "ir": {"protocol": "NEC", "address": 0, "secondAddress": 191, "keys": {"POWER": 0, "SOURCE": 22, "MUTE": 1, "VOLUME_UP": 72, "VOLUME_DOWN": 73, "CHANNEL_UP": 74, "CHANNEL_DOWN": 75, "MENU": 64, "UP": 19, "DOWN": 20, "LEFT": 17, "RIGHT": 18, "OK": 16}}},
+        {"id": 101190, "nameEn": "Matsui 1435b", "category": "normal", "aliases": ["Matsui"], "ir": {"protocol": "SAMSUNG32", "address": 23, "keys": {"POWER": 20, "MUTE": 21, "VOLUME_UP": 18, "VOLUME_DOWN": 19, "CHANNEL_UP": 16, "CHANNEL_DOWN": 17, "DIGIT_1": 0, "DIGIT_2": 1, "DIGIT_3": 2, "DIGIT_4": 3, "DIGIT_5": 4, "DIGIT_6": 5, "DIGIT_7": 6, "DIGIT_8": 7, "DIGIT_9": 8, "DIGIT_0": 9}}},
+        {"id": 101191, "nameEn": "Strong RCU-Z400N", "category": "normal", "ir": {"protocol": "NEC", "address": 160, "secondAddress": 95, "keys": {"POWER": 28, "SOURCE": 26, "MUTE": 95, "VOLUME_UP": 64, "VOLUME_DOWN": 93, "CHANNEL_UP": 3, "CHANNEL_DOWN": 31, "MENU": 90, "BACK": 19, "UP": 89, "DOWN": 81, "LEFT": 86, "RIGHT": 20, "OK": 85, "DIGIT_1": 83, "DIGIT_2": 80, "DIGIT_3": 18, "DIGIT_4": 79, "DIGIT_5": 76, "DIGIT_6": 14, "DIGIT_7": 75, "DIGIT_8": 72, "DIGIT_9": 10, "DIGIT_0": 68, "STOP": 8, "NEXT": 70}}},
+        {"id": 101192, "nameEn": "Daewoo", "category": "normal", "aliases": ["Daewoo"], "ir": {"protocol": "NEC", "address": 128, "secondAddress": 127, "keys": {"POWER": 130, "MUTE": 208, "VOLUME_UP": 159, "VOLUME_DOWN": 139, "CHANNEL_UP": 155, "CHANNEL_DOWN": 143}}},
+        {"id": 101193, "nameEn": "Medion MD21302", "category": "normal", "ir": {"protocol": "NEC", "address": 25, "secondAddress": 230, "keys": {"POWER": 24, "MUTE": 86, "VOLUME_UP": 79, "VOLUME_DOWN": 13, "CHANNEL_UP": 76, "CHANNEL_DOWN": 15, "STOP": 7}}},
+        {"id": 101194, "nameEn": "Grandin", "category": "normal", "ir": {"protocol": "NEC", "address": 128, "secondAddress": 127, "keys": {"POWER": 18, "SOURCE": 20, "MUTE": 16, "VOLUME_UP": 26, "VOLUME_DOWN": 30, "MENU": 91, "BACK": 68, "UP": 25, "DOWN": 29, "LEFT": 70, "RIGHT": 71, "OK": 10, "DIGIT_1": 1, "DIGIT_2": 2, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9}}},
+        {"id": 101195, "nameEn": "Starwind TV", "category": "normal", "ir": {"protocol": "NEC", "address": 0, "secondAddress": 127, "keys": {"POWER": 243, "SOURCE": 231, "MUTE": 238, "VOLUME_UP": 239, "VOLUME_DOWN": 240, "MENU": 237, "HOME": 224, "BACK": 227, "UP": 236, "DOWN": 235, "LEFT": 234, "RIGHT": 233, "OK": 232}}},
+        {"id": 101196, "nameEn": "LG 27GR95QE", "category": "normal", "aliases": ["LG", "אל ג׳י", "إل جي", "エルジー", "Эл Джи"], "ir": {"protocol": "NEC", "address": 4, "secondAddress": 244, "keys": {"POWER": 8, "SOURCE": 11, "MUTE": 9, "VOLUME_UP": 2, "VOLUME_DOWN": 3, "BACK": 40, "UP": 64, "DOWN": 65, "LEFT": 7, "RIGHT": 6, "OK": 68}}},
+        {"id": 101197, "nameEn": "Philips 22IT TV Monitor", "category": "normal", "aliases": ["Philips", "פיליפס", "فيليبس", "飞利浦", "フィリップス", "Филипс"], "ir": {"protocol": "NEC", "address": 0, "secondAddress": 189, "keys": {"POWER": 1, "SOURCE": 8, "MUTE": 4, "VOLUME_UP": 12, "VOLUME_DOWN": 16, "CHANNEL_UP": 24, "CHANNEL_DOWN": 28, "MENU": 10, "UP": 11, "DOWN": 15, "OK": 13}}},
+        {"id": 101198, "nameEn": "Insignia TV", "category": "normal", "aliases": ["Insignia"], "ir": {"protocol": "NEC", "address": 134, "secondAddress": 5, "keys": {"POWER": 15, "SOURCE": 29, "MUTE": 14, "VOLUME_UP": 12, "VOLUME_DOWN": 13, "CHANNEL_UP": 10, "CHANNEL_DOWN": 11, "MENU": 20, "UP": 66, "DOWN": 67, "LEFT": 22, "RIGHT": 21, "OK": 24}}},
+        {"id": 101199, "nameEn": "Toshiba CT-90325", "category": "normal", "aliases": ["Toshiba", "טושיבה", "توشيبا", "东芝", "東芝", "Тошиба"], "ir": {"protocol": "NEC", "address": 64, "secondAddress": 191, "keys": {"POWER": 18, "SOURCE": 15, "MUTE": 16, "VOLUME_UP": 26, "VOLUME_DOWN": 30, "CHANNEL_UP": 27, "CHANNEL_DOWN": 31, "UP": 130, "DOWN": 131, "LEFT": 29, "RIGHT": 25, "OK": 137, "DIGIT_1": 1, "DIGIT_2": 2, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9, "DIGIT_0": 0, "PLAY": 48, "STOP": 49}}},
+        {"id": 101200, "nameEn": "TCL Roku TV (Power 151)", "category": "normal", "aliases": ["TCL", "טי סי אל", "تي سي إل", "Roku TV", "רוקו"], "ir": {"protocol": "NEC", "address": 234, "secondAddress": 199, "keys": {"POWER": 151, "MUTE": 32, "VOLUME_UP": 15, "VOLUME_DOWN": 16, "HOME": 3, "BACK": 102, "UP": 25, "DOWN": 51, "LEFT": 30, "RIGHT": 45, "OK": 42}}}
       ]
     },
     {
@@ -695,7 +713,9 @@
               "MUTE": 12
             }
           }
-        }
+        },
+        {"id": 101202, "nameEn": "Eurolan TH100", "category": "normal", "ir": {"protocol": "NEC", "address": 1, "secondAddress": 254, "keys": {"POWER": 64, "MUTE": 216, "VOLUME_UP": 221, "VOLUME_DOWN": 137, "CHANNEL_UP": 156, "CHANNEL_DOWN": 205, "MENU": 214, "BACK": 197, "UP": 153, "DOWN": 206, "LEFT": 193, "RIGHT": 210, "OK": 202, "DIGIT_1": 146, "DIGIT_2": 147, "DIGIT_3": 204, "DIGIT_4": 142, "DIGIT_5": 143, "DIGIT_6": 200, "DIGIT_7": 138, "DIGIT_8": 139, "DIGIT_9": 196, "DIGIT_0": 135, "STOP": 154, "PREVIOUS": 83}}},
+        {"id": 101203, "nameEn": "Get Mini", "category": "normal", "ir": {"protocol": "NEC", "address": 72, "secondAddress": 36, "keys": {"POWER": 12, "MUTE": 18, "BACK": 25, "OK": 31, "DIGIT_1": 1, "DIGIT_3": 3, "DIGIT_4": 4, "DIGIT_5": 5, "DIGIT_6": 6, "DIGIT_7": 7, "DIGIT_8": 8, "DIGIT_9": 9, "DIGIT_0": 0}}}
       ]
     },
     {
@@ -1033,7 +1053,12 @@
         {"id": 2252, "nameEn": "Yangzi", "category": "normal"},
         {"id": 164, "nameEn": "EOSN", "category": "normal"},
         {"id": 175, "nameEn": "ZOLEE", "category": "normal"},
-        {"id": 176, "nameEn": "Diamond", "category": "normal"}
+        {"id": 176, "nameEn": "Diamond", "category": "normal"},
+        {"id": 101204, "nameEn": "Honeywell Fan C152", "category": "normal", "aliases": ["Honeywell"], "ir": {"protocol": "NEC", "address": 1, "secondAddress": 254, "keys": {"POWER": 29, "TIMER": 13, "FAN_SPEED": 26, "OSCILLATE": 24}}},
+        {"id": 101205, "nameEn": "Lasko 1885", "category": "normal", "aliases": ["Lasko"], "ir": {"protocol": "NEC", "address": 1, "secondAddress": 254, "keys": {"POWER": 131, "TIMER": 139, "FAN_SPEED": 135}}},
+        {"id": 101206, "nameEn": "Vornado OSCR37", "category": "normal", "ir": {"protocol": "NEC", "address": 3, "secondAddress": 252, "keys": {"POWER": 216, "TIMER": 155, "SPEED_UP": 79, "SPEED_DOWN": 71, "OSCILLATE": 195}}},
+        {"id": 101207, "nameEn": "Rowenta Eole Infinite", "category": "normal", "ir": {"protocol": "NEC", "address": 0, "secondAddress": 255, "keys": {"POWER": 25, "TIMER": 5, "FAN_SPEED": 17, "OSCILLATE": 14}}},
+        {"id": 101208, "nameEn": "Woozoo Fan", "category": "normal", "ir": {"protocol": "NEC", "address": 128, "secondAddress": 222, "keys": {"POWER": 0, "SPEED_UP": 8, "SPEED_DOWN": 16}}}
       ]
     },
     {
@@ -1120,7 +1145,8 @@
             },
             "testKey": "HOME"
           }
-        }
+        },
+        {"id": 101201, "nameEn": "Roku (NEC 134)", "category": "normal", "aliases": ["Roku"], "ir": {"protocol": "NEC", "address": 134, "secondAddress": 5, "keys": {"POWER": 15, "VOLUME_UP": 12, "VOLUME_DOWN": 13, "HOME": 20, "BACK": 27, "UP": 66, "DOWN": 67, "LEFT": 22, "RIGHT": 21, "OK": 24}}}
       ]
     },
     {
@@ -1296,7 +1322,13 @@
         {"id": 2227, "nameEn": "Zenith", "category": "normal"},
         {"id": 173, "nameEn": "Nakamichi", "category": "normal"},
         {"id": 2224, "nameEn": "Zektor", "category": "normal"},
-        {"id": 2225, "nameEn": "ZVOX", "category": "normal"}
+        {"id": 2225, "nameEn": "ZVOX", "category": "normal"},
+        {"id": 101222, "nameEn": "Bose Solo 5 Soundbar", "category": "normal", "aliases": ["Bose"], "ir": {"protocol": "NEC", "address": 186, "secondAddress": 160, "keys": {"POWER": 76, "MUTE": 1, "VOLUME_UP": 3, "VOLUME_DOWN": 2, "PAUSE": 86, "STOP": 26, "PREVIOUS": 89, "NEXT": 90}}},
+        {"id": 101223, "nameEn": "LG Soundbar", "category": "normal", "aliases": ["LG", "אל ג׳י", "إل جي", "エルジー", "Эл Джи"], "ir": {"protocol": "SAMSUNG32", "address": 44, "keys": {"POWER": 30, "SOURCE": 138, "MUTE": 31, "VOLUME_UP": 23, "VOLUME_DOWN": 22}}},
+        {"id": 101224, "nameEn": "JBL Cinema SB120 Soundbar", "category": "normal", "aliases": ["JBL"], "ir": {"protocol": "NEC", "address": 2, "secondAddress": 189, "keys": {"POWER": 83, "MUTE": 173, "VOLUME_UP": 38, "VOLUME_DOWN": 40, "PREVIOUS": 37, "NEXT": 39}}},
+        {"id": 101225, "nameEn": "Yamaha YAS-108 Soundbar", "category": "normal", "aliases": ["Yamaha"], "ir": {"protocol": "NEC", "address": 120, "secondAddress": 135, "keys": {"POWER": 204, "MUTE": 156, "VOLUME_UP": 30, "VOLUME_DOWN": 31}}},
+        {"id": 101226, "nameEn": "Vizio SB3651-E6 Soundbar", "category": "normal", "aliases": ["Vizio"], "ir": {"protocol": "NEC", "address": 0, "secondAddress": 255, "keys": {"POWER": 64, "MUTE": 72, "VOLUME_UP": 65, "VOLUME_DOWN": 69, "PREVIOUS": 138, "NEXT": 139}}},
+        {"id": 101227, "nameEn": "Edifier R1700BT", "category": "normal", "aliases": ["Edifier"], "ir": {"protocol": "NEC", "address": 16, "secondAddress": 231, "keys": {"POWER": 1, "MUTE": 0, "VOLUME_UP": 9, "VOLUME_DOWN": 12}}}
       ]
     },
     {
@@ -1477,7 +1509,13 @@
         {"id": 248, "nameEn": "Zhike", "category": "normal"},
         {"id": 173, "nameEn": "Nakamichi", "category": "normal"},
         {"id": 2006, "nameEn": "Zhuodian", "category": "normal"},
-        {"id": 247, "nameEn": "Zenith", "category": "normal"}
+        {"id": 247, "nameEn": "Zenith", "category": "normal"},
+        {"id": 101216, "nameEn": "Oppo BDP-93", "category": "normal", "aliases": ["Oppo"], "ir": {"protocol": "NEC", "address": 73, "secondAddress": 182, "keys": {"POWER": 26, "SOURCE": 17, "MUTE": 67, "VOLUME_UP": 19, "VOLUME_DOWN": 23, "HOME": 92, "BACK": 66, "UP": 24, "DOWN": 16, "LEFT": 87, "RIGHT": 79, "OK": 83, "DIGIT_1": 11, "DIGIT_2": 7, "DIGIT_3": 3, "DIGIT_4": 10, "DIGIT_5": 6, "DIGIT_6": 2, "DIGIT_7": 9, "DIGIT_8": 5, "DIGIT_9": 1, "DIGIT_0": 4, "PLAY": 86, "PAUSE": 20, "STOP": 82}}},
+        {"id": 101217, "nameEn": "LG LHB655 Blu-ray", "category": "normal", "aliases": ["LG", "אל ג׳י", "إل جي", "エルジー", "Эл Джи"], "ir": {"protocol": "SAMSUNG32", "address": 44, "keys": {"POWER": 30, "SOURCE": 138, "MUTE": 31, "VOLUME_UP": 23, "VOLUME_DOWN": 22, "HOME": 165, "BACK": 162, "UP": 167, "DOWN": 166, "LEFT": 168, "RIGHT": 169, "OK": 170, "DIGIT_1": 65, "DIGIT_2": 66, "DIGIT_3": 67, "DIGIT_4": 68, "DIGIT_5": 69, "DIGIT_6": 70, "DIGIT_7": 71, "DIGIT_8": 72, "DIGIT_9": 73, "DIGIT_0": 75, "PLAY": 4, "PAUSE": 79, "STOP": 5}}},
+        {"id": 101218, "nameEn": "Vizio VBR220 Blu-ray", "category": "normal", "ir": {"protocol": "NEC", "address": 0, "secondAddress": 255, "keys": {"POWER": 8, "MENU": 78, "UP": 89, "DOWN": 70, "LEFT": 71, "RIGHT": 91, "OK": 79, "DIGIT_1": 17, "DIGIT_2": 18, "DIGIT_3": 19, "DIGIT_4": 20, "DIGIT_5": 21, "DIGIT_6": 22, "DIGIT_7": 23, "DIGIT_8": 24, "DIGIT_9": 25, "DIGIT_0": 16, "PAUSE": 51, "STOP": 48, "PREVIOUS": 74}}},
+        {"id": 101219, "nameEn": "Bose 3-2-1 Series 1", "category": "normal", "aliases": ["Bose"], "ir": {"protocol": "NEC", "address": 186, "secondAddress": 75, "keys": {"POWER": 76, "MUTE": 1, "VOLUME_UP": 3, "VOLUME_DOWN": 2, "UP": 192, "DOWN": 32, "LEFT": 160, "RIGHT": 96, "OK": 224, "DIGIT_1": 65, "DIGIT_2": 66, "DIGIT_3": 67, "DIGIT_4": 68, "DIGIT_5": 69, "DIGIT_6": 70, "DIGIT_7": 71, "DIGIT_8": 72, "DIGIT_9": 73, "DIGIT_0": 64, "PLAY": 85, "PAUSE": 54, "STOP": 26}}},
+        {"id": 101220, "nameEn": "Yamaha BDS-667 Blu-ray", "category": "normal", "aliases": ["Yamaha"], "ir": {"protocol": "NEC", "address": 124, "secondAddress": 131, "keys": {"POWER": 128, "MENU": 207, "UP": 180, "DOWN": 179, "LEFT": 181, "RIGHT": 182, "OK": 184, "PLAY": 130, "PAUSE": 131, "STOP": 133, "PREVIOUS": 183}}},
+        {"id": 101221, "nameEn": "Magnavox MVD2047", "category": "normal", "aliases": ["Magnavox"], "ir": {"protocol": "NEC", "address": 0, "secondAddress": 255, "keys": {"POWER": 74, "MUTE": 30, "MENU": 75, "UP": 17, "DOWN": 19, "LEFT": 9, "RIGHT": 21, "OK": 25, "DIGIT_1": 7, "DIGIT_2": 3, "DIGIT_3": 15, "DIGIT_4": 69, "DIGIT_5": 65, "DIGIT_6": 77, "DIGIT_7": 6, "DIGIT_8": 2, "DIGIT_9": 14, "STOP": 73, "PREVIOUS": 68, "NEXT": 72}}}
       ]
     },
     {
@@ -1592,7 +1630,14 @@
         {"id": 165, "nameEn": "UNIC", "category": "normal"},
         {"id": 166, "nameEn": "ViewSonic", "category": "popular"},
         {"id": 172, "nameEn": "Zhongbao", "category": "normal"},
-        {"id": 174, "nameEn": "COSTAR", "category": "normal"}
+        {"id": 174, "nameEn": "COSTAR", "category": "normal"},
+        {"id": 101209, "nameEn": "Canon LV-X320", "category": "normal", "aliases": ["Canon"], "ir": {"protocol": "NEC", "address": 129, "secondAddress": 6, "keys": {"POWER": 64, "SOURCE": 94, "MUTE": 84, "VOLUME_UP": 82, "VOLUME_DOWN": 83, "MENU": 65, "UP": 71, "DOWN": 72, "LEFT": 73, "RIGHT": 74, "OK": 90, "TIMER": 85}}},
+        {"id": 101210, "nameEn": "LG PH300-NA", "category": "normal", "aliases": ["LG", "אל ג׳י", "إل جي", "エルジー", "Эл Джи"], "ir": {"protocol": "NEC", "address": 4, "secondAddress": 15, "keys": {"POWER": 173, "SOURCE": 239, "MUTE": 9, "VOLUME_UP": 2, "VOLUME_DOWN": 3, "CHANNEL_UP": 0, "CHANNEL_DOWN": 1, "BACK": 40, "UP": 64, "DOWN": 65, "LEFT": 7, "RIGHT": 6, "OK": 68, "DIGIT_1": 17, "DIGIT_2": 18, "DIGIT_3": 19, "DIGIT_4": 20, "DIGIT_5": 21, "DIGIT_6": 22, "DIGIT_7": 23, "DIGIT_8": 24, "DIGIT_9": 25, "DIGIT_0": 16}}},
+        {"id": 101211, "nameEn": "JVC LX-UH1B", "category": "normal", "aliases": ["JVC"], "ir": {"protocol": "NEC", "address": 0, "secondAddress": 106, "keys": {"POWER": 64, "SOURCE": 94, "MENU": 65, "BACK": 144, "UP": 71, "DOWN": 72, "LEFT": 73, "RIGHT": 74, "OK": 90}}},
+        {"id": 101212, "nameEn": "InFocus Navigator 3", "category": "normal", "aliases": ["InFocus"], "ir": {"protocol": "NEC", "address": 135, "secondAddress": 78, "keys": {"POWER": 23, "SOURCE": 16, "MUTE": 41, "VOLUME_UP": 8, "VOLUME_DOWN": 4, "MENU": 2, "UP": 19, "DOWN": 20, "LEFT": 17, "RIGHT": 18, "OK": 50}}},
+        {"id": 101213, "nameEn": "Anker Nebula Capsule", "category": "normal", "aliases": ["Anker"], "ir": {"protocol": "NEC", "address": 128, "secondAddress": 127, "keys": {"POWER": 81, "MENU": 73, "HOME": 83, "BACK": 27, "UP": 38, "DOWN": 40, "LEFT": 37, "RIGHT": 39, "OK": 13}}},
+        {"id": 101214, "nameEn": "Casio YT-150", "category": "normal", "aliases": ["Casio"], "ir": {"protocol": "NEC", "address": 132, "secondAddress": 244, "keys": {"POWER": 11, "SOURCE": 10, "VOLUME_UP": 44, "VOLUME_DOWN": 47, "MENU": 12, "UP": 74, "DOWN": 75, "LEFT": 77, "OK": 76, "TIMER": 90}}},
+        {"id": 101215, "nameEn": "Philips NeoPix Prime", "category": "normal", "aliases": ["Philips", "פיליפס", "فيليبس", "飞利浦", "フィリップス", "Филипс"], "ir": {"protocol": "NEC", "address": 32, "secondAddress": 223, "keys": {"POWER": 65, "SOURCE": 80, "MUTE": 90, "VOLUME_UP": 81, "VOLUME_DOWN": 86, "HOME": 20, "BACK": 77, "UP": 66, "DOWN": 67, "LEFT": 26, "RIGHT": 79, "OK": 27}}}
       ]
     },
     {
