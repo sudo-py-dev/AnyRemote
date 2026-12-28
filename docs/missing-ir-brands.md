@@ -206,7 +206,53 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | DVD players | LG DKS-6100Q | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/LG/LG_DKS-6100Q.ir) |
 | DVD players | Toshiba SE R0108 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/Toshiba/Toshiba_SE_R0108.ir) |
 
-## TVs (64)
+| TVs | Bush VL32HDLED | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Bush/BUSH_TV_VL32HDLED.ir) |
+| TVs | Emerson NH303UD | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Emerson/Emerson_remote_NH303UD.ir) |
+| TVs | Funai | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Funai/Funai.ir) |
+| TVs | Hitachi CLE-1031 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hitachi/Hitachi_CLE-1031.ir) |
+| TVs | NEC E425 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/NEC/NEC_E425.ir) |
+| TVs | Sharp g0684cesa NES TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sharp/Sharp_g0684cesa_NES_TV.ir) |
+| TVs | Manta TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Manta/Manta_TV.ir) |
+| TVs | Matsui 1435b | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Matsui/Matsui_1435b.ir) |
+| TVs | Strong RCU-Z400N | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Strong/Strong_RCU-Z400N.ir) |
+| TVs | Daewoo | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Daewoo/Daewood_Parsed.ir) |
+| TVs | Medion MD21302 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Medion/Medion_MD21302.ir) |
+| TVs | Grandin | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Grandin/Grandin.ir) |
+| TVs | Starwind TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Starwind/Starwind_TV.ir) |
+| TVs | LG 27GR95QE | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/LG/LG_27GR95QE_TV.ir) |
+| TVs | Philips 22IT TV Monitor | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Philips/Philips_22IT_TV_Monitor.ir) |
+| TVs | Insignia TV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Insignia/Insignia.ir) |
+| TVs | Toshiba CT-90325 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Toshiba/Toshiba_CT-90325.ir) |
+| TVs | TCL Roku TV (Power 151) | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/TCL/TCL_Roku_TV.ir) |
+| Set-top and cable/satellite boxes | Eurolan TH100 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Eurolan/Eurolan_TH100.ir) |
+| Set-top and cable/satellite boxes | Get Mini | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Get/Get_Mini.ir) |
+| Fans | Honeywell Fan C152 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Honeywell/Honeywell_Fan_C152.ir) |
+| Fans | Lasko 1885 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Lasko/Lasko_1885.ir) |
+| Fans | Vornado OSCR37 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Vornado/Vornado_OSCR37.ir) |
+| Fans | Rowenta Eole Infinite | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Rowenta/Rowenta_Eole_Infinite.ir) |
+| Fans | Woozoo Fan | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Woozoo/Woozoo_Fan.ir) |
+| Streaming boxes | Roku (NEC 134) | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Streaming_Devices/Roku/Roku.ir) |
+| A/V receivers | Bose Solo 5 Soundbar | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/SoundBars/Bose/Bose_Solo_5.ir) |
+| A/V receivers | LG Soundbar | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/SoundBars/LG/LG_Soundbar.ir) |
+| A/V receivers | JBL Cinema SB120 Soundbar | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/SoundBars/JBL/JBL_CINEMA_SB120.ir) |
+| A/V receivers | Yamaha YAS-108 Soundbar | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/SoundBars/Yamaha/Yamaha_YAS-108.ir) |
+| A/V receivers | Vizio SB3651-E6 Soundbar | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/SoundBars/Vizio/Vizio_SB3651_E6.ir) |
+| A/V receivers | Edifier R1700BT | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Audio_and_Video_Receivers/Edifier/Edifier_r1700bt.ir) |
+| DVD players | Oppo BDP-93 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Blu-Ray/Oppo/OPPO_BDP93.ir) |
+| DVD players | LG LHB655 Blu-ray | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Blu-Ray/LG/LG_LHB655.ir) |
+| DVD players | Vizio VBR220 Blu-ray | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Blu-Ray/Vizio/Vizio_VBR220.ir) |
+| DVD players | Bose 3-2-1 Series 1 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/Bose/Bose_3-2-1_Series_1.ir) |
+| DVD players | Yamaha BDS-667 Blu-ray | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Blu-Ray/Yamaha/Yamaha_BDS667.ir) |
+| DVD players | Magnavox MVD2047 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/DVD_Players/Magnavox/Magnavox_MVD2047.ir) |
+| Projectors | Canon LV-X320 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Canon/CANON_LV-X320.ir) |
+| Projectors | LG PH300-NA | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/LG/LG_PH300-NA.ir) |
+| Projectors | JVC LX-UH1B | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/JVC/JVC_LX-UH1B.ir) |
+| Projectors | InFocus Navigator 3 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/InFocus/Infocus_Navigator_3.ir) |
+| Projectors | Anker Nebula Capsule | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Anker/Nebula_Capsule_Mini_Projector.ir) |
+| Projectors | Casio YT-150 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Casio/Casio_YT-150.ir) |
+| Projectors | Philips NeoPix Prime | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/Philips/Philips_NeoPix_Prime_Projector.ir) |
+
+## TVs (59)
 
 | Brand | Example IR data |
 | --- | --- |
@@ -216,7 +262,6 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | Bose | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Bose/Bose_TV.ir) |
 | Boulanger | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Boulanger/Essentiel_B_TV.ir) |
 | Brandt | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Brandt/Brandt_B3228HD.ir) |
-| Bush | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Bush/BUSH_TV_DLED32287HDCNTDFVP.ir) |
 | ByDesign | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/ByDesign/LCD/71%2C-1.csv) |
 | Cadillac | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Cadillac/Escalade_TV.ir) |
 | CIS BOX | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/CIS%20BOX/Plasma/1%2C-1.csv) |
@@ -239,7 +284,6 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | Gigabyte | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Gigabyte/AORUS_Monitor.ir) |
 | Gogen | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Gogen/Gogen_TVH24P266T.ir) |
 | GPX | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/GPX/Gpx.ir) |
-| Grandin | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Grandin/Grandin.ir) |
 | GuestTek | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/GuestTek/GuestTek_Marriot_Hotel.ir) |
 | Hotels | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Hotels/Hilton_Connected_Room_Remote.ir) |
 | InFocus | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/InFocus/Plasma/7%2C-1.csv) |
@@ -248,9 +292,7 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | Loewe | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Loewe/LOEWE_TV.ir) · [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Loewe/TV/0%2C-1.csv) |
 | LXI | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/LXI/TV/4%2C-1.csv) |
 | Magnavox | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Magnavox/MAGNAVOX_20MT1331_17.ir) · [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Magnavox/TV/0%2C-1.csv) |
-| Manta | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Manta/Manta.ir) |
 | Maxx | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Maxx/Plasma/32%2C64.csv) |
-| Medion | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Medion/Medion.ir) |
 | Memorex | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Memorex/TV/4%2C-1.csv) |
 | Neo | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Neo/Neo_TV.ir) |
 | NET TV | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/NET%20TV/TV/2%2C-1.csv) |
@@ -260,7 +302,6 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | SEG | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/SEG/SEG_MALTA.ir) |
 | Seiki | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Seiki/Seiki_SE40FYP1T_TV.ir) |
 | Seleco | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Seleco/TV/0%2C-1.csv) |
-| Strong | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Strong/Strong_32HX4003.ir) |
 | Sunbrite | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sunbrite/Sunbrite.ir) |
 | Sweex | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Sweex/SWEEX_Generic_Monitor.ir) |
 | Symphonic | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TVs/Symphonic/Symphonic_ST424FF.ir) · [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Symphonic/TV/41%2C-1.csv) |
@@ -357,7 +398,7 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | Zenith | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/ACs/Zenith/Zenith_AC.ir) |
 | Zephir | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/ACs/Zephir/Zephir_ZPO9001H_AC.ir) |
 
-## Fans (69)
+## Fans (65)
 
 | Brand | Example IR data |
 | --- | --- |
@@ -403,7 +444,6 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | Platinum | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Platinum/Platinum_Home_Fan.ir) |
 | ProBreeze | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/ProBreeze/ProBreeze_PBF04.ir) |
 | Profi_Care | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Profi_Care/Profi_Care_PC-VL_3069.ir) |
-| Rowenta | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Rowenta/Rowenta%20VU5670.ir) |
 | Rubine | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Rubine/Rubine_RCF-FORZA45-5BL-GM.ir) |
 | Satellite_Electronics | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Satellite_Electronics/Fan.ir) |
 | Sencor | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Sencor/Sencor_SFN_5040BL.ir) |
@@ -427,9 +467,7 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | U-Ultty | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/U-Ultty/U-Ultty_SKJ-CR021.ir) |
 | Utilitech | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Utilitech/Utilitech_Fan_FZ10-19JR.ir) |
 | Vitek | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Vitek/Vitek_VT1907.ir) |
-| Vornado | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Vornado/Vornado.ir) |
 | Westinghouse | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Westinghouse/Westinghouse_78095.ir) |
-| Woozoo | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Fans/Woozoo/WooZoo.ir) |
 
 ## Streaming boxes (6)
 
@@ -519,7 +557,7 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | WeWatch | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Projectors/WeWatch/WeWatch_v10_Projector.ir) |
 | Zenith | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Zenith/Video%20Projector/5%2C1.csv) |
 
-## Set-top and cable/satellite boxes (64)
+## Set-top and cable/satellite boxes (62)
 
 | Brand | Example IR data |
 | --- | --- |
@@ -549,12 +587,10 @@ These profiles use the same CC0 snapshot. Samsung32 captures use the Samsung32 e
 | DSTV | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/DSTV/DSTV_EXPLORER.ir) |
 | Echostar | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Echostar/DSS/0%2C0.csv) |
 | elWron | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TV_Tuner/elWron/elWron.ir) |
-| Eurolan | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Eurolan/Eurolan_TH100.ir) |
 | Evolution | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Evolution/Evolution_DTA-Cable_DM8-1002-CA.ir) |
 | FOXTEL | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/FOXTEL/Foxtel_IQ2-IQ3.ir) |
 | Galaxis | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Galaxis/Satellite/13%2C80.csv) |
 | General Instrument | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/General%20Instrument/Cable%20Box/0%2C-1.csv) |
-| Get | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/Cable_Boxes/Get/Get_Mini.ir) |
 | Grand Tech | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Grand%20Tech/Cable%20Box/2%2C-1.csv) |
 | Grundig | [irdb](https://github.com/probonopd/irdb/blob/a3e34000f952795aa86a7a26fac7d463cc0eeccd/codes/Grundig/Satellite/1%2C-1.csv) |
 | Hauppauge | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB/blob/d126fb1b6f1e114c52b4a8c19839ea65e3a9c24d/TV_Tuner/Hauppauge/Hauppauge_R-005.ir) |
