@@ -20,6 +20,7 @@
     <string name="theme_system">Wie das Telefon</string>
     <string name="back">Zurück</string>
     <string name="info_banner_text">Nichts passiert? Versuche den nächsten Code. Die App merkt sich den, der funktioniert.</string>
+    <string name="generic_codes_note">Für diese Marke gibt es noch keine eigenen Codes, daher sind dies allgemeine Codes. Sie funktionieren möglicherweise nicht mit deinem Gerät.</string>
     <string name="vibration_subtitle">Spürbares Feedback beim Tippen</string>
     <string name="main_page_empty">Noch keine Fernbedienungen</string>
     <string name="main_page_empty_subtitle">Füge eine Fernbedienung hinzu und steuere Fernseher, Klimaanlage, Ventilator und mehr.</string>

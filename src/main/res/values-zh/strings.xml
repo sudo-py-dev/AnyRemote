@@ -20,6 +20,7 @@
     <string name="theme_system">与手机相同</string>
     <string name="back">返回</string>
     <string name="info_banner_text">没有反应？试试下一组代码。应用会记住有效的代码。</string>
+    <string name="generic_codes_note">尚无此品牌专用代码，因此使用通用代码。它们可能无法控制你的设备。</string>
     <string name="vibration_subtitle">点击按键时的触觉反馈</string>
     <string name="main_page_empty">还没有遥控器</string>
     <string name="main_page_empty_subtitle">添加遥控器，在这里控制电视、空调、风扇等设备。</string>

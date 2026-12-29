@@ -20,6 +20,7 @@
     <string name="theme_system">כמו בטלפון</string>
     <string name="back">חזור</string>
     <string name="info_banner_text">לא קרה כלום? אפשר לנסות את הקוד הבא. האפליקציה זוכרת את הקוד שעובד.</string>
+    <string name="generic_codes_note">אין עדיין קודים למותג הזה, לכן אלה קודים כלליים. ייתכן שהם לא יעבדו עם המכשיר שלך.</string>
     <string name="vibration_subtitle">משוב מגע בעת לחיצה על כפתורים</string>
     <string name="main_page_empty">עדיין אין שלטים</string>
     <string name="main_page_empty_subtitle">אפשר להוסיף שלט, ולשלוט מכאן בטלוויזיה, במזגן, במאוורר ועוד.</string>

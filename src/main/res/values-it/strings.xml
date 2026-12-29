@@ -20,6 +20,7 @@
     <string name="theme_system">Come il telefono</string>
     <string name="back">Indietro</string>
     <string name="info_banner_text">Non succede nulla? Prova il codice successivo. L’app ricorda quello che funziona.</string>
+    <string name="generic_codes_note">Non ci sono ancora codici per questa marca, quindi questi sono codici generici. Potrebbero non funzionare con il tuo dispositivo.</string>
     <string name="vibration_subtitle">Feedback tattile alla pressione</string>
     <string name="main_page_empty">Ancora nessun telecomando</string>
     <string name="main_page_empty_subtitle">Aggiungi un telecomando per controllare da qui TV, condizionatore, ventilatore e altro.</string>

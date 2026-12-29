@@ -10,4 +10,4 @@
 
 <p>No ads, no account, no tracking. The version on F-Droid has no internet permission.</p>
 
-<p>Not every model answers. You can ask for a missing one on GitHub.</p>
+<p>Some brands have their own codes. For the others the app tries generic code sets, and says so on the pairing screen. Not every model answers. You can ask for a missing one on GitHub.</p>

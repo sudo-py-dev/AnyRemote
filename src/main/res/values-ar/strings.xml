@@ -20,6 +20,7 @@
     <string name="theme_system">مثل الهاتف</string>
     <string name="back">رجوع</string>
     <string name="info_banner_text">لم يحدث شيء؟ جرّب مجموعة الرموز التالية. يتذكر التطبيق المجموعة التي تعمل.</string>
+    <string name="generic_codes_note">لا توجد رموز لهذه العلامة بعد، لذا هذه مجموعات رموز عامة. قد لا تعمل مع جهازك.</string>
     <string name="vibration_subtitle">ردود فعل لمسية عند الضغط</string>
     <string name="main_page_empty">لا توجد أجهزة تحكم بعد</string>
     <string name="main_page_empty_subtitle">أضف جهاز تحكم للتحكم من هنا في التلفاز والمكيف والمروحة وغيرها.</string>

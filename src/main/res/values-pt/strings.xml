@@ -20,6 +20,7 @@
     <string name="theme_system">Igual ao celular</string>
     <string name="back">Voltar</string>
     <string name="info_banner_text">Nada aconteceu? Tente o próximo código. O app lembra o que funciona.</string>
+    <string name="generic_codes_note">Ainda não há códigos para esta marca, então estes são códigos genéricos. Podem não funcionar com o seu dispositivo.</string>
     <string name="vibration_subtitle">Feedback tátil ao pressionar botões</string>
     <string name="main_page_empty">Nenhum controle ainda</string>
     <string name="main_page_empty_subtitle">Adicione um controle para comandar daqui a TV, o ar, o ventilador e mais.</string>
