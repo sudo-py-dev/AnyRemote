@@ -20,6 +20,7 @@
     <string name="theme_system">Как в телефоне</string>
     <string name="back">Назад</string>
     <string name="info_banner_text">Ничего не произошло? Попробуйте следующий код. Приложение запомнит рабочий.</string>
+    <string name="generic_codes_note">Кодов для этого бренда пока нет, поэтому используются общие коды. Они могут не подойти вашему устройству.</string>
     <string name="vibration_subtitle">Тактильный отклик при нажатии</string>
     <string name="main_page_empty">Пока нет пультов</string>
     <string name="main_page_empty_subtitle">Добавьте пульт, чтобы управлять отсюда телевизором, кондиционером, вентилятором и не только.</string>

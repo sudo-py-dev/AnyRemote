@@ -89,7 +89,14 @@ private fun What(remote: CatalogRemote, state: MatchState, modifier: Modifier = 
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center
         )
+        // why: generic sets are not this brand's codes, and may never match
         if (state.codesets > 1) {
+            Text(
+                stringResource(R.string.generic_codes_note),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center
+            )
             Text(
                 stringResource(R.string.info_banner_text),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

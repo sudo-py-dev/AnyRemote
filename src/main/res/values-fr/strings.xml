@@ -20,6 +20,7 @@
     <string name="theme_system">Comme le téléphone</string>
     <string name="back">Retour</string>
     <string name="info_banner_text">Rien ne se passe ? Essayez le code suivant. L’application retient celui qui marche.</string>
+    <string name="generic_codes_note">Pas encore de codes pour cette marque : ce sont des codes génériques. Ils peuvent ne pas fonctionner avec votre appareil.</string>
     <string name="vibration_subtitle">Retour tactile lors de la pression</string>
     <string name="main_page_empty">Aucune télécommande</string>
     <string name="main_page_empty_subtitle">Ajoutez une télécommande pour contrôler d’ici télé, climatiseur, ventilateur et plus.</string>

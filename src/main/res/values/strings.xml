@@ -20,6 +20,7 @@
     <string name="theme_system">Same as phone</string>
     <string name="back">Back</string>
     <string name="info_banner_text">Nothing happened? Try the next code set. The app remembers the one that works.</string>
+    <string name="generic_codes_note">No codes for this brand yet, so these are generic code sets. They may not work with your device.</string>
     <string name="vibration_subtitle">Tactile feedback when pressing buttons</string>
     <string name="main_page_empty">No remotes yet</string>
     <string name="main_page_empty_subtitle">Add a remote to control your TV, air conditioner, fan and more from here.</string>

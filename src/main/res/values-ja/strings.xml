@@ -20,6 +20,7 @@
     <string name="theme_system">端末と同じ</string>
     <string name="back">戻る</string>
     <string name="info_banner_text">反応がない場合は次のコードをお試しください。動作したコードはアプリが覚えます。</string>
+    <string name="generic_codes_note">このブランド専用のコードはまだないため、汎用コードを使います。お使いの機器では動作しない場合があります。</string>
     <string name="vibration_subtitle">ボタンを押した時の触覚フィードバック</string>
     <string name="main_page_empty">リモコンはまだありません</string>
     <string name="main_page_empty_subtitle">リモコンを追加すると、テレビ、エアコン、扇風機などをここから操作できます。</string>
