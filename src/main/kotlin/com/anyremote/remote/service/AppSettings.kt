@@ -56,7 +56,8 @@ object AppSettings {
     fun change(context: Context, change: (Settings) -> Settings) {
         _state.update(change)
         val now = _state.value
-        prefs(context).edit {
+        // why commit: a choice, or a restored backup, must survive the phone dying right after.
+        prefs(context).edit(commit = true) {
             putString(KEY_THEME, now.appearance.key)
             putBoolean(KEY_DYNAMIC_COLOR, now.dynamicColor)
             putBoolean(KEY_VIBRATION, now.vibration)
@@ -69,11 +70,11 @@ object AppSettings {
     internal fun read(prefs: SharedPreferences): Settings {
         val defaults = Settings()
         return Settings(
-            appearance = Appearance.of(prefs.getString(KEY_THEME, null)),
-            dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
-            vibration = prefs.getBoolean(KEY_VIBRATION, defaults.vibration),
-            checkUpdates = prefs.getBoolean(KEY_CHECK_UPDATES, defaults.checkUpdates),
-            irNoticeSeen = prefs.getBoolean(KEY_IR_NOTICE_SEEN, defaults.irNoticeSeen)
+            appearance = Appearance.of(prefs.safeString(KEY_THEME)),
+            dynamicColor = prefs.safeBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
+            vibration = prefs.safeBoolean(KEY_VIBRATION, defaults.vibration),
+            checkUpdates = prefs.safeBoolean(KEY_CHECK_UPDATES, defaults.checkUpdates),
+            irNoticeSeen = prefs.safeBoolean(KEY_IR_NOTICE_SEEN, defaults.irNoticeSeen)
         )
     }
 
@@ -94,3 +95,16 @@ object AppSettings {
     internal fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 }
+
+/**
+ * Saved values of the wrong type, from an old bug or a damaged file, read as absent.
+ * The plain getters throw ClassCastException for those, which would crash every start.
+ */
+internal fun SharedPreferences.safeString(key: String): String? = all[key] as? String
+
+internal fun SharedPreferences.safeBoolean(key: String, fallback: Boolean): Boolean = all[key] as? Boolean ?: fallback
+
+internal fun SharedPreferences.safeInt(key: String, fallback: Int): Int = all[key] as? Int ?: fallback
+
+internal fun SharedPreferences.safeStringSet(key: String): Set<String> =
+    (all[key] as? Set<*>)?.filterIsInstance<String>()?.toSet().orEmpty()

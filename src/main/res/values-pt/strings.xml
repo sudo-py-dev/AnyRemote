@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">Aponte o celular para o aparelho e pressione o botão</string>
     <string name="yes_it_works">Sim, funciona</string>
     <string name="no_try_next">Não, tentar o próximo</string>
-    <string name="save_remote_dialog_text">Ele ficará na primeira tela.</string>
-    <string name="just_test_controller">Só testar</string>
     <string name="vibration_toggle">Vibração tátil</string>
     <string name="language_selection">Idioma</string>
     <string name="dark_light_mode">Tema do sistema</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">Adicionar controle</string>
     <string name="remote_removed">Controle removido</string>
     <string name="undo">Desfazer</string>
-    <string name="more_options">Mais opções</string>
+    <string name="more_options_for">Mais opções para %1$s</string>
+    <string name="no_does_not_work">Não, não funciona</string>
+    <string name="match_none_title">Nenhum conjunto de códigos funcionou para %1$s</string>
+    <string name="match_none_tips">Aponte o telefone diretamente para o dispositivo, aproxime-se e certifique-se de que nada está no caminho. Depois tente de novo, ou solicite esta marca e ela poderá ser adicionada em uma atualização.</string>
     <string name="dynamic_color">Cor dinâmica</string>
     <string name="dynamic_color_subtitle">Usar as cores do plano de fundo</string>
     <string name="dpad">Setas</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">Não foi possível abrir o link</string>
     <string name="widget_description">Energia e volume do último controle usado</string>
     <string name="no_try_again">Não, tentar de novo</string>
-    <string name="save_remote_dialog_title">Funciona! Salvar este controle?</string>
     <string name="try_again">Tentar de novo</string>
     <string name="something_wrong">Não deu certo. Tente de novo.</string>
     <string name="later">Depois</string>

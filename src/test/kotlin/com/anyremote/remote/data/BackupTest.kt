@@ -34,6 +34,29 @@ class BackupTest {
         readBackup(writeBackup(backup).replace("\"version\": 1", "\"version\": 2"))
     )
 
+    @Test fun `version zero or less is not a backup`() {
+        val good = writeBackup(backup)
+        assertEquals(BackupResult.Broken, readBackup(good.replace("\"version\": 1", "\"version\": 0")))
+        assertEquals(BackupResult.Broken, readBackup(good.replace("\"version\": 1", "\"version\": -1")))
+    }
+
+    @Test fun `a saved date before the epoch or far in the future is not a backup`() {
+        val good = writeBackup(backup)
+        val now = Instant.parse("2026-12-30T10:00:00Z")
+        assertEquals(BackupResult.Ready(backup), readBackup(good, now))
+        assertEquals(
+            BackupResult.Broken,
+            readBackup(good.replace("2026-12-24T10:00:00Z", "1960-01-01T00:00:00Z"), now)
+        )
+        assertEquals(
+            BackupResult.Broken,
+            readBackup(good.replace("2026-12-24T10:00:00Z", "2126-12-24T10:00:00Z"), now)
+        )
+    }
+
+    @Test fun `a backup text over the cap is not read`() =
+        assertEquals(BackupResult.Broken, readBackup("x".repeat(MAX_BACKUP_CHARS + 1)))
+
     @Test fun `a broken or strange file is not a backup`() {
         val good = writeBackup(backup)
         val bad =

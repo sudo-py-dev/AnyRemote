@@ -8,11 +8,13 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.net.toUri
 import com.anyremote.remote.MainActivity
 import com.anyremote.remote.R
 import com.anyremote.remote.crash.guard
 import com.anyremote.remote.data.CatalogRemote
 import com.anyremote.remote.data.RemoteDatabase
+import com.anyremote.remote.ir.RemoteKey
 import com.anyremote.remote.service.AppLocale
 import com.anyremote.remote.service.RemoteSignals
 import com.anyremote.remote.service.SavedRemotes
@@ -67,11 +69,14 @@ class RemoteWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.btn_widget_open, open)
             show(views, R.id.btn_widget_power, remote != null && RemoteSignals.hasPower(remote))
             show(views, R.id.btn_widget_up, remote != null && RemoteSignals.hasVolume(remote))
-            views.setOnClickPendingIntent(R.id.btn_widget_power, press(context, WidgetActionReceiver.ACTION_POWER))
-            views.setOnClickPendingIntent(R.id.btn_widget_up, press(context, WidgetActionReceiver.ACTION_UP))
+            if (remote != null) {
+                views.setOnClickPendingIntent(R.id.btn_widget_power, press(context, remote, RemoteKey.POWER))
+                views.setOnClickPendingIntent(R.id.btn_widget_up, press(context, remote, RemoteKey.VOLUME_UP))
+            }
             val app =
                 if (remote != null) {
                     ShortcutHelper.openIntent(context, remote.id)
+                        .setData("anyremote://widget/open/${remote.id}".toUri())
                 } else {
                     Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
@@ -85,11 +90,25 @@ class RemoteWidgetProvider : AppWidgetProvider() {
         private fun show(views: RemoteViews, id: Int, visible: Boolean) =
             views.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
 
-        private fun press(context: Context, action: String) = PendingIntent.getBroadcast(
-            context,
-            0,
-            Intent(context, WidgetActionReceiver::class.java).setAction(action),
-            FLAGS
-        )
+        /**
+         * The press for one button, carrying its remote and key. The data names both, so each
+         * remote and key is its own PendingIntent: redrawing the widget for another remote can
+         * never rewrite the target of a press on the widget still showing the old one.
+         */
+        internal fun pressIntent(context: Context, remote: CatalogRemote, key: RemoteKey): Intent {
+            val action = when (key) {
+                RemoteKey.POWER -> WidgetActionReceiver.ACTION_POWER
+                else -> WidgetActionReceiver.ACTION_UP
+            }
+            return Intent(context, WidgetActionReceiver::class.java)
+                .setAction(action)
+                .setData("anyremote://widget/press/${remote.id}/${key.name}".toUri())
+                .putExtra(WidgetActionReceiver.EXTRA_DEVICE, remote.id.device)
+                .putExtra(WidgetActionReceiver.EXTRA_BRAND, remote.id.brand)
+                .putExtra(WidgetActionReceiver.EXTRA_KEY, key.name)
+        }
+
+        private fun press(context: Context, remote: CatalogRemote, key: RemoteKey) =
+            PendingIntent.getBroadcast(context, key.ordinal, pressIntent(context, remote, key), FLAGS)
     }
 }

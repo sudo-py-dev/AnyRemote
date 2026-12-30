@@ -3,15 +3,13 @@
     <string name="app_name">כל שלט</string>
     <string name="settings">הגדרות</string>
     <string name="no_brands_found">לא נמצאו מותגים</string>
-    <string name="no_brands_hint">בקש אותו ב-GitHub, והוא יכול להתווסף בעדכון.</string>
+    <string name="no_brands_hint">אפשר לבקש אותו ב-GitHub, והוא יכול להתווסף בעדכון.</string>
     <string name="request_brand">בקשת המותג</string>
     <string name="select_device_type">סוג המכשיר</string>
     <string name="pair_new_remote">הגדרת שלט</string>
     <string name="point_blaster_instruction">מכוונים את הטלפון אל המכשיר ולוחצים על הכפתור</string>
     <string name="yes_it_works">כן, זה עובד</string>
     <string name="no_try_next">לא, ננסה את הבא</string>
-    <string name="save_remote_dialog_text">הוא יחכה לך במסך הראשון.</string>
-    <string name="just_test_controller">רק לנסות</string>
     <string name="vibration_toggle">רטט ומשוב מגע</string>
     <string name="language_selection">שפה</string>
     <string name="dark_light_mode">עיצוב</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">הוספת שלט</string>
     <string name="remote_removed">השלט הוסר</string>
     <string name="undo">ביטול פעולה</string>
-    <string name="more_options">אפשרויות נוספות</string>
+    <string name="more_options_for">אפשרויות נוספות עבור %1$s</string>
+    <string name="no_does_not_work">לא, זה לא עובד</string>
+    <string name="match_none_title">אף קבוצת קודים לא עבדה עבור %1$s</string>
+    <string name="match_none_tips">כוונו את הטלפון ישר אל המכשיר, התקרבו וודאו ששום דבר לא חוסם. אחר כך נסו שוב, או בקשו את המותג הזה והוא יוכל להתווסף בעדכון.</string>
     <string name="dynamic_color">צבעים דינמיים</string>
     <string name="dynamic_color_subtitle">שימוש בצבעי הטפט</string>
     <string name="dpad">חצים</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">לא ניתן לפתוח את הקישור</string>
     <string name="widget_description">הפעלה ועוצמה של השלט האחרון שבו השתמשת</string>
     <string name="no_try_again">לא, ננסה שוב</string>
-    <string name="save_remote_dialog_title">זה עובד! לשמור את השלט?</string>
     <string name="try_again">ניסיון נוסף</string>
     <string name="something_wrong">זה לא הצליח. אפשר לנסות שוב.</string>
     <string name="later">אחר כך</string>

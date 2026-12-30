@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">スマートフォンを機器に向けて、ボタンを押してください</string>
     <string name="yes_it_works">はい、動作します</string>
     <string name="no_try_next">いいえ、次を試す</string>
-    <string name="save_remote_dialog_text">最初の画面に表示されます。</string>
-    <string name="just_test_controller">試すだけ</string>
     <string name="vibration_toggle">バイブレーション</string>
     <string name="language_selection">言語</string>
     <string name="dark_light_mode">テーマモード</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">リモコンを追加</string>
     <string name="remote_removed">リモコンを削除しました</string>
     <string name="undo">元に戻す</string>
-    <string name="more_options">その他のオプション</string>
+    <string name="more_options_for">%1$s のその他のオプション</string>
+    <string name="no_does_not_work">いいえ、動作しません</string>
+    <string name="match_none_title">%1$s で動作するコードセットはありませんでした</string>
+    <string name="match_none_tips">スマホを機器にまっすぐ向け、近づいて、間に何もないことを確認してください。その後もう一度試すか、このブランドをリクエストすればアップデートで追加できます。</string>
     <string name="dynamic_color">ダイナミックカラー</string>
     <string name="dynamic_color_subtitle">壁紙の色を使用</string>
     <string name="dpad">十字キー</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">リンクを開けませんでした</string>
     <string name="widget_description">最後に使ったリモコンの電源と音量</string>
     <string name="no_try_again">いいえ、もう一度試す</string>
-    <string name="save_remote_dialog_title">動作しました！リモコンを保存しますか？</string>
     <string name="try_again">もう一度試す</string>
     <string name="something_wrong">うまくいきませんでした。もう一度お試しください。</string>
     <string name="later">後で</string>

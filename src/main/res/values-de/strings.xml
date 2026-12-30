@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">Richte das Telefon auf das Gerät und drücke die Taste</string>
     <string name="yes_it_works">Ja, es funktioniert</string>
     <string name="no_try_next">Nein, den nächsten testen</string>
-    <string name="save_remote_dialog_text">Sie erscheint auf dem ersten Bildschirm.</string>
-    <string name="just_test_controller">Nur ausprobieren</string>
     <string name="vibration_toggle">Haptisches Feedback</string>
     <string name="language_selection">Sprache</string>
     <string name="dark_light_mode">Themamodus</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">Fernbedienung hinzufügen</string>
     <string name="remote_removed">Fernbedienung entfernt</string>
     <string name="undo">Rückgängig</string>
-    <string name="more_options">Weitere Optionen</string>
+    <string name="more_options_for">Weitere Optionen für %1$s</string>
+    <string name="no_does_not_work">Nein, es funktioniert nicht</string>
+    <string name="match_none_title">Kein Codesatz hat für %1$s funktioniert</string>
+    <string name="match_none_tips">Richte das Telefon direkt auf das Gerät, geh näher heran und achte darauf, dass nichts im Weg ist. Versuche es dann erneut, oder frage diese Marke an, damit sie in einem Update hinzugefügt werden kann.</string>
     <string name="dynamic_color">Dynamische Farben</string>
     <string name="dynamic_color_subtitle">Farben vom Hintergrundbild verwenden</string>
     <string name="dpad">Pfeile</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">Link konnte nicht geöffnet werden</string>
     <string name="widget_description">Ein/Aus und Lautstärke der zuletzt benutzten Fernbedienung</string>
     <string name="no_try_again">Nein, erneut testen</string>
-    <string name="save_remote_dialog_title">Es funktioniert! Fernbedienung speichern?</string>
     <string name="try_again">Erneut versuchen</string>
     <string name="something_wrong">Das hat nicht geklappt. Versuche es erneut.</string>
     <string name="later">Später</string>

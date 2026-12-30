@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -21,8 +22,6 @@ import com.anyremote.remote.crash.guard
 import com.anyremote.remote.data.Backup
 import com.anyremote.remote.data.BackupResult
 import com.anyremote.remote.data.Catalog
-import com.anyremote.remote.data.readBackup
-import com.anyremote.remote.data.writeBackup
 import com.anyremote.remote.service.BackupFile
 import com.anyremote.remote.ui.components.AppTextButton
 import java.io.IOException
@@ -39,9 +38,11 @@ internal fun BackupRows(catalog: Catalog, say: (String) -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    // As text, so the question is still there after rotation.
-    val (waiting, setWaiting) = rememberSaveable { mutableStateOf<String?>(null) }
-    val backup = remember(waiting) { waiting?.let { (readBackup(it) as? BackupResult.Ready)?.backup } }
+    // Only a yes/no is saved, so rotation keeps the question. The backup itself
+    // waits in a file: as saved text it could be a megabyte and break rotation.
+    val (waiting, setWaiting) = rememberSaveable { mutableStateOf(false) }
+    val backup = remember(waiting) { if (waiting) BackupFile.pending(context) else null }
+    LaunchedEffect(waiting, backup) { if (waiting && backup == null) setWaiting(false) }
 
     val export =
         rememberLauncherForActivityResult(CreateDocument(BackupFile.MIME)) { uri ->
@@ -72,8 +73,15 @@ internal fun BackupRows(catalog: Catalog, say: (String) -> Unit) {
                         }
                     }
                 when (result) {
-                    is BackupResult.Ready -> setWaiting(writeBackup(result.backup))
+                    is BackupResult.Ready ->
+                        if (BackupFile.stashPending(context, result.backup)) {
+                            setWaiting(true)
+                        } else {
+                            say(resources.getString(R.string.import_broken))
+                        }
+
                     BackupResult.TooNew -> say(resources.getString(R.string.import_too_new))
+
                     BackupResult.Broken, null -> say(resources.getString(R.string.import_broken))
                 }
             }
@@ -89,10 +97,18 @@ internal fun BackupRows(catalog: Catalog, say: (String) -> Unit) {
     if (backup != null) {
         val done = stringResource(R.string.import_done)
         val failed = stringResource(R.string.something_wrong)
-        ImportDialog(backup, onDismiss = { setWaiting(null) }) { replace ->
-            setWaiting(null)
+        ImportDialog(
+            backup,
+            onDismiss = {
+                BackupFile.clearPending(context)
+                setWaiting(false)
+            }
+        ) { replace ->
+            // Cleared only after it worked, so a failure keeps the question for another try.
             guard("import", onError = { say(failed) }) {
                 BackupFile.bringBack(context, backup, replace)
+                BackupFile.clearPending(context)
+                setWaiting(false)
                 say(done)
             }
         }

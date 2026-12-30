@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import com.anyremote.remote.R
 import com.anyremote.remote.data.CatalogRemote
 import com.anyremote.remote.data.DeviceIds
 import com.anyremote.remote.ir.AcState
@@ -24,22 +25,39 @@ data class MatchState(
     val codesets: Int,
     val sending: Boolean = false,
     /** The code set that was just sent, while we ask if the device answered. */
-    val tested: Int? = null
+    val tested: Int? = null,
+    /** Every generic code set was tried and none worked. */
+    val exhausted: Boolean = false
 )
 
 internal fun codesets(remote: CatalogRemote): Int =
     if (remote.brand.profile != null || remote.device.id == DeviceIds.AC) 1 else IrCodebook.CODESET_COUNT
 
+/** Generic codes are not this brand's own, also for an air conditioner with only one set. */
+internal fun showsGenericNote(remote: CatalogRemote): Boolean = remote.brand.profile == null
+
+/**
+ * The code set to try after a No, or null when the generic sets are used up. Null shows the end
+ * state instead of quietly starting again at the first set. A remote with its own codes has one
+ * set, and a No there only means try that set again.
+ */
+internal fun afterNo(codeset: Int, codesets: Int, generic: Boolean): Int? = when {
+    codeset < codesets -> codeset + 1
+    generic -> null
+    else -> codeset
+}
+
 @Composable
-fun MatchIRScreen(remote: CatalogRemote, onSaved: () -> Unit, onTryOnly: () -> Unit, onBack: () -> Unit) {
+fun MatchIRScreen(remote: CatalogRemote, onSaved: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val signals = remember(remote) { RemoteSignals(context, remote) }
     val codesets = remember(remote) { codesets(remote) }
+    val generic = showsGenericNote(remote)
     val (codeset, setCodeset) = rememberSaveable { mutableIntStateOf(1) }
     val (tested, setTested) = rememberSaveable { mutableStateOf<Int?>(null) }
-    val (works, setWorks) = rememberSaveable { mutableStateOf(false) }
+    val (exhausted, setExhausted) = rememberSaveable { mutableStateOf(false) }
     val (sending, setSending) = remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
 
@@ -63,42 +81,43 @@ fun MatchIRScreen(remote: CatalogRemote, onSaved: () -> Unit, onTryOnly: () -> U
         }
     }
 
-    // After the last code set comes the first one again.
+    // The arrows only: a person who taps them sees the counter move, also past the last set.
     fun move(step: Int) = setCodeset((codeset - 1 + step).mod(codesets) + 1)
 
     MatchContent(
         remote,
-        MatchState(codeset, codesets, sending, tested),
+        MatchState(codeset, codesets, sending, tested, exhausted),
         snackbar,
         onTest = ::test,
         onMove = ::move,
+        onRetry = {
+            setCodeset(1)
+            setExhausted(false)
+        },
         onBack = onBack
     )
 
     if (tested != null) {
         AnswerSheet(
             remote.brand.nameEn,
-            more = codesets > 1,
+            noLabel = when {
+                tested < codesets -> R.string.no_try_next
+                generic -> R.string.no_does_not_work
+                else -> R.string.no_try_again
+            },
             onYes = {
+                // Saved at once under its default name. Renaming waits in the remote's menu.
                 SavedRemotes.setCodeset(context, remote.id, tested)
+                SavedRemotes.save(context, remote.id)
                 setTested(null)
-                setWorks(true)
+                onSaved()
             },
             onNo = {
                 setTested(null)
-                move(1)
+                val next = afterNo(tested, codesets, generic)
+                if (next == null) setExhausted(true) else setCodeset(next)
             },
             onDismiss = { setTested(null) }
-        )
-    }
-    if (works) {
-        SaveDialog(
-            onSave = {
-                SavedRemotes.save(context, remote.id)
-                onSaved()
-            },
-            onTryOnly = onTryOnly,
-            onDismiss = { setWorks(false) }
         )
     }
 }

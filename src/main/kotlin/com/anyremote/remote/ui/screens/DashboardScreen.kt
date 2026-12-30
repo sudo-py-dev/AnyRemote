@@ -56,6 +56,9 @@ fun DashboardScreen(
     val update by Updates.state.collectAsStateWithLifecycle()
     val remotes = remember(saved, catalog, locale) { homeRemotes(saved, catalog, context, locale) }
     val (optionsFor, setOptionsFor) = rememberSaveable { mutableStateOf<String?>(null) }
+    // The removed remote waiting for Undo. Saveable, so turning the phone or Android closing
+    // the app does not take the Undo away after the remote is already gone.
+    val (pendingUndo, setPendingUndo) = rememberSaveable { mutableStateOf<String?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val removed = stringResource(R.string.remote_removed)
@@ -64,11 +67,17 @@ fun DashboardScreen(
     val linkFailed = stringResource(R.string.about_link_error)
     LaunchedEffect(Unit) { Updates.checkQuietly(context) }
 
-    fun say(text: String, action: String? = null, onAction: () -> Unit = {}) {
+    LaunchedEffect(pendingUndo) {
+        val id = pendingUndo?.let(RemoteId::parse) ?: return@LaunchedEffect
+        val result = snackbar.showSnackbar(removed, undo, duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) SavedRemotes.save(context, id)
+        setPendingUndo(null)
+    }
+
+    fun say(text: String) {
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            val duration = if (action == null) SnackbarDuration.Short else SnackbarDuration.Long
-            if (snackbar.showSnackbar(text, action, duration = duration) == SnackbarResult.ActionPerformed) onAction()
+            snackbar.showSnackbar(text)
         }
     }
 
@@ -103,7 +112,7 @@ fun DashboardScreen(
             onPin = { scope.launch { if (!ShortcutHelper.pin(context, id, item.name)) say(shortcutFailed) } },
             onRemove = {
                 SavedRemotes.remove(context, id)
-                say(removed, undo) { SavedRemotes.save(context, id) }
+                setPendingUndo(id.toString())
             }
         )
     }

@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">وجّه الهاتف نحو الجهاز ثم اضغط على الزر</string>
     <string name="yes_it_works">نعم، يعمل</string>
     <string name="no_try_next">لا، جرّب التالي</string>
-    <string name="save_remote_dialog_text">ستجده في الشاشة الأولى.</string>
-    <string name="just_test_controller">التجربة فقط</string>
     <string name="vibration_toggle">الاهتزاز اللمسي</string>
     <string name="language_selection">اللغة</string>
     <string name="dark_light_mode">وضع المظهر</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">إضافة جهاز تحكم</string>
     <string name="remote_removed">تمت إزالة جهاز التحكم</string>
     <string name="undo">تراجع</string>
-    <string name="more_options">مزيد من الخيارات</string>
+    <string name="more_options_for">المزيد من الخيارات لـ %1$s</string>
+    <string name="no_does_not_work">لا، لا يعمل</string>
+    <string name="match_none_title">لم تعمل أي مجموعة رموز مع %1$s</string>
+    <string name="match_none_tips">وجّه الهاتف مباشرة نحو الجهاز، واقترب منه، وتأكد من عدم وجود شيء في الطريق. ثم حاول مجددًا، أو اطلب هذه العلامة التجارية ويمكن إضافتها في تحديث.</string>
     <string name="dynamic_color">ألوان ديناميكية</string>
     <string name="dynamic_color_subtitle">استخدام ألوان الخلفية</string>
     <string name="dpad">أسهم</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">تعذّر فتح الرابط</string>
     <string name="widget_description">التشغيل ومستوى الصوت لآخر جهاز تحكم استخدمته</string>
     <string name="no_try_again">لا، حاول مجددًا</string>
-    <string name="save_remote_dialog_title">إنه يعمل! هل تريد حفظ جهاز التحكم؟</string>
     <string name="try_again">حاول مجددًا</string>
     <string name="something_wrong">لم ينجح ذلك. حاول مجددًا.</string>
     <string name="later">لاحقًا</string>

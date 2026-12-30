@@ -1,0 +1,5 @@
+- Save all remotes, names and settings in a file and bring them back on another phone.
+- The home screen widget controls the remote you used last.
+- Pairing says when only generic code sets exist for a brand, and ends with help when none works.
+- Large text, small phones, tablets and sideways layouts work better.
+- Updates open in the browser.

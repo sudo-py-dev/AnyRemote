@@ -39,6 +39,9 @@ captures/
 *.jks
 *.keystore
 *.p12
+*.pkcs12
+*.pem
+*.key
 !test.p12
 
 # External native build folder generated in Android Studio 2.2 and later

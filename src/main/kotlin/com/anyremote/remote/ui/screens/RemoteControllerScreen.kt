@@ -7,14 +7,17 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -47,7 +50,7 @@ import com.anyremote.remote.ui.theme.Space
 import kotlinx.coroutines.launch
 
 @Composable
-fun RemoteControllerScreen(catalog: Catalog, remote: CatalogRemote, onBack: () -> Unit) {
+fun RemoteControllerScreen(catalog: Catalog, remote: CatalogRemote, onRename: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -57,7 +60,18 @@ fun RemoteControllerScreen(catalog: Catalog, remote: CatalogRemote, onBack: () -
     val mine = saved.firstOrNull { it.id == remote.id }
     val name = mine?.name ?: remote.defaultName(context)
     val shortcutFailed = stringResource(R.string.shortcut_failed)
+    val removed = stringResource(R.string.remote_removed)
+    val undo = stringResource(R.string.undo)
+    // Saveable, so turning the phone does not take the Undo away with the message.
+    val (pendingUndo, setPendingUndo) = rememberSaveable { mutableStateOf(false) }
     val ac = remember { mutableStateOf(SavedRemotes.acState(context, remote.id) ?: AcState()) }
+
+    LaunchedEffect(pendingUndo) {
+        if (!pendingUndo) return@LaunchedEffect
+        val result = snackbar.showSnackbar(removed, undo, duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) SavedRemotes.save(context, remote.id)
+        setPendingUndo(false)
+    }
 
     LaunchedEffect(mine != null, name) {
         if (mine == null) return@LaunchedEffect
@@ -80,8 +94,14 @@ fun RemoteControllerScreen(catalog: Catalog, remote: CatalogRemote, onBack: () -
                 name,
                 isSaved = mine != null,
                 onSaved = {
-                    if (it) SavedRemotes.save(context, remote.id) else SavedRemotes.remove(context, remote.id)
+                    if (it) {
+                        SavedRemotes.save(context, remote.id)
+                    } else {
+                        SavedRemotes.remove(context, remote.id)
+                        setPendingUndo(true)
+                    }
                 },
+                onRename = onRename,
                 onPin = {
                     scope.launch { if (!ShortcutHelper.pin(context, remote.id, name)) say(shortcutFailed) }
                 },
@@ -99,7 +119,12 @@ fun RemoteControllerScreen(catalog: Catalog, remote: CatalogRemote, onBack: () -
                     scope.launch {
                         val result = signals.send(state)
                         // The air conditioner did not get it, so the screen must not say it did.
-                        if (result != IrResult.SENT && ac.value == state) ac.value = before
+                        // It goes back to the last state really sent, not to a waiting state that
+                        // a newer press already replaced. A replaced state is not a failure.
+                        val failed = result != IrResult.SENT && result != IrResult.SUPERSEDED
+                        if (failed && ac.value == state) {
+                            ac.value = SavedRemotes.acState(context, remote.id) ?: before
+                        }
                         tell(result)
                     }
                 },
@@ -131,7 +156,7 @@ internal fun KeysPage(remote: CatalogRemote, modifier: Modifier = Modifier, send
 
                     DeviceIds.FAN -> FanLayout(send)
 
-                    DeviceIds.AUDIO -> AudioLayout(onKey)
+                    DeviceIds.AUDIO -> AudioLayout(send)
 
                     DeviceIds.PROJECTOR -> ProjectorLayout(onKey)
 

@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">Apunta el teléfono al dispositivo y pulsa el botón</string>
     <string name="yes_it_works">Sí, funciona</string>
     <string name="no_try_next">No, probar el siguiente</string>
-    <string name="save_remote_dialog_text">Lo tendrás en la primera pantalla.</string>
-    <string name="just_test_controller">Solo probarlo</string>
     <string name="vibration_toggle">Vibración táctil</string>
     <string name="language_selection">Idioma</string>
     <string name="dark_light_mode">Tema del sistema</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">Añadir mando</string>
     <string name="remote_removed">Mando eliminado</string>
     <string name="undo">Deshacer</string>
-    <string name="more_options">Más opciones</string>
+    <string name="more_options_for">Más opciones para %1$s</string>
+    <string name="no_does_not_work">No, no funciona</string>
+    <string name="match_none_title">Ningún conjunto de códigos funcionó para %1$s</string>
+    <string name="match_none_tips">Apunta el teléfono directamente al dispositivo, acércate y asegúrate de que nada se interponga. Luego inténtalo de nuevo, o solicita esta marca para que se pueda añadir en una actualización.</string>
     <string name="dynamic_color">Color dinámico</string>
     <string name="dynamic_color_subtitle">Usar los colores del fondo de pantalla</string>
     <string name="dpad">Flechas</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">No se pudo abrir el enlace</string>
     <string name="widget_description">Encendido y volumen del último mando que usaste</string>
     <string name="no_try_again">No, probar otra vez</string>
-    <string name="save_remote_dialog_title">¡Funciona! ¿Guardar este mando?</string>
     <string name="try_again">Reintentar</string>
     <string name="something_wrong">No ha funcionado. Inténtalo de nuevo.</string>
     <string name="later">Más tarde</string>

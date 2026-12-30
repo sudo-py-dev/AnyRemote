@@ -46,25 +46,42 @@ object ShortcutHelper {
     }
 
     /** A shortcut to a removed remote says so, and works again after Undo. */
-    fun syncSavedShortcut(context: Context, id: RemoteId) = inBackground("sync shortcut") {
-        val manager = context.getSystemService(ShortcutManager::class.java) ?: return@inBackground
+    fun syncSavedShortcut(context: Context, id: RemoteId) = inBackground("sync shortcut") { syncNow(context, id) }
+
+    internal fun syncNow(context: Context, id: RemoteId) {
+        val manager = context.getSystemService(ShortcutManager::class.java) ?: return
         val ids = listOf(shortcutId(id))
         if (SavedRemotes.isSaved(context, id)) {
+            // A pinned shortcut works again after Undo. The icon menu gets the remote back
+            // the next time it is opened, through addToIconMenu.
             manager.enableShortcuts(ids)
         } else {
+            // Out of the icon menu at once, and a pinned one stays only to say it was removed.
+            manager.removeDynamicShortcuts(ids)
             manager.disableShortcuts(ids, AppLocale.wrap(context).getText(R.string.remote_removed))
         }
     }
 
-    fun renameShortcut(context: Context, id: RemoteId, name: String) = inBackground("rename shortcut") {
-        val known = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED)
+    fun renameShortcut(context: Context, id: RemoteId, name: String) =
+        inBackground("rename shortcut") { renameNow(context, id, name) }
+
+    internal fun renameNow(context: Context, id: RemoteId, name: String) {
+        // Both places a shortcut can live: pinned on the home screen and in the icon menu.
+        // Updating only the pinned one left the old name in the menu.
+        val known = ShortcutManagerCompat.getShortcuts(
+            context,
+            ShortcutManagerCompat.FLAG_MATCH_PINNED or ShortcutManagerCompat.FLAG_MATCH_DYNAMIC
+        )
         if (known.any { it.id == shortcutId(id) }) {
             ShortcutManagerCompat.updateShortcuts(context, listOf(build(context, id, name)))
         }
     }
 
     /** Puts this remote in the menu of the app's icon. Android keeps the newest ones. */
-    fun addToIconMenu(context: Context, id: RemoteId, name: String) = inBackground("add shortcut") {
+    fun addToIconMenu(context: Context, id: RemoteId, name: String) =
+        inBackground("add shortcut") { addNow(context, id, name) }
+
+    internal fun addNow(context: Context, id: RemoteId, name: String) {
         ShortcutManagerCompat.pushDynamicShortcut(context, build(context, id, name))
     }
 
