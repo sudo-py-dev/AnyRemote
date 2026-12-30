@@ -102,8 +102,7 @@ object AppSettings {
  */
 internal fun SharedPreferences.safeString(key: String): String? = all[key] as? String
 
-internal fun SharedPreferences.safeBoolean(key: String, fallback: Boolean): Boolean =
-    all[key] as? Boolean ?: fallback
+internal fun SharedPreferences.safeBoolean(key: String, fallback: Boolean): Boolean = all[key] as? Boolean ?: fallback
 
 internal fun SharedPreferences.safeInt(key: String, fallback: Int): Int = all[key] as? Int ?: fallback
 

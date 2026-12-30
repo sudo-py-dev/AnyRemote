@@ -29,8 +29,7 @@ object SavedRemotes {
     fun isSaved(context: Context, id: RemoteId) = id in savedIds(AppSettings.prefs(context))
 
     /** The code set the person confirmed, also for a remote that is only being tried. */
-    fun codeset(context: Context, id: RemoteId) =
-        cleanCodeset(AppSettings.prefs(context).safeInt("codeset_$id", 1))
+    fun codeset(context: Context, id: RemoteId) = cleanCodeset(AppSettings.prefs(context).safeInt("codeset_$id", 1))
 
     fun acState(context: Context, id: RemoteId): AcState? =
         AppSettings.prefs(context).safeString("ac_$id")?.let(AcState::parse)

@@ -79,7 +79,9 @@ internal fun BackupRows(catalog: Catalog, say: (String) -> Unit) {
                         } else {
                             say(resources.getString(R.string.import_broken))
                         }
+
                     BackupResult.TooNew -> say(resources.getString(R.string.import_too_new))
+
                     BackupResult.Broken, null -> say(resources.getString(R.string.import_broken))
                 }
             }

@@ -6,9 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.net.toUri
 import com.anyremote.remote.MainActivity
 import com.anyremote.remote.R
 import com.anyremote.remote.crash.guard
@@ -76,7 +76,7 @@ class RemoteWidgetProvider : AppWidgetProvider() {
             val app =
                 if (remote != null) {
                     ShortcutHelper.openIntent(context, remote.id)
-                        .setData(Uri.parse("anyremote://widget/open/${remote.id}"))
+                        .setData("anyremote://widget/open/${remote.id}".toUri())
                 } else {
                     Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
@@ -102,7 +102,7 @@ class RemoteWidgetProvider : AppWidgetProvider() {
             }
             return Intent(context, WidgetActionReceiver::class.java)
                 .setAction(action)
-                .setData(Uri.parse("anyremote://widget/press/${remote.id}/${key.name}"))
+                .setData("anyremote://widget/press/${remote.id}/${key.name}".toUri())
                 .putExtra(WidgetActionReceiver.EXTRA_DEVICE, remote.id.device)
                 .putExtra(WidgetActionReceiver.EXTRA_BRAND, remote.id.brand)
                 .putExtra(WidgetActionReceiver.EXTRA_KEY, key.name)
