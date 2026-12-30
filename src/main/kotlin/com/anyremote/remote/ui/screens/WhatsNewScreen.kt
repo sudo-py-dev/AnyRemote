@@ -16,7 +16,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +27,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.anyremote.remote.R
+import com.anyremote.remote.ui.components.AppButton
 import com.anyremote.remote.ui.components.BackTopBar
 import com.anyremote.remote.ui.components.LateLoading
 import com.anyremote.remote.ui.components.Message
@@ -49,8 +52,10 @@ internal fun readChangelog(text: String): List<VersionNotes> = text.split(Regex(
 @Composable
 fun WhatsNewScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val (attempt, setAttempt) = rememberSaveable { mutableIntStateOf(0) }
     val notes by
-        produceState<List<VersionNotes>?>(null) {
+        produceState<List<VersionNotes>?>(null, attempt) {
+            value = null
             value =
                 withContext(Dispatchers.IO) {
                     try {
@@ -60,17 +65,20 @@ fun WhatsNewScreen(onBack: () -> Unit) {
                     }
                 }
         }
-    WhatsNewContent(notes, onBack)
+    WhatsNewContent(notes, onRetry = { setAttempt(attempt + 1) }, onBack)
 }
 
 @Composable
-internal fun WhatsNewContent(notes: List<VersionNotes>?, onBack: () -> Unit) =
+internal fun WhatsNewContent(notes: List<VersionNotes>?, onRetry: () -> Unit, onBack: () -> Unit) =
     Scaffold(topBar = { BackTopBar(stringResource(R.string.whats_new), onBack) }) { edges ->
         Box(Modifier.fillMaxSize().padding(edges), Alignment.TopCenter) {
             when {
                 notes == null -> LateLoading(Modifier.align(Alignment.Center))
 
-                notes.isEmpty() -> Message(R.drawable.ic_error, stringResource(R.string.something_wrong))
+                notes.isEmpty() ->
+                    Message(R.drawable.ic_error, stringResource(R.string.something_wrong)) {
+                        AppButton(stringResource(R.string.try_again), onRetry)
+                    }
 
                 else ->
                     LazyColumn(

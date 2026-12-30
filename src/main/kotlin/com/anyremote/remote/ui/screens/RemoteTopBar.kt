@@ -28,6 +28,7 @@ internal fun RemoteTopBar(
     name: String,
     isSaved: Boolean,
     onSaved: (Boolean) -> Unit,
+    onRename: () -> Unit,
     onPin: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -52,9 +53,20 @@ internal fun RemoteTopBar(
             if (isSaved) {
                 Box {
                     IconButton({ setOpen(true) }) {
-                        Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.more_options))
+                        Icon(
+                            painterResource(R.drawable.ic_more_vert),
+                            stringResource(R.string.more_options_for, name)
+                        )
                     }
                     DropdownMenu(open, { setOpen(false) }, shape = ControlShape) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.rename_remote)) },
+                            onClick = {
+                                setOpen(false)
+                                onRename()
+                            },
+                            leadingIcon = { Icon(painterResource(R.drawable.ic_edit), contentDescription = null) }
+                        )
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.pin_to_home)) },
                             onClick = {

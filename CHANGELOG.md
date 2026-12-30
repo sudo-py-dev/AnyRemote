@@ -4,6 +4,9 @@ What is different in each version, newest first. The app shows this file in "Wha
 
 ## 0.0.9
 
+- Pairing is shorter: Yes saves the remote, and generic code sets end with help instead of looping.
+- Removing a remote can be undone, also from the remote itself, and renaming is in its menu.
+
 - Remotes, names and settings can be saved in a file and brought back on another phone.
 - The widget controls the remote you used last, and has volume keys for a TV.
 - Everything can be read in large text, on small phones, on tablets and sideways.

@@ -9,7 +9,11 @@ import com.anyremote.remote.data.CatalogRemote
 import com.anyremote.remote.data.DeviceIds
 import com.anyremote.remote.data.DeviceType
 import com.anyremote.remote.data.RemoteId
+import com.anyremote.remote.ir.RemoteKey
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,5 +49,43 @@ class RemoteWidgetTest {
         val ac = draw(remote(DeviceIds.AC, "AC"), null)
         assertEquals("Sony AC", ac.text(R.id.widget_name))
         assertEquals(listOf(true, false), listOf(R.id.btn_widget_power, R.id.btn_widget_up).map { ac.shown(it) })
+    }
+
+    @Test fun `a press carries the remote and the key it was drawn for`() {
+        val tv = remote(DeviceIds.TV, "TV")
+        val up = RemoteWidgetProvider.pressIntent(context, tv, RemoteKey.VOLUME_UP)
+        assertEquals(WidgetPress(tv.id, RemoteKey.VOLUME_UP), widgetPress(up))
+        val power = RemoteWidgetProvider.pressIntent(context, tv, RemoteKey.POWER)
+        assertEquals(WidgetPress(tv.id, RemoteKey.POWER), widgetPress(power))
+        // Each remote and key is its own press, so a stale widget keeps its own target.
+        assertTrue(up.data != power.data)
+        val other = RemoteWidgetProvider.pressIntent(context, remote(DeviceIds.AC, "AC"), RemoteKey.POWER)
+        assertTrue(power.data != other.data)
+    }
+
+    @Test fun `a press without its remote and key, or with them crossed, is no press`() {
+        val tv = remote(DeviceIds.TV, "TV")
+        val bare = RemoteWidgetProvider.pressIntent(context, tv, RemoteKey.POWER).apply { replaceExtras(null) }
+        assertNull(widgetPress(bare))
+        val crossed = RemoteWidgetProvider.pressIntent(context, tv, RemoteKey.POWER)
+            .setAction(WidgetActionReceiver.ACTION_UP)
+        assertNull(widgetPress(crossed))
+    }
+
+    @Test fun `volume up can never toggle an air conditioner`() {
+        val ac = remote(DeviceIds.AC, "AC")
+        assertFalse(widgetPressAllowed(ac, RemoteKey.VOLUME_UP, saved = true))
+        assertTrue(widgetPressAllowed(ac, RemoteKey.POWER, saved = true))
+    }
+
+    @Test fun `a press on a removed remote, or a key it does not have, does nothing`() {
+        val tv = remote(DeviceIds.TV, "TV")
+        assertFalse(widgetPressAllowed(tv, RemoteKey.POWER, saved = false))
+        assertFalse(widgetPressAllowed(tv, RemoteKey.VOLUME_UP, saved = false))
+        assertTrue(widgetPressAllowed(tv, RemoteKey.VOLUME_UP, saved = true))
+        val camera = remote(DeviceIds.CAMERA, "Camera")
+        assertFalse(widgetPressAllowed(camera, RemoteKey.POWER, saved = true))
+        assertFalse(widgetPressAllowed(camera, RemoteKey.VOLUME_UP, saved = true))
+        assertFalse(widgetPressAllowed(tv, RemoteKey.MUTE, saved = true))
     }
 }

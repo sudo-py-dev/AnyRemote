@@ -5,7 +5,9 @@ import android.net.Uri
 import androidx.core.content.edit
 import com.anyremote.remote.data.Backup
 import com.anyremote.remote.data.BackupResult
+import com.anyremote.remote.data.Brand
 import com.anyremote.remote.data.Catalog
+import com.anyremote.remote.data.DeviceType
 import com.anyremote.remote.data.RemoteDatabase
 import com.anyremote.remote.data.RemoteId
 import com.anyremote.remote.data.SavedRemote
@@ -125,5 +127,51 @@ class SavedRemotesTest {
         val read = BackupFile.read(context, uri, Catalog(emptyList()), Dispatchers.Unconfined) as BackupResult.Ready
         assertTrue(read.backup.remotes.isEmpty())
         assertEquals(before, SavedRemotes.remotes.value)
+    }
+
+    @Test fun `a new air conditioner state is in the list and in an export at once`() {
+        oldPhone()
+        val state = AcState(temp = 18, mode = "MH")
+        SavedRemotes.setAcState(context, ac, state)
+        assertEquals(state, SavedRemotes.remotes.value.first { it.id == ac }.ac)
+        assertEquals(state, BackupFile.make(context, Instant.EPOCH).remotes.first { it.id == ac }.ac)
+    }
+
+    @Test fun `the widget skips a last used remote the catalog does not know`() {
+        oldPhone()
+        val unknown = RemoteId(99, 99)
+        SavedRemotes.save(context, unknown)
+        SavedRemotes.setLastUsed(context, unknown)
+        val catalog = Catalog(listOf(DeviceType(1, "TV", listOf(Brand(101113, "Brand", "")))))
+        assertEquals(tv, SavedRemotes.lastUsed(context, catalog)?.id)
+        assertNull(SavedRemotes.lastUsed(context, Catalog(emptyList())))
+    }
+
+    @Test fun `corrupt saved values fall back instead of crashing`() {
+        context.getSharedPreferences("mi_favorites_prefs", Context.MODE_PRIVATE).edit(commit = true) {
+            putStringSet("favorites_list", setOf("1_101113", "3_661"))
+            putInt("name_1_101113", 7)
+            putString("name_3_661", "x".repeat(41))
+            putInt("codeset_1_101113", 9999)
+            putString("codeset_3_661", "two")
+            putInt("ac_3_661", 5)
+            putInt("last_used_remote", 3)
+            putInt("theme_mode", 2)
+            putString("dynamic_color", "yes")
+            putInt("vibration_enabled", 0)
+        }
+        AppSettings.init(context)
+        SavedRemotes.init(context)
+        assertEquals(listOf(SavedRemote(tv), SavedRemote(ac)), SavedRemotes.remotes.value)
+        assertEquals(Settings(), AppSettings.state.value)
+        assertEquals(1, SavedRemotes.codeset(context, tv))
+        assertNull(SavedRemotes.acState(context, ac))
+        assertEquals(tv, SavedRemotes.lastUsed(context)?.id)
+
+        context.getSharedPreferences("mi_favorites_prefs", Context.MODE_PRIVATE).edit(commit = true) {
+            putString("favorites_list", "1_101113")
+        }
+        SavedRemotes.init(context)
+        assertTrue(SavedRemotes.remotes.value.isEmpty())
     }
 }

@@ -51,19 +51,26 @@ internal object Updates {
         if (_state.value == UpdateState.Checking) return
         _state.value = UpdateState.Checking
         val prefs = AppSettings.prefs(context)
-        guard("check for updates", onError = { _state.value = UpdateState.Failed }) {
-            _state.value =
-                try {
-                    val release = ask()
-                    prefs.edit { putLong(KEY_LAST_CHECK, now.toEpochMilli()) }
-                    if (release == null) {
-                        UpdateState.Newest
-                    } else {
-                        UpdateState.Available(release, prefs.getString(KEY_LATER, null) == release.version)
+        try {
+            guard("check for updates", onError = { _state.value = UpdateState.Failed }) {
+                _state.value =
+                    try {
+                        // The attempt counts, not only a success: a phone without internet must
+                        // not ask again on every start.
+                        prefs.edit { putLong(KEY_LAST_CHECK, now.toEpochMilli()) }
+                        val release = ask()
+                        if (release == null) {
+                            UpdateState.Newest
+                        } else {
+                            UpdateState.Available(release, prefs.getString(KEY_LATER, null) == release.version)
+                        }
+                    } catch (_: IOException) {
+                        UpdateState.Failed
                     }
-                } catch (_: IOException) {
-                    UpdateState.Failed
-                }
+            }
+        } finally {
+            // why: a cancelled check leaves no answer, and Checking would wedge every later one
+            if (_state.value == UpdateState.Checking) _state.value = UpdateState.Idle
         }
     }
 

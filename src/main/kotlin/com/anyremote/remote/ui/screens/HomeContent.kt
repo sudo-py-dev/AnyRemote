@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -59,6 +60,8 @@ internal fun HomeContent(
     LazyVerticalGrid(
         GridCells.Adaptive(Size.tileMin),
         Modifier.fillMaxSize().padding(edges),
+        // Kept across turning the phone and coming back, so the place in the list stays.
+        state = rememberLazyGridState(),
         contentPadding = PaddingValues(Space.l, Space.s, Space.l, Size.underButton),
         verticalArrangement = Arrangement.spacedBy(Space.m),
         horizontalArrangement = Arrangement.spacedBy(Space.m)

@@ -4,6 +4,8 @@ import com.anyremote.remote.service.AppSettings
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.json.JSONException
 import org.junit.Assert.assertEquals
@@ -74,6 +76,19 @@ class GitHubUpdatesTest {
         assertEquals(UpdateState.Available(release, hidden = true), Updates.state.value)
         Updates.check(context, now) { Release("0.0.11", "") }
         assertEquals(UpdateState.Available(Release("0.0.11", "")), Updates.state.value)
+    }
+
+    @Test fun `a failed check still counts as the day's attempt`() = runTest {
+        Updates.check(context, now) { throw IOException() }
+        assertEquals(UpdateState.Failed, Updates.state.value)
+        assertEquals(now.toEpochMilli(), AppSettings.prefs(context).getLong("last_update_check", 0))
+    }
+
+    @Test fun `a cancelled check does not wedge the next one`() = runTest {
+        launch { Updates.check(context, now) { throw CancellationException() } }.join()
+        assertEquals(UpdateState.Idle, Updates.state.value)
+        Updates.check(context, now) { null }
+        assertEquals(UpdateState.Newest, Updates.state.value)
     }
 
     @Test fun `nothing is asked when automatic checks are off`() = runTest {

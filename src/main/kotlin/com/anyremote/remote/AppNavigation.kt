@@ -114,8 +114,8 @@ private fun NavGraphBuilder.addRemote(controller: NavHostController, catalog: Ca
         if (remote != null) {
             MatchIRScreen(
                 remote,
-                onSaved = { navigator.finishWith(EditRoute(route.deviceId, route.brandId)) },
-                onTryOnly = { navigator.finishWith(RemoteRoute(route.deviceId, route.brandId)) },
+                // Saved under its default name. Renaming waits in the remote's menu.
+                onSaved = { navigator.finishWith(RemoteRoute(route.deviceId, route.brandId)) },
                 onBack = navigator::back
             )
         } else {
@@ -130,7 +130,16 @@ private fun NavGraphBuilder.remotes(controller: NavHostController, catalog: Cata
         val navigator = remember(entry) { Navigator(controller, entry) }
         val route = entry.toRoute<RemoteRoute>()
         val remote = catalog.find(RemoteId(route.deviceId, route.brandId))
-        if (remote != null) RemoteControllerScreen(catalog, remote, navigator::back) else GoBack(navigator)
+        if (remote != null) {
+            RemoteControllerScreen(
+                catalog,
+                remote,
+                onRename = { navigator.open(EditRoute(route.deviceId, route.brandId)) },
+                onBack = navigator::back
+            )
+        } else {
+            GoBack(navigator)
+        }
     }
     composable<EditRoute> { entry ->
         NoteScreen("edit remote")

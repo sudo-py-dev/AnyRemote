@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">Pointez le téléphone vers l’appareil, puis appuyez sur le bouton</string>
     <string name="yes_it_works">Oui, ça marche</string>
     <string name="no_try_next">Non, essayer le suivant</string>
-    <string name="save_remote_dialog_text">Elle sera sur le premier écran.</string>
-    <string name="just_test_controller">Juste l’essayer</string>
     <string name="vibration_toggle">Vibrations haptiques</string>
     <string name="language_selection">Langue</string>
     <string name="dark_light_mode">Mode thème</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">Ajouter une télécommande</string>
     <string name="remote_removed">Télécommande supprimée</string>
     <string name="undo">Annuler</string>
-    <string name="more_options">Plus d\'options</string>
+    <string name="more_options_for">Plus d\'options pour %1$s</string>
+    <string name="no_does_not_work">Non, ça ne fonctionne pas</string>
+    <string name="match_none_title">Aucun jeu de codes n\'a fonctionné pour %1$s</string>
+    <string name="match_none_tips">Pointez le téléphone directement vers l\'appareil, rapprochez-vous et assurez-vous que rien ne gêne. Réessayez ensuite, ou demandez cette marque pour qu\'elle puisse être ajoutée dans une mise à jour.</string>
     <string name="dynamic_color">Couleurs dynamiques</string>
     <string name="dynamic_color_subtitle">Utiliser les couleurs du fond d\'écran</string>
     <string name="dpad">Flèches</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">Impossible d’ouvrir le lien</string>
     <string name="widget_description">Marche et volume de la dernière télécommande utilisée</string>
     <string name="no_try_again">Non, réessayer</string>
-    <string name="save_remote_dialog_title">Ça marche ! Enregistrer cette télécommande ?</string>
     <string name="try_again">Réessayer</string>
     <string name="something_wrong">Cela n’a pas marché. Réessayez.</string>
     <string name="later">Plus tard</string>

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.anyremote.remote.CatalogStates
+import com.anyremote.remote.R
 import com.anyremote.remote.crash.CrashReport
 import com.anyremote.remote.crash.CrashScreen
 import com.anyremote.remote.data.Backup
@@ -40,7 +41,6 @@ import com.anyremote.remote.ui.screens.MatchState
 import com.anyremote.remote.ui.screens.NoEmitterCard
 import com.anyremote.remote.ui.screens.RemoteOptionsSheet
 import com.anyremote.remote.ui.screens.RemoteTopBar
-import com.anyremote.remote.ui.screens.SaveDialog
 import com.anyremote.remote.ui.screens.SettingsScreen
 import com.anyremote.remote.ui.screens.TileHelpDialog
 import com.anyremote.remote.ui.screens.UpdateCard
@@ -87,12 +87,14 @@ class PicturesTest(private val look: Look) {
     @Test fun brands() = draw("brands") { BrandScreen(Samples.catalog.devices.first(), {}, {}) }
 
     @Test fun setUp() = draw("set-up") {
-        MatchContent(Samples.first(DeviceIds.TV), MatchState(2, 4), snackbar, {}, {}, {})
+        MatchContent(Samples.first(DeviceIds.TV), MatchState(2, 4), snackbar, {}, {}, {}, {})
     }
 
-    @Test fun answer() = draw("answer") { AnswerSheet("Samsung", more = true, {}, {}, {}) }
+    @Test fun answer() = draw("answer") { AnswerSheet("Samsung", R.string.no_try_next, {}, {}, {}) }
 
-    @Test fun saveRemote() = draw("save-remote") { SaveDialog({}, {}, {}) }
+    @Test fun setUpNone() = draw("set-up-none") {
+        MatchContent(Samples.first(DeviceIds.TV), MatchState(4, 4, exhausted = true), snackbar, {}, {}, {}, {})
+    }
 
     @Test fun edit() = draw("edit") { EditRemoteForm("Living room TV", "Samsung TV", {}, {}) }
 
@@ -131,8 +133,10 @@ class PicturesTest(private val look: Look) {
 
     @Test fun whatsNew() {
         val notes = readChangelog(File("CHANGELOG.md").readText())
-        draw("whats-new") { WhatsNewContent(notes) {} }
+        draw("whats-new") { WhatsNewContent(notes, {}) {} }
     }
+
+    @Test fun whatsNewError() = draw("whats-new-error") { WhatsNewContent(emptyList(), {}) {} }
 
     @Test fun crash() {
         val report = CrashReport.format("0.0.9 (9), github", "16 (API 36)", "Google Pixel 9", IllegalStateException())
@@ -145,7 +149,7 @@ class PicturesTest(private val look: Look) {
 
     @Composable
     private fun Ac(state: AcState, protocol: AcProtocol = AcProtocol.GREE) = Scaffold(
-        topBar = { RemoteTopBar("Tadiran AC", isSaved = true, {}, {}, {}) }
+        topBar = { RemoteTopBar("Tadiran AC", isSaved = true, {}, {}, {}, {}) }
     ) { edges ->
         AcLayout(
             state,
@@ -158,7 +162,7 @@ class PicturesTest(private val look: Look) {
 
     @Composable
     private fun Keys(device: Int, name: String, ownCodes: Boolean = false) =
-        Scaffold(topBar = { RemoteTopBar(name, isSaved = true, {}, {}, {}) }) { edges ->
+        Scaffold(topBar = { RemoteTopBar(name, isSaved = true, {}, {}, {}, {}) }) { edges ->
             KeysPage(Samples.first(device, ownCodes), Modifier.padding(edges)) { true }
         }
 

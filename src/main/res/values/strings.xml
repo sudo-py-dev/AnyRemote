@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">Point your phone at the device, then press the button</string>
     <string name="yes_it_works">Yes, it works</string>
     <string name="no_try_next">No, try the next one</string>
-    <string name="save_remote_dialog_text">It will wait for you on the first screen.</string>
-    <string name="just_test_controller">Only try it</string>
     <string name="vibration_toggle">Vibration</string>
     <string name="language_selection">Language</string>
     <string name="dark_light_mode">Theme</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">Add remote</string>
     <string name="remote_removed">Remote removed</string>
     <string name="undo">Undo</string>
-    <string name="more_options">More options</string>
+    <string name="more_options_for">More options for %1$s</string>
+    <string name="no_does_not_work">No, it does not work</string>
+    <string name="match_none_title">No code set worked for %1$s</string>
+    <string name="match_none_tips">Point the phone straight at the device, move closer, and make sure nothing is in the way. Then try again, or ask for this brand and it can be added in an update.</string>
     <string name="dynamic_color">Dynamic color</string>
     <string name="dynamic_color_subtitle">Use colors from your wallpaper</string>
     <string name="dpad">Arrows</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">Couldn’t open the link</string>
     <string name="widget_description">Power and volume of the remote you used last</string>
     <string name="no_try_again">No, try again</string>
-    <string name="save_remote_dialog_title">It works! Save this remote?</string>
     <string name="try_again">Try again</string>
     <string name="something_wrong">That didn’t work. Try again.</string>
     <string name="later">Later</string>

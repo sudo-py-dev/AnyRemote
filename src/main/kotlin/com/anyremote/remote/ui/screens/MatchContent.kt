@@ -52,6 +52,7 @@ internal fun MatchContent(
     snackbar: SnackbarHostState,
     onTest: () -> Unit,
     onMove: (Int) -> Unit,
+    onRetry: () -> Unit,
     onBack: () -> Unit
 ) = Scaffold(
     topBar = { BackTopBar(stringResource(R.string.pair_new_remote), onBack) },
@@ -59,8 +60,10 @@ internal fun MatchContent(
 ) { edges ->
     BoxWithConstraints(Modifier.fillMaxSize().padding(edges), Alignment.TopCenter) {
         val page = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Space.xl, vertical = Space.l)
-        // A phone held sideways: side by side, so the button is there without scrolling.
-        if (maxHeight < Size.lowWindow && maxWidth >= Size.lowWindow) {
+        if (state.exhausted) {
+            Column(page.widthIn(max = Size.contentMax)) { MatchNone(remote, snackbar, onRetry) }
+            // A phone held sideways: side by side, so the button is there without scrolling.
+        } else if (maxHeight < Size.lowWindow && maxWidth >= Size.lowWindow) {
             Row(page.fillMaxWidth(), Arrangement.spacedBy(Space.xxl), Alignment.CenterVertically) {
                 What(remote, state, Modifier.weight(1f))
                 Test(remote, state, onTest, onMove, Modifier.weight(1f))
@@ -89,14 +92,17 @@ private fun What(remote: CatalogRemote, state: MatchState, modifier: Modifier = 
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center
         )
-        // why: generic sets are not this brand's codes, and may never match
-        if (state.codesets > 1) {
+        // why: generic sets are not this brand's codes, and may never match. An air conditioner
+        // has one generic set, so the note follows the brand, not the number of sets.
+        if (showsGenericNote(remote)) {
             Text(
                 stringResource(R.string.generic_codes_note),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
+        }
+        if (state.codesets > 1) {
             Text(
                 stringResource(R.string.info_banner_text),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

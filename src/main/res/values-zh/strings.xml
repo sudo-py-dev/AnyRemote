@@ -10,8 +10,6 @@
     <string name="point_blaster_instruction">将手机对准设备，然后按下按钮</string>
     <string name="yes_it_works">是的，有效</string>
     <string name="no_try_next">没有，试下一个</string>
-    <string name="save_remote_dialog_text">它会显示在首页。</string>
-    <string name="just_test_controller">仅试用</string>
     <string name="vibration_toggle">按键振动反馈</string>
     <string name="language_selection">语言</string>
     <string name="dark_light_mode">主题模式</string>
@@ -136,7 +134,10 @@
     <string name="add_remote">添加遥控器</string>
     <string name="remote_removed">已移除遥控器</string>
     <string name="undo">撤消</string>
-    <string name="more_options">更多选项</string>
+    <string name="more_options_for">%1$s 的更多选项</string>
+    <string name="no_does_not_work">没有反应</string>
+    <string name="match_none_title">没有适用于 %1$s 的代码组</string>
+    <string name="match_none_tips">将手机正对设备，靠近一些，并确保中间没有遮挡。然后重试，或请求添加此品牌，它可以在更新中加入。</string>
     <string name="dynamic_color">动态配色</string>
     <string name="dynamic_color_subtitle">使用壁纸颜色</string>
     <string name="dpad">方向键</string>
@@ -179,7 +180,6 @@
     <string name="about_link_error">无法打开链接</string>
     <string name="widget_description">上次使用的遥控器的电源和音量</string>
     <string name="no_try_again">没有，再试一次</string>
-    <string name="save_remote_dialog_title">有效！要保存此遥控器吗？</string>
     <string name="try_again">重试</string>
     <string name="something_wrong">操作未成功，请重试。</string>
     <string name="later">稍后</string>

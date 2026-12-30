@@ -39,7 +39,8 @@ import com.anyremote.remote.ui.theme.Space
 internal fun RemoteTile(item: HomeRemote, modifier: Modifier, onOpen: () -> Unit, onOptions: () -> Unit) {
     val haptic = rememberHaptics()
     val interactions = remember { MutableInteractionSource() }
-    val options = stringResource(R.string.more_options)
+    // Named for this remote, so TalkBack does not read the same dots on every tile.
+    val options = stringResource(R.string.more_options_for, item.name)
     Surface(
         modifier
             .fillMaxWidth()
